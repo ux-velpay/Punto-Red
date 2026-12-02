@@ -410,6 +410,8 @@ body.dark-mode tbody tr:hover td{background:#2A2A2A}
 .report-card .rc-body{flex:1}
 .report-card .rc-title{font-weight:500;color:var(--text-strong);font-size:14px}
 .report-card .rc-desc{color:var(--text-muted);font-size:12.5px;margin-top:3px}
+.report-sched-row{display:flex;align-items:center;gap:10px;padding:8px 10px;background:#fff;border:1px solid var(--border);border-radius:8px}
+.report-sched-info{display:flex;align-items:center;width:170px;flex-shrink:0}
 .llave-item{border-bottom:1px solid var(--border)}
 .llave-item:last-child{border-bottom:none}
 .llave-head{display:flex;align-items:center;gap:14px;padding:16px 20px;cursor:pointer;background:none;border:none;width:100%;text-align:left;font:inherit;transition:.12s}
@@ -706,6 +708,26 @@ body.dark-mode tbody tr:hover td{background:#2A2A2A}
 .aviso-desc{font-size:12.5px;color:var(--text-muted);line-height:1.5}
 .aviso-time{font-size:11.5px;color:var(--text-faint);margin-top:4px}
 .aviso-row.unread .aviso-title::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--action-primary);margin-right:7px;vertical-align:middle}
+
+/* ── Notification preference toggles (NOT-16/17) ── */
+.notif-pref-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid var(--border)}
+.notif-pref-info{flex:1;min-width:0}
+.notif-pref-name{font-size:13px;font-weight:500;color:#111827}
+.notif-pref-desc{font-size:11.5px;color:var(--text-faint);margin-top:1px}
+.toggle-sw{position:relative;display:inline-block;width:36px;height:20px;flex-shrink:0;cursor:pointer}
+.toggle-sw input{opacity:0;width:0;height:0;position:absolute}
+.toggle-track{position:absolute;inset:0;border-radius:999px;background:#D1D5DB;transition:background .18s}
+.toggle-sw input:checked+.toggle-track{background:var(--action-primary)}
+.toggle-track::after{content:"";position:absolute;width:14px;height:14px;border-radius:50%;background:#fff;top:3px;left:3px;transition:transform .18s;box-shadow:0 1px 3px rgba(0,0,0,.2)}
+.toggle-sw input:checked+.toggle-track::after{transform:translateX(16px)}
+
+/* ── MSG-07/08: Session & Permission overlays ── */
+.msg-overlay{position:fixed;inset:0;z-index:9999;background:rgba(17,24,39,.55);display:flex;align-items:center;justify-content:center;backdrop-filter:blur(2px)}
+.msg-overlay.off{display:none}
+.msg-card{background:#fff;border-radius:16px;padding:40px 44px;max-width:420px;width:90%;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.18)}
+.msg-icon{width:56px;height:56px;border-radius:16px;display:grid;place-items:center;margin:0 auto 20px;font-size:26px}
+.msg-title{font-size:20px;font-weight:700;color:#111827;margin-bottom:8px}
+.msg-body{font-size:14px;color:#6B7280;line-height:1.6;margin-bottom:28px}
 
 /* ── Alta Comercio Workspace ── */
 .wsp-overlay{position:fixed;inset:0;z-index:9050;background:#F4F5F7;display:none;flex-direction:column;overflow:hidden}
@@ -1848,27 +1870,37 @@ body.dark-mode .velpay-form-input,body.dark-mode .velpay-form-select{background:
             <button class="btn btn-ghost btn-sm" style="align-self:flex-end">Generar Excel</button>
           </div>
           <!-- Programar envío -->
-          <div class="report-card" style="background:var(--bg-subtle)">
-            <div class="rc-icon" style="background:#fff"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 14h5M8 17h3"/></svg></div>
-            <div class="rc-body">
-              <div class="rc-title">Programar envío por correo</div>
-              <div class="rc-desc">Recibe reportes automáticos · diario, semanal o mensual</div>
-              <div style="margin-top:12px;display:flex;flex-direction:column;gap:8px">
-                <div style="display:flex;align-items:center;gap:8px">
-                  <span style="font-size:12px;color:var(--text-muted);width:60px">Tipo</span>
-                  <select style="flex:1;font-size:12.5px;border:1px solid var(--border);border-radius:7px;padding:5px 8px;font-family:inherit"><option>Transaccional</option><option>Liquidación</option></select>
-                </div>
-                <div style="display:flex;align-items:center;gap:8px">
-                  <span style="font-size:12px;color:var(--text-muted);width:60px">Frecuencia</span>
-                  <select style="flex:1;font-size:12.5px;border:1px solid var(--border);border-radius:7px;padding:5px 8px;font-family:inherit"><option>Diario</option><option>Semanal</option><option>Mensual</option></select>
-                </div>
-                <div style="display:flex;align-items:center;gap:8px">
-                  <span style="font-size:12px;color:var(--text-muted);width:60px">Correo</span>
-                  <input type="email" placeholder="destinatario@empresa.com" style="flex:1;font-size:12.5px;border:1px solid var(--border);border-radius:7px;padding:5px 8px;font-family:inherit">
-                </div>
+          <div class="report-card" style="background:var(--bg-subtle);flex-direction:column;align-items:stretch;gap:0">
+            <div style="display:flex;align-items:flex-start;gap:14px;margin-bottom:16px">
+              <div class="rc-icon" style="background:#fff;flex-shrink:0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 14h5M8 17h3"/></svg></div>
+              <div>
+                <div class="rc-title">Programar envío por correo</div>
+                <div class="rc-desc">Recibe reportes automáticos en las cuentas configuradas</div>
               </div>
             </div>
-            <button class="btn btn-ghost btn-sm" style="align-self:flex-end">Guardar</button>
+            <!-- Saved schedules list -->
+            <div id="reportScheduleList" style="display:flex;flex-direction:column;gap:8px;margin-bottom:14px">
+              <div class="report-sched-row">
+                <div class="report-sched-info">
+                  <span class="badge b-info" style="font-size:11px">Transaccional</span>
+                  <span style="font-size:12px;color:var(--text-muted);margin-left:6px">Semanal</span>
+                </div>
+                <div style="font-size:12px;color:#374151;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">contacto@tecnored.mx</div>
+                <button class="btn btn-ghost btn-sm" style="color:var(--err-text);padding:3px 8px;font-size:11.5px" onclick="removeReportSchedule(this)">Eliminar</button>
+              </div>
+            </div>
+            <!-- Add new schedule form -->
+            <div style="border-top:1px solid var(--border);padding-top:14px;display:flex;flex-direction:column;gap:8px">
+              <div style="font-size:12px;font-weight:600;color:var(--text-muted);margin-bottom:2px">Agregar envío programado</div>
+              <div style="display:flex;gap:8px">
+                <select id="rs_tipo" style="flex:1;font-size:12px;border:1px solid var(--border);border-radius:7px;padding:5px 8px;font-family:inherit"><option value="Transaccional">Transaccional</option><option value="Liquidación">Liquidación</option></select>
+                <select id="rs_freq" style="flex:1;font-size:12px;border:1px solid var(--border);border-radius:7px;padding:5px 8px;font-family:inherit"><option value="Diario">Diario</option><option value="Semanal">Semanal</option><option value="Mensual">Mensual</option></select>
+              </div>
+              <div style="display:flex;gap:8px">
+                <input type="email" id="rs_correo" placeholder="destinatario@empresa.com" style="flex:1;font-size:12px;border:1px solid var(--border);border-radius:7px;padding:5px 8px;font-family:inherit">
+                <button class="btn btn-ghost btn-sm" onclick="addReportSchedule()">+ Agregar</button>
+              </div>
+            </div>
           </div>
         </div>
       </section>
@@ -1950,14 +1982,56 @@ body.dark-mode .velpay-form-input,body.dark-mode .velpay-form-select{background:
             </div>
           </div>
           <div style="display:flex;flex-direction:column;gap:14px">
+            <!-- NOT-16/17: Preferencias de notificaciones -->
             <div class="card panel">
-              <h3 style="margin-bottom:10px">Por correo recibes</h3>
-              <div style="display:flex;flex-direction:column;gap:8px;font-size:13px;color:var(--text-muted)">
-                <div style="display:flex;align-items:center;gap:8px"><svg viewBox="0 0 24 24" fill="none" stroke="var(--ok-text)" stroke-width="2.5" style="width:14px;height:14px;flex-shrink:0"><path d="M20 6L9 17l-5-5"/></svg>Liga de activación de cuenta</div>
-                <div style="display:flex;align-items:center;gap:8px"><svg viewBox="0 0 24 24" fill="none" stroke="var(--ok-text)" stroke-width="2.5" style="width:14px;height:14px;flex-shrink:0"><path d="M20 6L9 17l-5-5"/></svg>Recuperación de contraseña</div>
-                <div style="display:flex;align-items:center;gap:8px"><svg viewBox="0 0 24 24" fill="none" stroke="var(--ok-text)" stroke-width="2.5" style="width:14px;height:14px;flex-shrink:0"><path d="M20 6L9 17l-5-5"/></svg>Reportes programados</div>
-                <div style="display:flex;align-items:center;gap:8px;color:var(--text-faint)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="width:14px;height:14px;flex-shrink:0"><path d="M18 6L6 18M6 6l12 12"/></svg>Resto de avisos del portal (BR-096)</div>
+              <h3 style="margin-bottom:14px">Preferencias de avisos</h3>
+              <div style="display:flex;flex-direction:column;gap:0">
+                <div style="font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.7px;color:#9CA3AF;margin-bottom:8px">En el portal</div>
+                <div class="notif-pref-row">
+                  <div class="notif-pref-info">
+                    <div class="notif-pref-name">Vinculación habilitada</div>
+                    <div class="notif-pref-desc">Cuando Mesa de Control autoriza un comercio</div>
+                  </div>
+                  <label class="toggle-sw"><input type="checkbox" checked onchange="notifPrefChange(this)"><span class="toggle-track"></span></label>
+                </div>
+                <div class="notif-pref-row">
+                  <div class="notif-pref-info">
+                    <div class="notif-pref-name">Correcciones solicitadas</div>
+                    <div class="notif-pref-desc">Cuando una solicitud requiere ajustes</div>
+                  </div>
+                  <label class="toggle-sw"><input type="checkbox" checked onchange="notifPrefChange(this)"><span class="toggle-track"></span></label>
+                </div>
+                <div class="notif-pref-row">
+                  <div class="notif-pref-info">
+                    <div class="notif-pref-name">Dispersión realizada</div>
+                    <div class="notif-pref-desc">Confirmación de cada liquidación</div>
+                  </div>
+                  <label class="toggle-sw"><input type="checkbox" checked onchange="notifPrefChange(this)"><span class="toggle-track"></span></label>
+                </div>
+                <div class="notif-pref-row">
+                  <div class="notif-pref-info">
+                    <div class="notif-pref-name">Conciliación procesada</div>
+                    <div class="notif-pref-desc">Resultado de cada archivo cargado</div>
+                  </div>
+                  <label class="toggle-sw"><input type="checkbox" onchange="notifPrefChange(this)"><span class="toggle-track"></span></label>
+                </div>
+                <div style="font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.7px;color:#9CA3AF;margin:14px 0 8px">Por correo</div>
+                <div class="notif-pref-row">
+                  <div class="notif-pref-info">
+                    <div class="notif-pref-name">Reportes programados</div>
+                    <div class="notif-pref-desc">Excel automático según la frecuencia configurada</div>
+                  </div>
+                  <label class="toggle-sw"><input type="checkbox" checked onchange="notifPrefChange(this)"><span class="toggle-track"></span></label>
+                </div>
+                <div class="notif-pref-row" style="border-bottom:none">
+                  <div class="notif-pref-info">
+                    <div class="notif-pref-name">Resumen semanal</div>
+                    <div class="notif-pref-desc">Volumen transaccional y estatus de comercios</div>
+                  </div>
+                  <label class="toggle-sw"><input type="checkbox" onchange="notifPrefChange(this)"><span class="toggle-track"></span></label>
+                </div>
               </div>
+              <p style="font-size:11.5px;color:var(--text-faint);margin-top:12px">Liga de activación y recuperación de contraseña son obligatorias y no se pueden desactivar (BR-096).</p>
             </div>
           </div>
         </div>
@@ -1967,8 +2041,11 @@ body.dark-mode .velpay-form-input,body.dark-mode .velpay-form-select{background:
       <section class="view" id="view-ps-perfil">
         <div class="tabs">
           <button class="tab on" data-ptab="datos" onclick="perfilTab(this)">Datos del proveedor</button>
+          <button class="tab" data-ptab="usuario" onclick="perfilTab(this)">Datos del usuario</button>
           <button class="tab" data-ptab="seguridad" onclick="perfilTab(this)">Seguridad</button>
         </div>
+
+        <!-- Tab: Datos del proveedor -->
         <div class="ptab-panel" id="ptab-datos">
           <div class="card panel" style="max-width:680px">
             <h3>Datos del proveedor</h3>
@@ -1983,22 +2060,55 @@ body.dark-mode .velpay-form-input,body.dark-mode .velpay-form-select{background:
             <div class="field"><span class="k">Teléfono</span><span class="v mono">+52 81 2233 4455</span></div>
           </div>
         </div>
-        <div class="ptab-panel" id="ptab-seguridad" hidden>
-          <div class="card panel" style="margin-bottom:18px">
-            <div class="card-h"><span class="ic-round"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></svg></span><h3>Datos del usuario</h3></div>
-            <div class="form-grid">
+
+        <!-- Tab: Datos del usuario (P3) -->
+        <div class="ptab-panel" id="ptab-usuario" hidden>
+          <div class="card panel" style="max-width:680px;margin-bottom:18px">
+            <div class="card-h"><span class="ic-round"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></svg></span><h3>Información personal</h3></div>
+            <div class="form-grid" style="margin-bottom:16px">
               <div class="form-field">
-                <span class="flabel">Correo de la cuenta</span>
-                <div class="acct-line"><span class="val">contacto@tecnored.mx</span></div>
+                <span class="flabel">Nombre completo</span>
+                <div class="inp-wrap"><input type="text" id="pf_nombre" value="Luis Herrera Morales"></div>
               </div>
               <div class="form-field">
-                <span class="flabel">Teléfono de la cuenta</span>
-                <div class="acct-line"><span class="val mono">+52 81 2233 4455</span></div>
+                <span class="flabel">Cargo</span>
+                <div class="inp-wrap"><input type="text" id="pf_cargo" value="Administrador de operaciones"></div>
               </div>
             </div>
-            <p style="font-size:12px;color:var(--text-faint);margin-top:12px">Para modificar datos de contacto del proveedor, contacta a tu ejecutivo Velpay.</p>
+            <div class="form-grid" style="margin-bottom:4px">
+              <div class="form-field">
+                <span class="flabel">Correo de acceso</span>
+                <div style="display:flex;align-items:center;gap:10px">
+                  <div class="inp-wrap" style="flex:1"><input type="email" id="pf_correo" value="contacto@tecnored.mx"></div>
+                  <span class="badge b-ok" style="white-space:nowrap">Verificado</span>
+                </div>
+              </div>
+              <div class="form-field">
+                <span class="flabel">Teléfono de verificación</span>
+                <div style="display:flex;align-items:center;gap:10px">
+                  <div class="inp-wrap" style="flex:1"><input type="tel" id="pf_tel" value="+52 81 2233 4455" class="mono"></div>
+                  <span class="badge b-ok" style="white-space:nowrap">Verificado</span>
+                </div>
+              </div>
+            </div>
+            <p style="font-size:12px;color:var(--text-faint);margin-top:12px">Cambiar correo o teléfono requiere verificación adicional vía OTP.</p>
+            <div style="display:flex;justify-content:flex-end;margin-top:18px">
+              <button class="btn btn-primary" onclick="this.textContent='Guardado ✓';setTimeout(()=>this.textContent='Guardar cambios',2000)">Guardar cambios</button>
+            </div>
           </div>
-          <div class="card panel">
+          <div class="card panel" style="max-width:680px">
+            <div class="card-h"><span class="ic-round"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/></svg></span><h3>Dispositivo y sesiones</h3></div>
+            <div class="field"><span class="k">Último acceso</span><span class="v">Hoy · 09:31 desde macOS · Chrome</span></div>
+            <div class="field"><span class="k">Sesiones activas</span><span class="v">1 sesión activa</span></div>
+            <div style="margin-top:14px">
+              <button class="btn btn-ghost btn-sm" style="color:var(--err-text)" onclick="showSessionTimeout()">Cerrar todas las sesiones</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab: Seguridad -->
+        <div class="ptab-panel" id="ptab-seguridad" hidden>
+          <div class="card panel" style="max-width:680px">
             <div class="card-h"><span class="ic-round"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.4-3 8.3-7 9.5-4-1.2-7-5.1-7-9.5V6z"/><path d="M9.2 12l1.9 1.9 3.7-3.8"/></svg></span><h3>Contraseña</h3></div>
             <div class="form-field" style="max-width:calc(50% - 20px);margin-bottom:20px">
               <span class="flabel">Contraseña actual</span>
@@ -2007,7 +2117,7 @@ body.dark-mode .velpay-form-input,body.dark-mode .velpay-form-select{background:
             <div class="form-grid">
               <div class="form-field">
                 <span class="flabel">Nueva contraseña</span>
-                <div class="inp-wrap"><input type="password" placeholder="Contraseña nueva"><button class="eye" onclick="togglePw(this)" aria-label="Mostrar u ocultar contraseña"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3l18 18"/><path d="M10.6 5.1A9.8 9.8 0 0 1 12 5c6.5 0 10 7 10 7a17 17 0 0 1-3 3.8M6.6 6.6A17 17 0 0 0 2 12s3.5 7 10 7a9.7 9.7 0 0 0 4.2-.9"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg></button></div>
+                <div class="inp-wrap"><input type="password" placeholder="Mínimo 8 caracteres"><button class="eye" onclick="togglePw(this)" aria-label="Mostrar u ocultar contraseña"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3l18 18"/><path d="M10.6 5.1A9.8 9.8 0 0 1 12 5c6.5 0 10 7 10 7a17 17 0 0 1-3 3.8M6.6 6.6A17 17 0 0 0 2 12s3.5 7 10 7a9.7 9.7 0 0 0 4.2-.9"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg></button></div>
               </div>
               <div class="form-field">
                 <span class="flabel">Confirmación de nueva contraseña</span>
@@ -5145,6 +5255,68 @@ document.addEventListener("mouseover", e => {
     if(!td.title) td.title = td.innerText.trim();
   }
 });
+
+/* MSG-07: Sesión expirada */
+function showSessionTimeout(){
+  document.getElementById("msgSessionTimeout").classList.remove("off");
+}
+function hideSessionTimeout(){
+  document.getElementById("msgSessionTimeout").classList.add("off");
+}
+
+/* MSG-08: Sin permiso */
+function showNoPermission(){
+  document.getElementById("msgNoPermission").classList.remove("off");
+}
+function hideNoPermission(){
+  document.getElementById("msgNoPermission").classList.add("off");
+}
+
+/* NOT-16/17: Toggle feedback (visual only in prototype) */
+function notifPrefChange(checkbox){
+  /* State persists in DOM — no server call needed in prototype */
+}
+
+/* Reportes — scheduled recipient management */
+function addReportSchedule(){
+  const tipo  = document.getElementById("rs_tipo").value;
+  const freq  = document.getElementById("rs_freq").value;
+  const correo = document.getElementById("rs_correo").value.trim();
+  if(!correo || !correo.includes("@")){ alert("Ingresa un correo válido."); return; }
+  const badgeClass = tipo === "Transaccional" ? "b-info" : "b-neutral";
+  const row = document.createElement("div");
+  row.className = "report-sched-row";
+  row.innerHTML = `<div class="report-sched-info"><span class="badge ${badgeClass}" style="font-size:11px">${tipo}</span><span style="font-size:12px;color:var(--text-muted);margin-left:6px">${freq}</span></div><div style="font-size:12px;color:#374151;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${correo}</div><button class="btn btn-ghost btn-sm" style="color:var(--err-text);padding:3px 8px;font-size:11.5px" onclick="removeReportSchedule(this)">Eliminar</button>`;
+  document.getElementById("reportScheduleList").appendChild(row);
+  document.getElementById("rs_correo").value = "";
+}
+function removeReportSchedule(btn){
+  btn.closest(".report-sched-row").remove();
+}
 </script>
+
+<!-- ============ MSG-07: Sesión expirada ============ -->
+<div class="msg-overlay off" id="msgSessionTimeout">
+  <div class="msg-card">
+    <div class="msg-icon" style="background:#FEF2F2;color:#DC2626">🔒</div>
+    <div class="msg-title">Tu sesión expiró</div>
+    <div class="msg-body">Por seguridad, tu sesión se cerró después de 20 minutos de inactividad. Vuelve a iniciar sesión para continuar.</div>
+    <button class="btn btn-primary" style="width:100%" onclick="hideSessionTimeout();go('login')">Volver a iniciar sesión</button>
+  </div>
+</div>
+
+<!-- ============ MSG-08: Sin permiso ============ -->
+<div class="msg-overlay off" id="msgNoPermission">
+  <div class="msg-card">
+    <div class="msg-icon" style="background:#FEF2F2;color:#DC2626">🚫</div>
+    <div class="msg-title">Sin permiso de acceso</div>
+    <div class="msg-body">No tienes permisos para ver esta sección. Si crees que esto es un error, contacta al administrador de tu cuenta.</div>
+    <div style="display:flex;gap:10px;justify-content:center">
+      <button class="btn btn-ghost" onclick="hideNoPermission()">Cancelar</button>
+      <button class="btn btn-primary" onclick="hideNoPermission();go('ps-dashboard')">Ir al inicio</button>
+    </div>
+  </div>
+</div>
+
 </body>
 </html>
