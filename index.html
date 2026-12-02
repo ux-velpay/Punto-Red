@@ -870,17 +870,72 @@ body.dark-mode .velpay-form-input,body.dark-mode .velpay-form-select{background:
       </button>
     </div>
 
-    <div class="login-alert err" id="loginErr">Correo o contraseña incorrectos</div>
-    <div class="login-alert warn" id="loginBlocked"><b>Acceso bloqueado.</b> Contacta a tu ejecutivo Velpay para desbloquear tu cuenta.</div>
-
-    <button class="login-btn" onclick="doLogin()">Iniciar sesión</button>
-
-    <div class="login-forgot-wrap">
-      ¿Olvidaste tu contraseña? <a onclick="toggleLoginTip()">Recuperar acceso</a>
-      <div class="login-tip-popup" id="loginForgotTip">Contacta a tu ejecutivo Velpay.<br>Este portal no tiene recuperación por autoservicio.</div>
+    <!-- Estado: login -->
+    <div id="loginStateLogin">
+      <div class="login-alert err" id="loginErr">Correo o contraseña incorrectos</div>
+      <div class="login-alert warn" id="loginBlocked"><b>Acceso bloqueado.</b> Demasiados intentos fallidos. Espera 30 minutos o recupera tu acceso.</div>
+      <button class="login-btn" onclick="doLogin()">Iniciar sesión</button>
+      <div class="login-forgot-wrap">
+        ¿Olvidaste tu contraseña? <a onclick="loginGoState('recovery')">Recuperar acceso</a>
+      </div>
     </div>
 
-    <div class="login-demo-hint">Prototipo · ingresa cualquier correo y contraseña para explorar</div>
+    <!-- Estado: recuperación -->
+    <div id="loginStateRecovery" style="display:none">
+      <p style="font-size:13px;color:#6b6b88;margin-bottom:16px;line-height:1.5">Ingresa tu correo y te enviaremos un enlace de un solo uso para restablecer tu contraseña.</p>
+      <label class="login-lbl" for="recoveryEmail">Correo electrónico</label>
+      <input class="login-inp" id="recoveryEmail" type="email" placeholder="tu@empresa.com" style="margin-bottom:16px">
+      <button class="login-btn" onclick="doRecovery()">Enviar enlace de recuperación</button>
+      <div class="login-forgot-wrap" style="margin-top:12px"><a onclick="loginGoState('login')">← Volver al inicio de sesión</a></div>
+    </div>
+
+    <!-- Estado: enlace enviado -->
+    <div id="loginStateRecoverySent" style="display:none;text-align:center;padding:8px 0">
+      <div style="width:48px;height:48px;border-radius:50%;background:#f0fdf4;display:flex;align-items:center;justify-content:center;margin:0 auto 16px">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#16a34a" stroke-width="2" style="width:22px;height:22px"><path d="M20 6L9 17l-5-5"/></svg>
+      </div>
+      <div style="font-size:15px;font-weight:600;color:#1a1533;margin-bottom:8px">Revisa tu correo</div>
+      <p style="font-size:13px;color:#6b6b88;line-height:1.5">Te enviamos un enlace de recuperación. Caduca en 30 minutos. Si no lo ves, revisa tu carpeta de spam.</p>
+      <div class="login-forgot-wrap" style="margin-top:20px"><a onclick="loginGoState('login')">← Volver al inicio de sesión</a></div>
+    </div>
+
+    <div class="login-demo-hint">Prototipo · ingresa cualquier correo y contraseña para explorar &nbsp;|&nbsp; <a onclick="showActivationScreen()" style="color:#5b4fcf;cursor:pointer">Ver flujo de activación</a></div>
+  </div>
+  <div class="login-screen-foot">© 2026 Velpay Payments &nbsp;·&nbsp; Punto Red &nbsp;·&nbsp; Uso interno</div>
+</div>
+
+<!-- ======== PANTALLA: Activación de cuenta (primer acceso) ======== -->
+<div id="activationScreen" style="display:none;position:fixed;inset:0;background:linear-gradient(145deg,#0d0a22 0%,#1a1533 55%,#120e2b 100%);z-index:9100;flex-direction:column;align-items:center;justify-content:center;padding:24px">
+  <div class="login-card">
+    <div class="login-wordmark">Velpay</div>
+    <div class="login-wordmark-sub" style="margin-bottom:20px">Activación de cuenta</div>
+    <!-- Estado: set password -->
+    <div id="actStateForm">
+      <div style="background:#f0effe;border-radius:10px;padding:11px 14px;font-size:13px;color:#4338ca;margin-bottom:20px;line-height:1.4">
+        <b>María Ruiz</b> — Estás activando tu cuenta de <b>Administrador</b> en el portal de <b>Punto Red S.A. de C.V.</b>
+      </div>
+      <label class="login-lbl" for="actEmail">Correo electrónico</label>
+      <input class="login-inp" id="actEmail" value="m.ruiz@puntoRed.mx" readonly style="background:#f7f6ff;margin-bottom:16px">
+      <label class="login-lbl" for="actPwd">Crea tu contraseña</label>
+      <div class="login-inp-wrap" style="margin-bottom:16px">
+        <input class="login-inp" id="actPwd" type="password" placeholder="Mínimo 8 caracteres">
+      </div>
+      <label class="login-lbl" for="actPwd2">Confirma tu contraseña</label>
+      <div class="login-inp-wrap" style="margin-bottom:20px">
+        <input class="login-inp" id="actPwd2" type="password" placeholder="Repite la contraseña">
+      </div>
+      <button class="login-btn" onclick="doActivation()">Activar mi cuenta</button>
+      <div class="login-forgot-wrap" style="margin-top:12px;font-size:12px">Este enlace caduca en 24 h · Si venció, pide uno nuevo a tu ejecutivo Velpay</div>
+    </div>
+    <!-- Estado: cuenta activada -->
+    <div id="actStateDone" style="display:none;text-align:center;padding:8px 0">
+      <div style="width:48px;height:48px;border-radius:50%;background:#f0fdf4;display:flex;align-items:center;justify-content:center;margin:0 auto 16px">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#16a34a" stroke-width="2" style="width:22px;height:22px"><path d="M20 6L9 17l-5-5"/></svg>
+      </div>
+      <div style="font-size:15px;font-weight:600;color:#1a1533;margin-bottom:8px">¡Cuenta activada!</div>
+      <p style="font-size:13px;color:#6b6b88;line-height:1.5;margin-bottom:20px">Tu cuenta está lista. Ahora puedes iniciar sesión con tu correo y la contraseña que acabas de crear.</p>
+      <button class="login-btn" onclick="hideActivationScreen()">Ir al inicio de sesión</button>
+    </div>
   </div>
   <div class="login-screen-foot">© 2026 Velpay Payments &nbsp;·&nbsp; Punto Red &nbsp;·&nbsp; Uso interno</div>
 </div>
@@ -2028,6 +2083,101 @@ body.dark-mode .velpay-form-input,body.dark-mode .velpay-form-select{background:
   </div>
 </div>
 
+<!-- ============ PS · Estado de cuenta (overlay propio) ============ -->
+<div class="edo-overlay" id="psEdoOverlay">
+  <div class="edo-page-header">
+    <div style="display:flex;align-items:center;gap:16px">
+      <button class="edo-back" onclick="closePsEdoCta()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:14px;height:14px"><path d="M19 12H5m0 0l6-6m-6 6l6 6"/></svg>
+        Liquidación
+      </button>
+      <div class="edo-breadcrumb">
+        <span>Liquidación</span><span class="sep">/</span>
+        <span class="cur" id="psEdoTitle">Estado de cuenta</span>
+      </div>
+    </div>
+    <button class="btn btn-primary btn-sm" onclick="window.print()">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:14px;height:14px"><path d="M12 16V4m0 0L7 9m5-5l5 5"/><path d="M4 17v2a1 1 0 001 1h14a1 1 0 001-1v-2"/></svg>
+      Descargar
+    </button>
+  </div>
+
+  <div class="edo-modal">
+    <!-- Resumen del periodo -->
+    <div class="edo-period-row">
+      <div class="edo-period-title" id="psEdoPeriod">Septiembre 2026</div>
+      <span class="badge b-ok" style="font-size:12px"><span class="bd"></span>Pagada</span>
+    </div>
+    <div class="edo-meta" style="margin-bottom:24px">
+      <div class="edo-meta-col">
+        <div class="edo-meta-hd">Proveedor de servicios</div>
+        <div class="edo-meta-body">
+          <div class="edo-meta-name">PUNTO RED S.A. DE C.V.</div>
+          <div class="edo-meta-addr" style="margin-top:4px">RFC: PRE•••••••J21</div>
+        </div>
+      </div>
+      <div class="edo-meta-col">
+        <div class="edo-meta-hd">Comercio</div>
+        <div class="edo-meta-body">
+          <div class="edo-meta-name" id="psEdoComercio">Refaccionaria El Motor</div>
+          <div class="edo-meta-addr" style="margin-top:4px" id="psEdoRfc">RFC: REM•••••••001</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tabs: tipo de destino -->
+    <div class="sec-tabs" style="margin-bottom:20px" id="psEdoTabs">
+      <button class="sec-tab on" data-stab="psedo-comercio" onclick="conTab(this)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:13px;height:13px"><path d="M3 9l1-5h16l1 5"/><path d="M4 9v11h16V9"/><path d="M9 20v-6h6v6"/></svg>
+        Cuenta del comercio
+      </button>
+      <button class="sec-tab" data-stab="psedo-proveedor" onclick="conTab(this)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:13px;height:13px"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg>
+        Cuenta del proveedor de servicios
+      </button>
+    </div>
+
+    <!-- Cuenta del comercio -->
+    <div class="sec-panel on" id="stab-psedo-comercio">
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:20px">
+        <div class="card kpi" style="padding:16px 18px"><div class="lbl">Transacciones</div><div class="val" style="font-size:22px">1,048</div><div class="sub">aprobadas</div></div>
+        <div class="card kpi" style="padding:16px 18px"><div class="lbl">Monto bruto</div><div class="val" style="font-size:22px">$104,800</div><div class="sub">suma del periodo</div></div>
+        <div class="card kpi" style="padding:16px 18px"><div class="lbl">Monto neto dispersado</div><div class="val" style="font-size:22px;color:var(--ok-text)">$101,648</div><div class="sub">a cuenta del comercio</div></div>
+      </div>
+      <div class="edo-tbl-wrap">
+        <table class="edo-tbl">
+          <thead><tr><th>Fecha</th><th>Sucursal</th><th>ID operación</th><th class="r">Monto bruto</th><th class="r">Comisión</th><th class="r">IVA</th><th class="r">Monto neto</th><th>Estatus</th></tr></thead>
+          <tbody>
+            <tr><td>15/sep/2026</td><td>Sucursal Centro</td><td class="mono">VP-882341</td><td class="num r">$4,300.00</td><td class="num r" style="color:var(--text-muted)">−$30.10</td><td class="num r" style="color:var(--text-muted)">−$4.82</td><td class="num r" style="font-weight:500">$4,265.08</td><td><span class="badge b-ok"><span class="bd"></span>Dispersada</span></td></tr>
+            <tr><td>16/sep/2026</td><td>Sucursal Centro</td><td class="mono">VP-882389</td><td class="num r">$2,150.00</td><td class="num r" style="color:var(--text-muted)">−$15.05</td><td class="num r" style="color:var(--text-muted)">−$2.41</td><td class="num r" style="font-weight:500">$2,132.54</td><td><span class="badge b-ok"><span class="bd"></span>Dispersada</span></td></tr>
+            <tr><td>17/sep/2026</td><td>Sucursal Norte</td><td class="mono">VP-882401</td><td class="num r">$1,780.00</td><td class="num r" style="color:var(--text-muted)">−$12.46</td><td class="num r" style="color:var(--text-muted)">−$1.99</td><td class="num r" style="font-weight:500">$1,765.55</td><td><span class="badge b-ok"><span class="bd"></span>Dispersada</span></td></tr>
+          </tbody>
+        </table>
+        <div class="edo-tbl-note">Comisión = tarifa pactada por transacción + IVA. Destino: cuenta bancaria del comercio (BR-057, BR-058).</div>
+      </div>
+    </div>
+
+    <!-- Cuenta del proveedor -->
+    <div class="sec-panel" id="stab-psedo-proveedor">
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:20px">
+        <div class="card kpi" style="padding:16px 18px"><div class="lbl">Transacciones</div><div class="val" style="font-size:22px">282</div><div class="sub">etiquetadas al proveedor</div></div>
+        <div class="card kpi" style="padding:16px 18px"><div class="lbl">Monto bruto</div><div class="val" style="font-size:22px">$28,200</div><div class="sub">suma del periodo</div></div>
+        <div class="card kpi" style="padding:16px 18px"><div class="lbl">Monto neto dispersado</div><div class="val" style="font-size:22px;color:var(--ok-text)">$27,342</div><div class="sub">a cuenta del proveedor</div></div>
+      </div>
+      <div class="edo-tbl-wrap">
+        <table class="edo-tbl">
+          <thead><tr><th>Fecha</th><th>Sucursal</th><th>ID operación</th><th class="r">Monto bruto</th><th class="r">Comisión PS</th><th class="r">IVA</th><th class="r">Monto neto</th><th>Estatus</th></tr></thead>
+          <tbody>
+            <tr><td>15/sep/2026</td><td>Sucursal Centro</td><td class="mono">VP-882350</td><td class="num r">$1,200.00</td><td class="num r" style="color:var(--text-muted)">−$8.40</td><td class="num r" style="color:var(--text-muted)">−$1.34</td><td class="num r" style="font-weight:500">$1,190.26</td><td><span class="badge b-ok"><span class="bd"></span>Dispersada</span></td></tr>
+            <tr><td>16/sep/2026</td><td>Sucursal Norte</td><td class="mono">VP-882390</td><td class="num r">$640.00</td><td class="num r" style="color:var(--text-muted)">−$4.48</td><td class="num r" style="color:var(--text-muted)">−$0.72</td><td class="num r" style="font-weight:500">$634.80</td><td><span class="badge b-ok"><span class="bd"></span>Dispersada</span></td></tr>
+          </tbody>
+        </table>
+        <div class="edo-tbl-note">Solo incluye transacciones cuyo tag de destino apunta a la cuenta del proveedor de servicios (BR-057). Comisión PS sobre estas transacciones (BR-058). Solo consulta — sin acciones de aprobación (BR-062).</div>
+      </div>
+    </div>
+  </div>
+</div>
+
 <!-- ============ MODAL: Rechazo estado de cuenta ============ -->
 <div class="modal-overlay" id="rechazoOverlay" onclick="if(event.target===this)closeRechazo()">
   <div class="modal-box">
@@ -2782,11 +2932,7 @@ body.dark-mode .velpay-form-input,body.dark-mode .velpay-form-select{background:
       </div>
     </div>
     <div class="modal-foot" style="justify-content:space-between">
-      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
-        <span id="lmQrChip"></span>
-        <button class="btn btn-ghost btn-sm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:14px;height:14px"><path d="M1 4v6h6M23 20v-6h-6"/><path d="M20.49 9A9 9 0 005.64 5.64L1 10M23 14l-4.64 4.36A9 9 0 013.51 15"/></svg>Regenerar llave</button>
-        <button class="btn btn-ghost btn-sm" style="color:var(--err-text)">Revocar</button>
-      </div>
+      <span id="lmQrChip"></span>
       <button class="btn btn-ghost btn-sm" onclick="closeLlavesModal()">Cerrar</button>
     </div>
   </div>
@@ -3631,7 +3777,7 @@ document.getElementById("psDispBody").innerHTML=psDispersiones.map(r=>`<tr>
   <td class="num" style="color:var(--text-strong);font-weight:500">${r[9]}</td>
   <td class="mono sub-2">${r[10]}</td>
   <td>${dispEstBadge(r[11])}</td>
-  <td><button class="btn btn-ghost btn-sm">Ver detalle</button></td></tr>`).join("");
+  <td><button class="btn btn-ghost btn-sm" onclick="openPsEdoCta('${r[1]}','${r[2]}','${r[0]}')">Ver estado de cuenta</button></td></tr>`).join("");
 
 /* Llaves y Aprovisionamiento */
 (function renderLlaves(){
@@ -4055,11 +4201,32 @@ function toggleLoginPwd(){
     ?`<path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/>`
     :`<path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>`;
 }
-function toggleLoginTip(){
-  const t=document.getElementById("loginForgotTip");
-  const visible=t.style.display==="block";
-  t.style.display=visible?"none":"block";
-  if(!visible)document.addEventListener("click",()=>{t.style.display="none";},{once:true});
+function loginGoState(state){
+  ["login","recovery","recoverySent"].forEach(s=>{
+    document.getElementById("loginState"+s.charAt(0).toUpperCase()+s.slice(1)).style.display="none";
+  });
+  const map={login:"loginStateLogin",recovery:"loginStateRecovery",recoverySent:"loginStateRecoverySent"};
+  document.getElementById(map[state]).style.display="block";
+}
+function doRecovery(){
+  const email=document.getElementById("recoveryEmail").value.trim();
+  if(!email){document.getElementById("recoveryEmail").classList.add("err-inp");return;}
+  loginGoState("recoverySent");
+}
+function showActivationScreen(){
+  document.getElementById("activationScreen").style.display="flex";
+  document.getElementById("actStateForm").style.display="block";
+  document.getElementById("actStateDone").style.display="none";
+}
+function hideActivationScreen(){
+  document.getElementById("activationScreen").style.display="none";
+}
+function doActivation(){
+  const p1=document.getElementById("actPwd").value;
+  const p2=document.getElementById("actPwd2").value;
+  if(p1.length<8||p1!==p2){return;}
+  document.getElementById("actStateForm").style.display="none";
+  document.getElementById("actStateDone").style.display="block";
 }
 function doLogin(){
   if(_loginAttempts>=3){
@@ -4331,6 +4498,18 @@ $("#drop").addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.pre
 function openConModal(){$("#conOverlay").classList.add("on");document.addEventListener("keydown",conEsc);}
 function closeConModal(){$("#conOverlay").classList.remove("on");document.removeEventListener("keydown",conEsc);}
 function conEsc(e){if(e.key==="Escape")closeConModal();}
+function openPsEdoCta(comercio, sucursal, periodo){
+  document.getElementById("psEdoTitle").textContent = "Estado de cuenta · "+comercio;
+  document.getElementById("psEdoPeriod").textContent = periodo;
+  document.getElementById("psEdoComercio").textContent = comercio;
+  document.getElementById("psEdoRfc").textContent = "Sucursal: "+sucursal;
+  // reset tabs to first
+  document.querySelectorAll("#psEdoTabs .sec-tab").forEach((t,i)=>t.classList.toggle("on",i===0));
+  document.getElementById("stab-psedo-comercio").classList.add("on");
+  document.getElementById("stab-psedo-proveedor").classList.remove("on");
+  document.getElementById("psEdoOverlay").classList.add("on");
+}
+function closePsEdoCta(){document.getElementById("psEdoOverlay").classList.remove("on");}
 function openPeriodDrawer(){$("#periodDrawer").classList.add("on");$("#periodDrawerOverlay").classList.add("on");}
 function closePeriodDrawer(){$("#periodDrawer").classList.remove("on");$("#periodDrawerOverlay").classList.remove("on");}
 /* ---------- Modal QR ---------- */
