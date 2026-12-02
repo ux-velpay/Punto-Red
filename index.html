@@ -60,14 +60,15 @@ a{color:inherit}
 button{font-family:inherit;cursor:pointer}
 :focus-visible{outline:2px solid var(--action-primary);outline-offset:2px;border-radius:6px}
 /* Paginación numerada */
-.tbl-foot{display:flex;justify-content:space-between;align-items:center;padding:14px 20px;border-top:1px solid var(--border);color:var(--text-muted);font-size:13px;gap:14px;flex-wrap:wrap}
+.tbl-foot{display:flex;justify-content:space-between;align-items:center;padding:14px 20px;border-top:1px solid #F3F4F6;color:#6B7280;font-size:13px;gap:14px;flex-wrap:wrap;font-family:"Work Sans",sans-serif}
 .pager{display:flex;align-items:center;gap:4px}
-.pg-arrow,.pg-num{height:34px;min-width:34px;padding:0 6px;display:inline-grid;place-items:center;border:none;background:none;border-radius:8px;font-family:inherit;font-size:14px;color:var(--action-secondary)}
+.pg-arrow,.pg-num{height:32px;min-width:32px;padding:0 6px;display:inline-grid;place-items:center;border:none;background:none;border-radius:8px;font-family:"Work Sans",sans-serif;font-size:13px;color:#374151;cursor:pointer}
 .pg-arrow svg{width:20px;height:20px}
-.pg-num:hover,.pg-arrow:hover:not(:disabled){background:var(--bg-subtle)}
-.pg-num.on{background:var(--action-primary);color:#fff;font-weight:500}
-.pg-arrow:disabled{color:var(--tertiary-border);cursor:default}
-.pg-dots{min-width:22px;text-align:center;color:var(--text-muted)}
+.pg-num:hover,.pg-arrow:hover:not(:disabled){background:#F3F4F6}
+.pg-num.on{background:#754BF1;color:#fff;font-weight:500}
+.pg-arrow:disabled{color:#D1D5DB;cursor:default}
+.pg-dots{min-width:22px;text-align:center;color:#9CA3AF}
+body.dark-mode .tbl-foot{border-top-color:#2B2B2B}
 /* Tabs (perfil) */
 .tabs{display:flex;gap:28px;border-bottom:1px solid var(--border);margin-bottom:22px;flex-wrap:wrap}
 .tab{background:none;border:none;padding:0 0 12px;font-family:inherit;font-size:15px;font-weight:500;color:var(--text-muted);position:relative}
@@ -95,30 +96,36 @@ button{font-family:inherit;cursor:pointer}
 /* ---------- Layout ---------- */
 .app{display:flex;min-height:100vh}
 .sidebar{
-  width:256px;flex-shrink:0;background:var(--bg-sidebar);
-  border-right:1px solid var(--border);
-  display:flex;flex-direction:column;position:sticky;top:0;height:100vh;
+  width:240px;flex-shrink:0;background:#FBFCFD;
+  border-right:1px solid #e5e7eb;
+  display:flex;flex-direction:column;position:sticky;top:0;height:100dvh;
+  font-family:"Work Sans",sans-serif;color:#4b5563;
 }
-.brand{display:flex;align-items:center;gap:10px;padding:24px 22px 20px}
-.brand .logo{height:28px;width:auto;display:block}
-.brand-sep{height:1px;background:var(--border);margin:0 18px 12px}
+.brand{display:flex;align-items:center;gap:8px;padding:24px 16px 20px}
+.brand .logo-box{width:32px;height:32px;background:#754bf1;border-radius:8px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.brand .logo-text{font-size:18px;font-weight:500;color:#111827}
+.brand .badge{font-size:11px;background:#1e1e2a;color:#fff;border-radius:4px;padding:2px 6px}
 
-.nav{flex:1;overflow-y:auto;padding:4px 14px}
+.nav{flex:1;overflow-y:auto;padding:4px 8px}
 .nav-item{
-  display:flex;align-items:center;gap:12px;width:100%;border:none;background:none;
-  padding:11px 12px;border-radius:var(--radius-md);color:var(--text-body);
-  font-size:14.5px;font-weight:500;text-align:left;margin-bottom:2px;
-  transition:background .12s,color .12s;
+  display:flex;align-items:center;gap:12px;width:100%;border:none;background:transparent;
+  padding:8px 12px;border-radius:8px;margin-bottom:2px;
+  color:#4b5563;font-size:14px;font-weight:500;text-align:left;white-space:nowrap;
+  transition:background .25s ease,color .25s ease;
 }
-.nav-item svg{width:19px;height:19px;flex-shrink:0;color:var(--text-strong)}
-.nav-item:hover{background:var(--bg-subtle)}
-.nav-item.active{background:#F3F4F6;border-radius:10px;color:var(--action-secondary)}
-.nav-item.active svg{color:var(--action-primary)}
-.nav-foot{padding:14px 20px}
-.logout{display:flex;align-items:center;gap:10px;border:none;background:none;color:#e5484d;font-weight:500;font-size:14px;padding:6px 0}
-.logout svg{width:18px;height:18px}
-.role-chip{margin:2px 20px 10px;display:inline-flex;align-items:center;gap:7px;background:#f3f0ff;color:var(--action-secondary);
-  border-radius:var(--radius-pill);padding:6px 12px;font-size:12px;font-weight:500;width:calc(100% - 40px)}
+.nav-item svg{width:20px;height:20px;flex-shrink:0;color:currentColor}
+.nav-item:hover:not(.active){background:#F3F4F6;color:#374151}
+.nav-item.active{background:#ECEEF2;color:#374151}
+.nav-sub{list-style:none;margin:2px 0 4px;padding-left:44px;position:relative}
+.nav-sub::before{content:"";position:absolute;left:20px;top:4px;bottom:4px;width:2px;background:#e5e5ec;border-radius:2px}
+.nav-sub a{display:block;padding:8px 12px;border-radius:6px;font-size:14px;font-weight:500;color:#4b5563}
+.nav-sub a.active{background:#ECEEF2;color:#374151}
+.nav-foot{display:flex;align-items:center;gap:8px;padding:12px 12px 20px;border-top:1px solid #e5e7eb}
+.nav-foot .avatar{width:32px;height:32px;border-radius:50%;background:#374151;color:#fff;font-size:12px;font-weight:600;display:inline-flex;align-items:center;justify-content:center}
+.nav-foot .name{font-size:14px;color:#374151}
+.nav-foot .email{font-size:12px;color:#4b5563}
+.role-chip{margin:2px 8px 10px;display:inline-flex;align-items:center;gap:7px;background:#f3f0ff;color:var(--action-secondary);
+  border-radius:var(--radius-pill);padding:6px 12px;font-size:12px;font-weight:500;width:calc(100% - 16px)}
 .role-chip .who{color:var(--text-muted);font-weight:500}
 
 /* role switcher flotante — SOLO prototipo (no existe en el producto real).
@@ -148,7 +155,7 @@ button{font-family:inherit;cursor:pointer}
 .content{padding:12px 34px 48px}
 
 .proto-tag{position:fixed;top:0;right:0;z-index:50;background:#e5484d;color:#fff;font-size:10px;font-weight:500;
-  letter-spacing:1px;padding:5px 46px;transform:rotate(45deg) translate(34px,-6px);box-shadow:0 2px 10px rgba(0,0,0,.2)}
+  letter-spacing:1px;padding:5px 46px;transform:rotate(45deg) translate(10px,-22px);box-shadow:0 2px 10px rgba(0,0,0,.2)}
 
 /* ---------- Buttons ---------- */
 .btn{display:inline-flex;align-items:center;gap:8px;border-radius:var(--radius-md);padding:11px 18px;font-weight:500;font-size:14px;border:1px solid transparent;transition:.12s}
@@ -211,14 +218,25 @@ button{font-family:inherit;cursor:pointer}
 .pill svg{width:16px;height:16px;color:var(--text-muted)}
 
 /* ---------- Table ---------- */
-.tbl-card{overflow:hidden}
-.tbl-scroll{overflow-x:auto}
-table{width:100%;border-collapse:collapse;min-width:720px}
-thead th{text-align:left;font-size:12px;font-weight:500;color:var(--text-muted);text-transform:none;
-  padding:16px 20px;border-bottom:1px solid var(--border);background:#F9FAFB;letter-spacing:.2px}
-tbody td{padding:16px 20px;border-bottom:1px solid var(--border);font-size:13.7px;color:var(--text-body);vertical-align:middle}
+.tbl-card{border:1px solid #E5E7EB;border-radius:10px;overflow:hidden;margin:16px 0;background:#fff}
+.tbl-scroll{overflow-x:auto;overflow-y:clip}
+table{width:100%;border-collapse:separate;border-spacing:0;font-family:"Work Sans",sans-serif}
+thead th{height:36px;padding:0 20px;font-size:12px;font-weight:500;line-height:normal;color:#6B7280;
+  background:#F9FAFB;border-bottom:1px solid #F3F4F6;white-space:nowrap;text-align:left}
+thead th:first-child{border-top-left-radius:9px}
+thead th:last-child{border-top-right-radius:9px}
+tbody td{height:48px;padding:0 20px;font-size:13px;font-weight:400;line-height:normal;
+  color:#374151;background:#fff;border-bottom:1px solid #F3F4F6;vertical-align:middle;
+  white-space:nowrap;max-width:200px;overflow:hidden;text-overflow:ellipsis}
 tbody tr:last-child td{border-bottom:none}
-tbody tr:hover{background:#fbfaff}
+tbody tr:last-child td:first-child{border-bottom-left-radius:9px}
+tbody tr:last-child td:last-child{border-bottom-right-radius:9px}
+tbody tr:hover td{background:#F9FAFB}
+/* Dark mode */
+body.dark-mode .tbl-card{border-color:#2E3033}
+body.dark-mode thead th{color:#ccc;background:transparent;border-color:#2B2B2B}
+body.dark-mode tbody td{color:#ccc;background:transparent;border-color:#2B2B2B}
+body.dark-mode tbody tr:hover td{background:#2A2A2A}
 .num{font-variant-numeric:tabular-nums;font-weight:500;color:var(--text-strong)}
 .mono{font-variant-numeric:tabular-nums}
 .sub-2{color:var(--text-faint);font-size:12px}
@@ -240,6 +258,28 @@ tbody tr:hover{background:#fbfaff}
 .amt-c{color:var(--credit);font-weight:500}
 .amt-d{color:var(--debit);font-weight:500}
 
+/* ---------- Conciliación KPI row ---------- */
+.con-kpi-row{display:grid;grid-template-columns:repeat(6,1fr);border:1px solid #E5E7EB;border-radius:12px;overflow:hidden;background:#fff}
+.con-kpi{padding:20px 20px 18px;border-right:1px solid #E5E7EB;position:relative}
+.con-kpi:last-child{border-right:none}
+.con-kpi__lbl{font-size:13px;color:#6B7280;font-weight:400;margin-bottom:10px;line-height:1.3}
+.con-kpi__val{font-size:28px;font-weight:500;color:#111827;line-height:1;margin-bottom:8px;font-family:"Work Sans",sans-serif}
+.con-kpi__val--muted{color:#6B7280}
+.con-kpi__sub{font-size:12px;color:#9CA3AF}
+.con-kpi--ok .con-kpi__val{color:var(--ok-text)}
+.con-kpi--warn .con-kpi__val{color:var(--warn-text)}
+@media(max-width:1080px){.con-kpi-row{grid-template-columns:repeat(3,1fr)}.con-kpi:nth-child(3){border-right:none}.con-kpi:nth-child(4),.con-kpi:nth-child(5),.con-kpi:nth-child(6){border-top:1px solid #E5E7EB}}
+/* ---------- Period drawer ---------- */
+.period-drawer-overlay{position:fixed;inset:0;z-index:1040;background:rgba(0,0,0,.2);opacity:0;pointer-events:none;transition:opacity .2s}
+.period-drawer-overlay.on{opacity:1;pointer-events:auto}
+.period-drawer{position:fixed;top:0;right:0;bottom:0;width:340px;z-index:1041;background:#fff;border-left:1px solid #E5E7EB;display:flex;flex-direction:column;transform:translateX(100%);transition:transform .22s cubic-bezier(.4,0,.2,1)}
+.period-drawer.on{transform:translateX(0)}
+.period-drawer__head{display:flex;align-items:center;justify-content:space-between;padding:20px 24px;border-bottom:1px solid #E5E7EB;flex-shrink:0}
+.period-drawer__title{font-size:15px;font-weight:500;color:#111827}
+.period-drawer__close{background:none;border:none;cursor:pointer;color:#6B7280;padding:4px;border-radius:6px;display:grid;place-items:center}
+.period-drawer__close:hover{background:#F3F4F6}
+.period-drawer__body{flex:1;overflow-y:auto;padding:4px 24px}
+.period-drawer__foot{padding:16px 24px;border-top:1px solid #E5E7EB;flex-shrink:0}
 /* ---------- Conciliación ---------- */
 .drop{border:2px dashed var(--border-strong);border-radius:var(--radius-lg);padding:34px;text-align:center;background:#fbfaff;transition:.15s}
 .drop:hover{border-color:var(--action-primary);background:#f6f2ff}
@@ -273,7 +313,7 @@ tbody tr:hover{background:#fbfaff}
 .hamb{display:none}
 @media(max-width:1080px){.kpi-grid{grid-template-columns:repeat(2,1fr)}.two-col{grid-template-columns:1fr}}
 @media(max-width:820px){
-  .sidebar{position:fixed;z-index:40;transform:translateX(-100%);transition:.25s;box-shadow:var(--shadow-pop)}
+  .sidebar{position:fixed;left:0;top:0;bottom:0;z-index:120;transform:translateX(-100%);transition:transform .25s ease}
   .sidebar.open{transform:none}
   .hamb{display:inline-grid;place-items:center;width:42px;height:42px;border-radius:12px;border:1px solid var(--border-strong);background:#fff}
   .hamb svg{width:20px;height:20px;color:var(--text-strong)}
@@ -431,37 +471,52 @@ tbody tr:hover{background:#fbfaff}
 .det-aj .aj-tipo{display:inline-flex;padding:2px 8px;border-radius:99px;font-size:11px;font-weight:500}
 .det-aj .aj-monto{font-variant-numeric:tabular-nums;font-weight:500;text-align:right}
 @media(max-width:580px){.drawer{width:100vw}}
-/* ---------- Modal Estado de Cuenta ---------- */
-.edo-overlay{position:fixed;inset:0;background:rgba(0,0,0,.18);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);z-index:90;display:none;justify-content:flex-end;align-items:flex-start;padding:16px 16px 16px 0}
-.edo-overlay.on{display:flex;animation:fade .2s ease}
-@keyframes edoSlide{from{transform:translateX(calc(100% + 16px))}to{transform:translateX(0)}}
-.edo-modal{background:#fff;border-radius:16px;width:640px;max-width:calc(100vw - 32px);height:calc(100vh - 32px);display:flex;flex-direction:column;box-shadow:0 8px 48px rgba(0,0,0,.14);overflow:hidden;animation:edoSlide .28s cubic-bezier(.4,0,.2,1)}
-.edo-close{position:absolute;top:14px;right:16px;width:32px;height:32px;border-radius:50%;background:var(--bg-subtle);border:1px solid var(--border);display:grid;place-items:center;color:var(--text-muted);cursor:pointer;z-index:2}
-.edo-close svg{width:15px;height:15px}
-.edo-doc{flex:1;overflow-y:auto;padding:24px 28px 16px;position:relative}
-.edo-doc-head{display:flex;align-items:center;gap:12px;padding-bottom:16px;border-bottom:1px solid var(--border);margin-bottom:18px}
-.edo-doc-title{font-size:17px;font-weight:600;color:#6b7280}
-.edo-meta{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--border);border-radius:10px;overflow:hidden;margin-bottom:18px;font-size:13px}
+/* ---------- Página Estado de Cuenta (full-screen) ---------- */
+.edo-overlay{position:fixed;top:0;right:0;bottom:0;left:256px;background:#f5f5f7;z-index:39;display:none;flex-direction:column;overflow:hidden}
+.edo-overlay.on{display:flex;animation:fade .18s ease}
+@media(max-width:768px){.edo-overlay{left:0;z-index:90}}
+.edo-page-header{display:flex;align-items:center;justify-content:space-between;padding:14px 32px;background:#fff;border-bottom:1px solid var(--border);flex-shrink:0}
+.edo-breadcrumb{display:flex;align-items:center;gap:8px;font-size:15px;font-weight:600;color:var(--text-strong)}
+.edo-breadcrumb .sep{color:#754bf1;font-weight:400}
+.edo-breadcrumb .cur{color:#754bf1}
+.edo-back{display:flex;align-items:center;gap:5px;font-size:13px;color:var(--text-muted);background:none;border:none;cursor:pointer;padding:6px 10px;border-radius:8px;transition:.12s}
+.edo-back:hover{background:var(--bg-subtle);color:var(--text-strong)}
+.edo-modal{flex:1;overflow-y:auto;padding:28px 32px 40px}
+.edo-period-row{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}
+.edo-period-title{font-size:22px;font-weight:700;color:var(--text-strong)}
+.edo-badges{display:flex;align-items:center;gap:8px}
+.edo-ver-badge{display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:99px;background:#ecfdf5;color:#059669;font-size:12px;font-weight:600}
+.edo-ver-dot{width:7px;height:7px;border-radius:50%;background:#059669}
+.edo-status-badge{display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:99px;background:#fffbeb;color:#d97706;font-size:12px;font-weight:600;border:1px solid #fde68a}
+.edo-status-dot{width:7px;height:7px;border-radius:50%;background:#d97706}
+.edo-status-lbl{font-size:12px;color:var(--text-muted);text-transform:uppercase;letter-spacing:.5px;font-weight:600;margin-bottom:10px;margin-top:20px}
+.edo-meta{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--border);border-radius:12px;overflow:hidden;margin-bottom:24px;font-size:13px;background:#fff}
 .edo-meta-col{padding:0}
 .edo-meta-col:first-child{border-right:1px solid var(--border)}
-.edo-meta-hd{background:#f4f5f6;color:#6b7280;font-weight:600;font-size:11px;text-transform:uppercase;letter-spacing:.6px;padding:8px 16px}
-.edo-meta-body{padding:14px 16px}
-.edo-meta-name{font-size:14px;font-weight:600;color:var(--text-strong);margin-bottom:4px}
-.edo-meta-addr{color:var(--text-muted);font-size:12px;line-height:1.55}
-.edo-meta-period{font-size:13.5px;font-weight:500;color:var(--text-strong);margin-bottom:12px}
-.edo-totals{display:flex;flex-direction:column;gap:3px}
-.edo-totals .etr{display:flex;justify-content:space-between;font-size:13px;gap:24px;color:var(--text-muted)}
-.edo-totals .etr b{color:var(--text-strong);font-variant-numeric:tabular-nums}
-.edo-totals .etr.grand{color:var(--text-strong);font-weight:600;border-top:1px solid var(--border);margin-top:6px;padding-top:6px;font-size:14px}
-.edo-tbl{width:100%;border-collapse:collapse;font-size:12.5px;margin-top:4px}
-.edo-tbl thead th{background:#f4f5f6;color:#6b7280;font-weight:600;padding:9px 11px;text-align:left;border-bottom:1px solid #e5e7eb}
+.edo-meta-hd{background:#f4f5f6;color:#6b7280;font-weight:600;font-size:11px;text-transform:uppercase;letter-spacing:.6px;padding:10px 20px}
+.edo-meta-body{padding:18px 20px}
+.edo-meta-name{font-size:15px;font-weight:700;color:var(--text-strong);margin-bottom:4px}
+.edo-meta-addr{color:var(--text-muted);font-size:13px;line-height:1.55}
+.edo-meta-period{font-size:15px;font-weight:600;color:#754bf1;margin-bottom:16px}
+.edo-fin-row{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--text-muted);padding:3px 0}
+.edo-fin-row b{color:var(--text-strong);font-variant-numeric:tabular-nums}
+.edo-fin-sep{border:none;border-top:1px solid var(--border);margin:10px 0}
+.edo-fin-net{font-size:14px;font-weight:600;color:var(--text-strong)}
+.edo-fin-total{font-size:16px;font-weight:700;color:var(--text-strong)}
+.edo-fin-total-val{font-size:16px;font-weight:700;color:#754bf1}
+.edo-tbl-wrap{border:1px solid var(--border);border-radius:12px;overflow:hidden;background:#fff;margin-bottom:24px}
+.edo-tbl{width:100%;border-collapse:collapse;font-size:13px}
+.edo-tbl thead th{background:#f4f5f6;color:#6b7280;font-weight:600;padding:10px 14px;text-align:left;border-bottom:1px solid #e5e7eb;white-space:nowrap}
 .edo-tbl thead th.r{text-align:right}
-.edo-tbl tbody td{padding:8px 11px;border-bottom:1px solid var(--border);color:var(--text-body);vertical-align:middle}
-.edo-tbl tbody tr:last-child td{border-bottom:none}
-.edo-tbl tbody tr:hover{background:#f9fafb}
-.edo-tbl .n{text-align:right;font-variant-numeric:tabular-nums}
-.edo-tbl .muted{color:var(--text-faint)}
-.edo-footer{display:flex;justify-content:flex-end;align-items:center;gap:10px;padding:14px 24px;border-top:1px solid var(--border);background:#fff;flex-shrink:0}
+.edo-tbl td{padding:9px 14px;border-bottom:1px solid #f0f0f4;color:var(--text-body);vertical-align:middle;font-variant-numeric:tabular-nums}
+.edo-tbl tr:last-child td{border-bottom:none}
+.edo-tbl .r{text-align:right}
+.edo-tbl .grp-hd td{background:#f8f7ff;color:#754bf1;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.6px;padding:7px 14px;border-bottom:1px solid #ede9ff}
+.edo-tbl .subtot td{background:#f8f7ff;font-weight:600;color:var(--text-strong);border-top:1px solid #ede9ff;border-bottom:1px solid #ede9ff}
+.edo-tbl .subtot-dist td{background:#f0eeff;font-weight:700;color:#4c3b9e;border-top:1px dashed #c4b5fd;border-bottom:1px solid #c4b5fd}
+.edo-tbl .grand-tot td{background:#f0eeff;font-weight:700;color:var(--text-strong);border-top:2px solid #754bf1}
+.edo-tbl-note{font-size:12px;color:var(--text-faint);padding:10px 14px;border-top:1px solid var(--border);background:#fff}
+.edo-footer{display:flex;justify-content:flex-end;align-items:center;gap:12px;padding:16px 32px;border-top:1px solid var(--border);background:#fff;flex-shrink:0}
 .btn-danger{background:#e5484d;color:#fff;border-color:transparent}
 .btn-danger:hover{background:#c93c41}
 .btn-success{background:#188a4a;color:#fff;border-color:transparent}
@@ -621,6 +676,172 @@ tbody tr:hover{background:#fbfaff}
 .cp-bank-foot button{background:none;border:none;color:var(--action-primary);font-size:13px;font-weight:500;cursor:pointer;display:flex;align-items:center;gap:5px}
 @media(max-width:960px){.cp-fields{grid-template-columns:repeat(2,1fr)}.cp-body{padding:16px}.cp-bank-cols{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:780px){.cp-grid{grid-template-columns:1fr}.cp-topbar{padding:12px 16px}.cp-tabs-bar{padding:0 16px}.cp-body{padding:16px}}
+/* ---- Bell / Avisos ---- */
+.bell-btn{background:none;border:none;cursor:pointer;width:36px;height:36px;display:grid;place-items:center;border-radius:9px;color:var(--text-muted);position:relative;flex-shrink:0}
+.bell-btn:hover{background:var(--bg-subtle)}
+.bell-btn svg{width:19px;height:19px}
+.bell-badge{position:absolute;top:5px;right:5px;width:8px;height:8px;border-radius:50%;background:#e05a4f;border:2px solid #fff}
+.bell-popover{position:absolute;top:calc(100% + 8px);right:0;width:320px;background:#fff;border:1px solid #E5E7EB;border-radius:12px;box-shadow:0 8px 24px rgba(0,0,0,.1);z-index:500;display:none;overflow:hidden}
+.bell-popover.on{display:block}
+.bell-pop__head{display:flex;align-items:center;justify-content:space-between;padding:14px 16px 10px;border-bottom:1px solid #F3F4F6}
+.bell-pop__title{font-size:13px;font-weight:600;color:#111827}
+.bell-pop__unread{font-size:11.5px;color:#754BF1;font-weight:500;background:#F5F3FF;padding:2px 8px;border-radius:999px}
+.bell-pop__list{display:flex;flex-direction:column}
+.bell-pop__item{display:flex;align-items:flex-start;gap:10px;padding:12px 16px;border-bottom:1px solid #F9FAFB;cursor:default}
+.bell-pop__item--unread{background:#FAFAF9}
+.bell-pop__ic{width:28px;height:28px;border-radius:8px;display:grid;place-items:center;flex-shrink:0}
+.bell-pop__body{flex:1;min-width:0}
+.bell-pop__name{font-size:12.5px;color:#111827;line-height:1.4;font-weight:400}
+.bell-pop__item--unread .bell-pop__name{font-weight:500}
+.bell-pop__time{font-size:11px;color:#9CA3AF;margin-top:3px}
+.bell-pop__more{display:block;width:100%;padding:11px 16px;border:none;background:none;font-size:13px;font-weight:500;color:#754BF1;cursor:pointer;text-align:center;border-top:1px solid #F3F4F6}
+.bell-pop__more:hover{background:#F9FAFB}
+.aviso-list{display:flex;flex-direction:column}
+.aviso-row{display:flex;align-items:flex-start;gap:14px;padding:14px 0;border-bottom:1px solid var(--border)}
+.aviso-row:last-child{border-bottom:none}
+.aviso-ic{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;flex-shrink:0;margin-top:1px}
+.aviso-ic svg{width:17px;height:17px}
+.aviso-body{flex:1;min-width:0}
+.aviso-title{font-weight:500;color:var(--text-strong);font-size:13.5px;margin-bottom:2px}
+.aviso-desc{font-size:12.5px;color:var(--text-muted);line-height:1.5}
+.aviso-time{font-size:11.5px;color:var(--text-faint);margin-top:4px}
+.aviso-row.unread .aviso-title::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--action-primary);margin-right:7px;vertical-align:middle}
+
+/* ── Alta Comercio Workspace ── */
+.wsp-overlay{position:fixed;inset:0;z-index:9050;background:#F4F5F7;display:none;flex-direction:column;overflow:hidden}
+.wsp-topbar{background:#fff;border-bottom:1px solid #E5E7EB;padding:0 24px;height:56px;display:flex;align-items:center;gap:12px;flex-shrink:0}
+.wsp-topbar-back{background:none;border:none;cursor:pointer;color:#6B7280;display:flex;align-items:center;gap:6px;font-size:13px;padding:6px 10px;border-radius:8px;transition:background .15s}
+.wsp-topbar-back:hover{background:#F3F4F6;color:#374151}
+.wsp-topbar-title{font-weight:700;font-size:15px;color:#1A1A2E}
+.wsp-topbar-steps{margin-left:auto;display:flex;align-items:center;gap:6px}
+.wsp-step-dot{width:8px;height:8px;border-radius:50%;background:#E5E7EB;transition:background .2s}
+.wsp-step-dot.done{background:#754BF1}
+.wsp-step-dot.active{background:#754BF1;box-shadow:0 0 0 3px rgba(117,75,241,.2)}
+.wsp-body{display:flex;flex:1;overflow:hidden}
+.wsp-sidebar{width:228px;background:#fff;border-right:1px solid #E5E7EB;padding:24px 14px;display:flex;flex-direction:column;gap:4px;flex-shrink:0;overflow-y:auto}
+.wsp-sidebar-label{font-size:10px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:#9CA3AF;padding:4px 8px;margin-bottom:4px}
+.wsp-nav-item{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:9px;font-size:13.5px;font-weight:500;color:#374151;cursor:pointer;border:none;background:none;width:100%;text-align:left;transition:background .15s}
+.wsp-nav-item:hover{background:#F9FAFB}
+.wsp-nav-item.active{background:#F3EDFE;color:#5B2FD6;font-weight:600}
+.wsp-nav-item.done{color:#065F46}
+.wsp-nav-item.locked{color:#9CA3AF;cursor:not-allowed}
+.wsp-nav-ic{width:28px;height:28px;border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0}
+.wsp-nav-item.active .wsp-nav-ic{background:#EDE9FE}
+.wsp-nav-item.done .wsp-nav-ic{background:#D1FAE5}
+.wsp-nav-item:not(.active):not(.done):not(.locked) .wsp-nav-ic{background:#F3F4F6}
+.wsp-nav-item.locked .wsp-nav-ic{background:#F9FAFB}
+.wsp-nav-check{margin-left:auto;color:#059669;font-size:14px;display:none}
+.wsp-nav-item.done .wsp-nav-check{display:block}
+.wsp-content{flex:1;overflow-y:auto;padding:36px 44px}
+.wsp-panel{display:none}
+.wsp-panel.on{display:block}
+.wsp-panel-title{font-size:20px;font-weight:700;color:#1A1A2E;margin-bottom:4px}
+.wsp-panel-sub{font-size:13px;color:#6B7280;margin-bottom:28px;line-height:1.6}
+.wsp-card{background:#fff;border-radius:12px;border:1px solid #E5E7EB;overflow:hidden;margin-bottom:16px}
+.wsp-card-title{font-size:13px;font-weight:400;color:#111827;padding:14px 20px;background:#F9FAFB;border-bottom:1px solid #E5E7EB}
+.wsp-card-body{padding:24px 20px}
+.wsp-card-title-ic{display:none}
+.wsp-form-row{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px}
+.wsp-form-row.cols3{grid-template-columns:1fr 1fr 1fr}
+.wsp-form-row.full{grid-template-columns:1fr}
+.wsp-field{display:flex;flex-direction:column;gap:5px}
+.wsp-label{font-size:11.5px;font-weight:600;color:#374151;text-transform:uppercase;letter-spacing:.5px}
+.req{color:#EF4444;margin-left:2px;display:inline;white-space:nowrap}
+.wsp-input,.wsp-select{border:1.5px solid #E5E7EB;border-radius:8px;padding:9px 12px;font-size:13.5px;color:#1A1A2E;background:#fff;width:100%;transition:border-color .15s;font-family:inherit}
+.wsp-input:focus,.wsp-select:focus{outline:none;border-color:#754BF1;box-shadow:0 0 0 3px rgba(117,75,241,.1)}
+.wsp-input.err,.wsp-select.err{border-color:#EF4444}
+.wsp-hint{font-size:11.5px;color:#9CA3AF;margin-top:3px}
+.wsp-rfc-box{max-width:520px;margin:0 auto;text-align:center;padding:40px 0}
+.wsp-rfc-icon{width:64px;height:64px;border-radius:16px;background:#F3EDFE;display:flex;align-items:center;justify-content:center;font-size:28px;margin:0 auto 20px}
+.wsp-rfc-search-row{display:flex;gap:10px;margin-top:24px}
+.wsp-rfc-search-row input{flex:1;border:1.5px solid #E5E7EB;border-radius:9px;padding:11px 14px;font-size:14px;color:#1A1A2E;font-family:inherit}
+.wsp-rfc-search-row input:focus{outline:none;border-color:#754BF1;box-shadow:0 0 0 3px rgba(117,75,241,.1)}
+.wsp-rfc-result{margin-top:20px;border-radius:12px;padding:16px 20px;text-align:left;display:none}
+.wsp-rfc-result.ok{background:#ECFDF5;border:1px solid #A7F3D0}
+.wsp-rfc-result.err{background:#FEF2F2;border:1px solid #FECACA}
+.wsp-rfc-result.info{background:#EFF6FF;border:1px solid #BFDBFE}
+.wsp-doc-cat{margin-bottom:0}
+.wsp-doc-cat-title{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.8px;color:#9CA3AF;margin-bottom:10px}
+.wsp-doc-item{display:flex;align-items:center;gap:14px;padding:12px 16px;background:#F9FAFB;border:1px solid #E5E7EB;border-radius:10px;margin-bottom:8px}
+.wsp-doc-ic{width:36px;height:36px;border-radius:9px;background:#EDE9FE;display:flex;align-items:center;justify-content:center;font-size:17px;flex-shrink:0}
+.wsp-doc-info{flex:1;min-width:0}
+.wsp-doc-name{font-size:13px;font-weight:600;color:#1A1A2E}
+.wsp-doc-hint{font-size:11.5px;color:#9CA3AF;margin-top:2px}
+.wsp-doc-btn{font-size:12px;padding:6px 14px;border-radius:7px;border:1.5px solid #E5E7EB;background:#fff;cursor:pointer;color:#374151;white-space:nowrap;transition:border-color .15s}
+.wsp-doc-btn:hover{border-color:#754BF1;color:#5B2FD6}
+.wsp-doc-btn.uploaded{border-color:#A7F3D0;background:#ECFDF5;color:#065F46}
+.wsp-confirm-row{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid #F3F4F6;font-size:13.5px}
+.wsp-confirm-row:last-child{border-bottom:none}
+.wsp-confirm-key{color:#6B7280;font-weight:500}
+.wsp-confirm-val{color:#1A1A2E;font-weight:600;text-align:right}
+.wsp-footer{background:#fff;border-top:1px solid #E5E7EB;padding:16px 44px;display:flex;align-items:center;justify-content:space-between;flex-shrink:0}
+.wsp-success{text-align:center;padding:60px 20px}
+.wsp-success-ic{width:72px;height:72px;border-radius:20px;background:#D1FAE5;display:flex;align-items:center;justify-content:center;font-size:32px;margin:0 auto 24px}
+
+/* ── Commerce Workspace sidebar ── */
+.commerce-workspace{display:flex;align-items:stretch;flex:1;min-height:0;background:#fff;overflow:hidden}
+.commerce-workspace__sidebar{width:280px;flex-shrink:0;overflow-y:auto;background:#fff;border-right:1px solid #E5E7EB;font-family:"Work Sans",sans-serif}
+.commerce-workspace__sidebar-header{display:flex;align-items:center;gap:10px;padding:20px 20px 16px;border-bottom:1px solid #E5E7EB}
+.commerce-workspace__back{display:flex;align-items:center;flex-shrink:0;padding:4px;background:none;border:none;cursor:pointer;color:#6B7280;border-radius:6px;transition:background .15s}
+.commerce-workspace__back:hover{background:#F3F4F6}
+.commerce-workspace__name{flex:1;min-width:0;font-size:15px;font-weight:400;color:#111827;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.commerce-workspace__badge{display:inline-flex;align-items:center;gap:4px;flex-shrink:0;padding:2px 8px;border-radius:999px;font-size:11px;white-space:nowrap}
+.commerce-workspace__badge::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.commerce-workspace__badge--purple{background:#F5F3FF;color:#754BF1}
+.commerce-workspace__badge--green{background:#E8FFF4;color:#027A48}
+.commerce-workspace__badge--gray{background:#F3F4F6;color:#464646}
+.commerce-workspace__menu{padding:12px 12px 24px 20px}
+.commerce-workspace__family-label{margin:20px 0 4px;padding:4px 12px;font-size:11px;font-weight:600;letter-spacing:.8px;text-transform:uppercase;color:#9CA3AF}
+.commerce-workspace__item{display:block;width:100%;padding:10px 14px;border-radius:10px;border:none;background:none;font-family:"Work Sans",sans-serif;font-size:13px;font-weight:400;color:#4B5563;text-align:left;cursor:pointer;transition:color .12s,background .12s}
+.commerce-workspace__item:hover{background:#F9FAFB;color:#111827}
+.commerce-workspace__item--active,.commerce-workspace__item--active:hover{background:#F0F0F3;color:#111827}
+.commerce-workspace__item--done{color:#027A48}
+.commerce-workspace__item--done:hover{background:#F9FAFB;color:#027A48}
+.commerce-workspace__item--locked{opacity:.4;cursor:not-allowed;pointer-events:none}
+.commerce-workspace__content{flex:1;min-width:0;padding:32px 48px 60px 40px;overflow-y:auto}
+.commerce-workspace__title{margin:0 0 24px;font-size:20px;font-weight:400;color:#111827}
+@media(max-width:991.98px){
+  .commerce-workspace{flex-direction:column}
+  .commerce-workspace__sidebar{width:auto;position:static;height:auto;border-right:none;border-bottom:1px solid #E5E7EB}
+  .commerce-workspace__content{padding:24px 16px 40px}
+}
+
+/* ── Module options row ── */
+.velpay-module-options{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:16px}
+@media(max-width:991.98px){.velpay-module-options{gap:6px}.velpay-search-bar{flex-basis:100%}}
+
+/* ── Search bar ── */
+.velpay-search-bar{flex:1 1 0%;min-width:0}
+.search-bar{position:relative;display:flex;align-items:center}
+.search-icon{position:absolute;z-index:2;margin-left:14px;width:16px;height:16px;opacity:.4;flex-shrink:0}
+.search-input{width:100%;height:38px;padding:0 16px 0 40px;border:1px solid #E5E7EB;border-radius:10px;background:#fff;color:#374151;font-family:"Work Sans",sans-serif;font-size:14px;line-height:21px;outline:none;transition:border-color .15s,box-shadow .15s}
+.search-input::placeholder{color:#9CA3AF;font-size:14px}
+.search-input:focus{border-color:#C4B5FD;box-shadow:0 0 0 3px rgba(117,75,241,.08)}
+
+/* ── Chips ── */
+.velpay-chip{display:inline-flex;align-items:center;justify-content:center;height:38px;padding:8px 12px;border:none;border-radius:10px;box-shadow:inset 0 0 0 1px #D0D5DD;background:#fff;color:#9B9A9B;font-family:"Work Sans",sans-serif;font-size:14px;line-height:24px;white-space:nowrap;cursor:pointer;transition:background-color .2s ease-in-out,box-shadow .2s ease-in-out}
+.velpay-chip svg{width:16px;height:16px;flex-shrink:0}
+.velpay-chip span{margin-left:8px}
+.velpay-chip:hover{background:#F9FAFB}
+.velpay-chip select{border:none;background:transparent;font-family:"Work Sans",sans-serif;font-size:14px;color:#374151;font-weight:500;outline:none;cursor:pointer;margin-left:8px}
+
+/* ── Secondary outline button ── */
+.secondary-button-outline{display:inline-flex;align-items:center;gap:7px;height:38px;min-width:110px;padding:9px 18px;border:1px solid #D0D5DD;border-radius:8px;background:#fff;color:#374151;box-shadow:0 1px 2px rgba(16,24,40,.05);font-family:"Work Sans",sans-serif;font-size:14px;font-weight:500;letter-spacing:-0.32px;white-space:nowrap;cursor:pointer;transition:background-color .2s ease-in-out,box-shadow .2s ease-in-out}
+.secondary-button-outline:hover{background:#F9FAFB;box-shadow:none}
+.secondary-button-outline svg{width:16px;height:16px;flex-shrink:0}
+
+/* ── Form labels, inputs, selects ── */
+.velpay-form-label{display:block;margin:5px;font-family:"Work Sans",sans-serif;font-size:14px;font-weight:400;color:#424242;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.velpay-form-description{font-size:16px;color:#464646;opacity:.7}
+.velpay-form-input,.velpay-form-select{box-sizing:border-box;width:100%;max-width:100%;height:40px;margin-top:10px;padding:0 12px;border:1px solid #D0D5DD;border-radius:8px;background:#fff;color:#111827;font-family:"Work Sans",sans-serif;font-size:14px;line-height:21px}
+.velpay-form-input::placeholder{color:#6B7280}
+.velpay-form-select{appearance:none;padding-right:36px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%236B7280' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center}
+.velpay-form-input:focus,.velpay-form-select:focus{outline:none;border-color:#754BF1;box-shadow:0 0 0 2px #F4ECFF}
+.velpay-form-input:disabled,.velpay-form-select:disabled{background:#F3F4F6}
+.is-invalid{border:1px solid #DC3545!important}
+.invalid-feedback{color:#DC3545;font-size:14px}
+@media(max-width:991.98px){.velpay-form-input,.velpay-form-select{font-size:16px}}
+body.dark-mode .velpay-form-input,body.dark-mode .velpay-form-select{background:#313131;color:#ccc;border-color:#444}
 </style>
 </head>
 <body>
@@ -670,21 +891,30 @@ tbody tr:hover{background:#fbfaff}
   <!-- ============ SIDEBAR ============ -->
   <aside class="sidebar" id="sidebar">
     <div class="brand">
-      <svg class="logo" viewBox="0 0 417 99" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Velpay">
-        <mask id="vlmask" style="mask-type:luminance" maskUnits="userSpaceOnUse" x="0" y="0" width="119" height="97"><path fill-rule="evenodd" clip-rule="evenodd" d="M0.383057 0H118.001V96.9023H0.383057V0Z" fill="white"/></mask>
-        <g mask="url(#vlmask)"><path fill-rule="evenodd" clip-rule="evenodd" d="M100.454 45.2799L94.209 51.5245L94.2134 51.512C94.2134 51.512 93.1082 52.6631 91.957 51.512L91.9603 51.5235L66.3947 25.9573C66.1347 25.5949 65.7646 24.8226 66.4905 24.0113L79.2563 11.1212C79.6395 10.8514 80.4464 10.4786 81.28 11.3117L81.262 11.2581L106.635 36.631L106.627 36.6277C106.627 36.6277 107.608 37.5742 106.844 38.6273L100.454 45.2799ZM60.0134 85.6227C59.6335 85.8926 58.8206 86.2774 57.9815 85.4377L57.9859 85.453L17.8809 45.3486L11.8644 39.1438L11.8776 39.1477C11.8776 39.1477 10.7264 38.043 11.8776 36.8918L11.8754 36.8924L21.1598 27.3978L60.1005 66.3379L66.4568 60.1151L27.4915 21.2609L37.3107 11.4363C37.5275 11.2398 38.4854 10.4882 39.4866 11.4511L85.8461 57.8117C86.1045 58.139 86.5988 58.9848 85.7668 59.8694L60.0134 85.6227ZM116.496 34.2355L83.7664 1.50726C81.7564 -0.502236 78.484 -0.501689 76.474 1.5078L59.1659 18.8165L41.8566 1.50726C39.846 -0.503331 36.5743 -0.501689 34.5642 1.5078L1.88192 34.2147C-0.0996543 36.2001 -0.118813 39.4495 1.83868 41.4568L11.6425 51.5185L55.5202 95.3956C56.5252 96.4001 57.8455 96.9026 59.1659 96.9026C60.4856 96.9026 61.807 96.3995 62.8126 95.395L93.6206 64.587L106.714 51.4944L116.528 41.4968C118.504 39.4873 118.49 36.2292 116.496 34.2355Z" fill="#2D006D"/></g>
-        <path fill-rule="evenodd" clip-rule="evenodd" d="M209.184 16.7993H201.096C200.323 16.7993 199.636 17.2964 199.395 18.0315L184.45 63.5349C183.912 65.1733 181.597 65.1793 181.05 63.5448L165.831 18.0687C165.587 17.3385 164.902 16.8458 164.133 16.8458H156.186C154.942 16.8458 154.077 18.083 154.503 19.2511L176.278 78.8982C176.536 79.6048 177.207 80.0745 177.96 80.0745H187.901C188.658 80.0745 189.333 79.5983 189.587 78.885L210.871 19.1914C211.287 18.0255 210.422 16.7993 209.184 16.7993Z" fill="#2D006D"/>
-        <path fill-rule="evenodd" clip-rule="evenodd" d="M236.147 50.8929H218.305C217.786 50.8929 217.382 50.4079 217.508 49.9049C218.823 44.6597 222.667 41.5193 228.083 41.5193C232.794 41.5193 236.465 44.4796 236.964 50.0198C237.007 50.4884 236.617 50.8929 236.147 50.8929ZM228.349 32.8525C214.907 32.8525 205.445 42.5803 205.445 56.465C205.445 69.2867 214.73 80.0748 229.677 80.0748C239.004 80.0748 245.342 75.6228 247.222 74.1136C247.565 73.8388 247.665 73.3626 247.457 72.9761L243.976 66.5114C243.716 66.0291 243.099 65.8813 242.657 66.2043C240.827 67.5383 236.103 70.5238 230.472 70.5238C224.158 70.5238 218.391 66.9356 217.128 59.9749C216.998 59.2551 217.555 58.5878 218.286 58.5878L247.153 58.5873C247.672 58.5873 248.105 58.1899 248.145 57.6731C248.224 56.6769 248.335 55.1124 248.335 54.2541C248.335 42.3148 241.348 32.8525 228.349 32.8525Z" fill="#2D006D"/>
-        <path fill-rule="evenodd" clip-rule="evenodd" d="M299.15 70.6137C291.722 70.6137 287.92 63.7165 287.92 56.7318C287.92 46.7385 293.402 42.4929 299.239 42.4929C305.87 42.4929 310.47 48.0643 310.47 56.6431C310.47 65.5738 305.342 70.6137 299.15 70.6137ZM301.804 32.8525C293.481 32.8525 289.292 37.4233 287.872 39.3945C287.693 39.6424 287.301 39.5111 287.301 39.2056V36.5163C287.301 35.0793 286.136 33.9145 284.699 33.9145H279.645C278.208 33.9145 277.044 35.0793 277.044 36.5163V94.2835C277.044 95.6186 278.126 96.7009 279.461 96.7009H285.857C287.191 96.7009 288.274 95.6186 288.274 94.2835V77.7768V75.1898C288.274 74.7749 288.786 74.5724 289.062 74.8827C290.617 76.6328 294.524 80.0742 301.185 80.0742C313.034 80.0742 321.788 70.7893 321.788 56.4645C321.788 42.4916 314.006 32.8525 301.804 32.8525Z" fill="#2D006D"/>
-        <path fill-rule="evenodd" clip-rule="evenodd" d="M353.822 59.4707C353.822 64.9535 349.577 71.3208 343.652 71.3208C339.054 71.3208 336.843 68.4918 336.843 65.4839C336.843 59.2053 346.128 58.4104 351.877 58.4104H353.822V59.4707ZM346.128 32.8525C338.742 32.8525 333.126 35.5074 330.355 37.1523C329.249 37.8092 328.858 39.2133 329.458 40.3508L332.237 45.6189C332.473 46.0667 333.034 46.2238 333.462 45.9523C335.271 44.8022 340.006 42.1391 345.066 42.1391C350.02 42.1391 353.734 44.1716 353.734 50.0966V50.7163H352.23C344.889 50.7163 325.525 51.6879 325.525 66.0149C325.525 75.0344 332.775 80.0742 340.823 80.0742C351.08 80.0742 354.617 72.1173 354.528 72.1173H354.705V77.5984C354.705 78.9658 355.814 80.0742 357.182 80.0742H362.386C363.761 80.0742 364.875 78.9597 364.875 77.5858V50.805C364.875 39.3972 357.979 32.8525 346.128 32.8525Z" fill="#2D006D"/>
-        <path fill-rule="evenodd" clip-rule="evenodd" d="M415.675 32.7163H404.84C404.552 32.7163 404.296 32.9019 404.206 33.1756L392.874 67.8115H392.696L380.539 33.2955C380.417 32.9484 380.089 32.7163 379.721 32.7163H369.001C368.379 32.7163 367.959 33.3518 368.204 33.9239L387.729 79.6556C387.851 79.9413 387.852 80.2637 387.731 80.5494L386.24 84.0818C384.434 87.999 381.832 88.9668 378.735 88.9668C377.007 88.9668 375.317 88.1221 374.401 87.572C374.016 87.3415 373.522 87.5014 373.34 87.9119L370.237 94.9328C370.087 95.2744 370.201 95.6685 370.519 95.8651C371.777 96.6413 375.133 98.4291 379.355 98.4291C386.163 98.4291 392.165 95.8437 395.348 87.6185L416.297 33.6244C416.466 33.1876 416.144 32.7163 415.675 32.7163Z" fill="#2D006D"/>
-        <path fill-rule="evenodd" clip-rule="evenodd" d="M270.696 70.0509L270.695 70.0492C270.411 70.0662 270.082 70.0821 269.722 70.0821C266.803 70.0821 265.123 68.845 265.123 63.8916V19.2903C265.123 17.9404 264.029 16.8467 262.679 16.8467H256.424C255.074 16.8467 253.981 17.9404 253.981 19.2903V65.571C253.981 78.4841 261.674 80.0748 267.865 80.0748C268.252 80.0748 268.632 80.0638 268.991 80.0452C270.346 79.9763 271.402 78.8431 271.402 77.4862V70.5994C271.402 69.9649 270.696 70.0509 270.696 70.0509Z" fill="#2D006D"/>
-      </svg>
+      <div class="logo-box">
+        <svg viewBox="0 0 119 97" fill="none" xmlns="http://www.w3.org/2000/svg" style="width:20px;height:20px">
+          <path fill-rule="evenodd" clip-rule="evenodd" d="M100.454 45.28L94.209 51.524C93.108 52.663 91.957 51.512 91.957 51.512L66.395 25.957C66.135 25.595 65.765 24.823 66.49 24.011L79.256 11.121C79.64 10.851 80.446 10.479 81.28 11.312L106.635 36.631C107.608 37.574 106.844 38.627 106.844 38.627L100.454 45.28ZM60.013 85.623C59.634 85.893 58.821 86.277 57.982 85.438L11.878 39.148C10.726 38.043 11.878 36.892 11.878 36.892L21.16 27.398L66.457 60.115L27.492 21.261L37.311 11.436C38.485 10.49 39.487 11.451 39.487 11.451L85.846 57.812C86.599 58.985 60.013 85.623 60.013 85.623ZM116.496 34.235L83.766 1.507C81.756-0.502 78.484-0.502 76.474 1.508L59.166 18.816L41.857 1.507C39.846-0.503 36.574-0.502 34.564 1.508L1.882 34.215C-0.1 36.2-0.119 39.449 1.839 41.457L59.166 96.903L116.528 41.497C118.504 39.487 118.49 36.229 116.496 34.235Z" fill="white"/>
+        </svg>
+      </div>
+      <span class="logo-text">Velpay</span>
+      <span class="badge">Portal PS</span>
     </div>
-    <div class="brand-sep"></div>
+    <div id="psRoleSeg" style="display:none;padding:0 16px 12px;flex-shrink:0">
+      <div style="background:var(--bg-subtle);border-radius:9px;padding:3px;display:flex;gap:2px">
+        <button class="lp-tab on" id="psTabAdmin" onclick="setPsSubRole('admin')" style="font-size:11.5px;padding:7px 4px">Administrador</button>
+        <button class="lp-tab" id="psTabVinc" onclick="setPsSubRole('vinc')" style="font-size:11.5px;padding:7px 4px">Vinculación</button>
+      </div>
+    </div>
     <nav class="nav" id="nav"></nav>
     <div class="nav-foot">
-      <button class="logout"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5M21 12H9"/></svg> Cerrar sesión</button>
+      <div class="avatar" id="navAvatar">MR</div>
+      <div style="flex:1;min-width:0;overflow:hidden">
+        <div class="name" id="navName">María Ruiz</div>
+        <div class="email" id="navEmail" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">m.ruiz@puntoRed.mx</div>
+      </div>
+      <button onclick="confirmLogout()" style="background:none;border:none;cursor:pointer;color:#9CA3AF;padding:4px;border-radius:6px;display:flex;align-items:center" title="Cerrar sesión">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:17px;height:17px"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5M21 12H9"/></svg>
+      </button>
     </div>
   </aside>
 
@@ -695,7 +925,46 @@ tbody tr:hover{background:#fbfaff}
         <button class="hamb" id="hamb" aria-label="Menú"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
         <h1 class="page-title" id="pageTitle">Dashboard</h1>
       </div>
-      <div id="pageActions"></div>
+      <div style="display:flex;align-items:center;gap:10px;margin-left:auto">
+        <div id="pageActions"></div>
+        <div style="position:relative">
+          <button class="bell-btn" id="bellBtn" onclick="toggleBellPopover(event)" aria-label="Avisos">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+            <span class="bell-badge" id="bellBadge"></span>
+          </button>
+          <!-- Bell popover -->
+          <div class="bell-popover" id="bellPopover">
+            <div class="bell-pop__head">
+              <span class="bell-pop__title">Avisos</span>
+              <span class="bell-pop__unread">2 sin leer</span>
+            </div>
+            <div class="bell-pop__list">
+              <div class="bell-pop__item bell-pop__item--unread">
+                <div class="bell-pop__ic" style="background:var(--ok-bg);color:var(--ok-text)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:14px;height:14px"><path d="M20 6L9 17l-5-5"/></svg></div>
+                <div class="bell-pop__body">
+                  <div class="bell-pop__name">Vinculación habilitada — Farmacia El Roble</div>
+                  <div class="bell-pop__time">Hoy · 10:14</div>
+                </div>
+              </div>
+              <div class="bell-pop__item bell-pop__item--unread">
+                <div class="bell-pop__ic" style="background:var(--warn-bg);color:var(--warn-text)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:14px;height:14px"><path d="M10.3 3.3l-8.2 14.2a2 2 0 001.7 3h16.4a2 2 0 001.7-3L13.7 3.3a2 2 0 00-3.4 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></div>
+                <div class="bell-pop__body">
+                  <div class="bell-pop__name">Solicitud requiere correcciones — Papelería Colores</div>
+                  <div class="bell-pop__time">Ayer · 15:42</div>
+                </div>
+              </div>
+              <div class="bell-pop__item">
+                <div class="bell-pop__ic" style="background:var(--info-bg);color:var(--info-text)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:14px;height:14px"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg></div>
+                <div class="bell-pop__body">
+                  <div class="bell-pop__name">Dispersión realizada — corte 29/nov/2026</div>
+                  <div class="bell-pop__time">30/nov/2026 · 08:00</div>
+                </div>
+              </div>
+            </div>
+            <button class="bell-pop__more" onclick="closeBellPopover();go('ps-avisos')">Ver más avisos</button>
+          </div>
+        </div>
+      </div>
     </div>
 
     <div class="content">
@@ -703,15 +972,15 @@ tbody tr:hover{background:#fbfaff}
       <!-- ===== DASHBOARD ===== -->
       <section class="view on" id="view-dashboard">
         <!-- Filtros -->
-        <div class="ps-filters" style="margin-bottom:20px">
-          <span class="fsel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 9h18M8 3v4M16 3v4"/></svg>
+        <div class="velpay-module-options">
+          <span class="velpay-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 9h18M8 3v4M16 3v4"/></svg>
             <select aria-label="Período"><option>Septiembre 2026</option><option>Agosto 2026</option><option>Julio 2026</option></select></span>
-          <span class="fsel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h8M4 18h4"/></svg>
+          <span class="velpay-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h8M4 18h4"/></svg>
             <select aria-label="Comparar con"><option>vs. mes anterior</option><option>vs. mismo mes año ant.</option><option>Sin comparación</option></select></span>
-          <span class="fsel">
+          <span class="velpay-chip">
             <select aria-label="Comercio"><option>Todos los comercios</option><option>Abarrotes La Esquina</option><option>Farmacia San José</option><option>Refaccionaria El Motor</option></select></span>
           <span style="flex:1"></span>
-          <button class="btn btn-ghost btn-sm" style="border-radius:8px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:15px;height:15px"><path d="M12 3v12m0 0l-4-4m4 4l4-4M5 21h14"/></svg>Exportar</button>
+          <button class="secondary-button-outline"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m0 0l-4-4m4 4l4-4M5 21h14"/></svg>Exportar</button>
         </div>
 
         <!-- KPIs fila 1 -->
@@ -731,8 +1000,14 @@ tbody tr:hover{background:#fbfaff}
           <div class="card kpi">
             <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5c0-1 1.1-1.8 2.5-1.8s2.5.8 2.5 1.8-1.1 1.6-2.5 1.9-2.5.8-2.5 2 1.1 1.8 2.5 1.8 2.5-.7 2.5-1.8"/></svg></div>
             <div class="lbl">Comisión del periodo <span class="tip"><span class="q">?</span><span class="box">Comisión confirmada sobre volumen ya liquidado. No incluye estimaciones.</span></span></div>
-            <div class="val">$42,186</div>
-            <div class="sub"><span class="badge b-info"><span class="bd"></span>Pendiente de pago · 05/oct</span></div>
+            <div class="seg-kpi">
+              <button class="on" onclick="setComSeg(this,'total')">Total</button>
+              <button onclick="setComSeg(this,'tp')">TP</button>
+              <button onclick="setComSeg(this,'tnp')">TNP</button>
+              <button onclick="setComSeg(this,'spei')">SPEI</button>
+            </div>
+            <div class="val" id="comPeriodoVal">$42,186</div>
+            <div class="sub" id="comPeriodoSub"><span class="badge b-info"><span class="bd"></span>Pendiente de pago · 05/oct</span></div>
           </div>
           <div class="card kpi">
             <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l1-5h16l1 5M4 9v11h16V9"/><path d="M9 20v-6h6v6"/></svg></div>
@@ -793,15 +1068,15 @@ tbody tr:hover{background:#fbfaff}
       <!-- ===== PS · DASHBOARD ===== -->
       <section class="view" id="view-ps-dashboard">
         <!-- Filtros -->
-        <div class="ps-filters" style="margin-bottom:20px">
-          <span class="fsel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 9h18M8 3v4M16 3v4"/></svg>
+        <div class="velpay-module-options">
+          <span class="velpay-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 9h18M8 3v4M16 3v4"/></svg>
             <select id="ps2Period" aria-label="Período" onchange="renderPs2Kpis()">
               <option value="hoy">Hoy</option>
               <option value="sep">Septiembre 2026</option>
               <option value="ago">Agosto 2026</option>
               <option value="jul">Julio 2026</option>
             </select></span>
-          <span class="fsel ms-wrap" id="ps2EntidadWrap" style="cursor:pointer;user-select:none;position:relative" onclick="toggleMs2()">
+          <span class="velpay-chip ms-wrap" id="ps2EntidadWrap" style="cursor:pointer;user-select:none;position:relative" onclick="toggleMs2()">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l1-5h16l1 5M4 9v11h16V9"/><path d="M9 20v-6h6v6"/></svg>
             <span id="ps2EntidadLabel" style="font-size:13.5px;color:var(--text-strong);font-weight:500">Comercio y Punto Red</span>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:14px;height:14px;color:var(--text-faint)"><polyline points="6 9 12 15 18 9"/></svg>
@@ -810,10 +1085,10 @@ tbody tr:hover{background:#fbfaff}
               <label class="ms-opt" onclick="updateMs2()"><input type="checkbox" id="ms2PuntoRed" checked> Punto Red</label>
             </div>
           </span>
-          <span class="fsel">
+          <span class="velpay-chip">
             <select aria-label="Comercio"><option>Todos los comercios</option><option>Refaccionaria El Motor</option><option>Servicios TecnoRed</option><option>Autopartes del Norte</option><option>Taller Mecánico Díaz</option></select></span>
           <span style="flex:1"></span>
-          <button class="btn btn-ghost btn-sm" style="border-radius:8px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:15px;height:15px"><path d="M12 3v12m0 0l-4-4m4 4l4-4M5 21h14"/></svg>Exportar</button>
+          <button class="secondary-button-outline"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m0 0l-4-4m4 4l4-4M5 21h14"/></svg>Exportar</button>
         </div>
 
         <!-- KPIs fila 1 -->
@@ -875,9 +1150,9 @@ tbody tr:hover{background:#fbfaff}
 
       <!-- ===== COMERCIOS ===== -->
       <section class="view" id="view-comercios">
-        <div class="toolbar">
-          <div class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4-4"/></svg><input placeholder="Busca por nombre, ID de comercio o sucursal"></div>
-          <span class="pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 4h18l-7 8v6l-4 2v-8z"/></svg> Filtros</span>
+        <div class="velpay-module-options">
+          <div class="velpay-search-bar"><div class="search-bar"><svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4-4"/></svg><input class="search-input" placeholder="Busca por nombre, ID de comercio o sucursal"></div></div>
+          <span class="velpay-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 4h18l-7 8v6l-4 2v-8z"/></svg> Filtros</span>
         </div>
         <div class="card tbl-card"><div class="tbl-scroll"><table>
           <thead><tr><th>Comercio</th><th>ID</th><th>Sucursal</th><th>Transacciones (mes)</th><th>Volumen</th><th>Comisión generada</th><th>Destino saldo</th><th>Estatus</th><th></th></tr></thead>
@@ -887,11 +1162,11 @@ tbody tr:hover{background:#fbfaff}
 
       <!-- ===== TRANSACCIONES ===== -->
       <section class="view" id="view-transacciones">
-        <div class="toolbar">
-          <div class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4-4"/></svg><input placeholder="Busca por comercio, correo, teléfono o n° de operación" id="txSearch"></div>
-          <span class="pill">Sucursales seleccionadas (todas) <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:14px"><path d="M6 9l6 6 6-6"/></svg></span>
-          <span class="pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M3 10h18M8 2v4M16 2v4"/></svg> 01/07/26 – 31/07/26</span>
-          <span class="pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 4h18l-7 8v6l-4 2v-8z"/></svg> Filtros</span>
+        <div class="velpay-module-options">
+          <div class="velpay-search-bar"><div class="search-bar"><svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4-4"/></svg><input class="search-input" placeholder="Busca por comercio, correo, teléfono o n° de operación" id="txSearch"></div></div>
+          <span class="velpay-chip">Sucursales seleccionadas (todas) <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:14px"><path d="M6 9l6 6 6-6"/></svg></span>
+          <span class="velpay-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M3 10h18M8 2v4M16 2v4"/></svg> 01/07/26 – 31/07/26</span>
+          <span class="velpay-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 4h18l-7 8v6l-4 2v-8z"/></svg> Filtros</span>
         </div>
         <div class="card tbl-card" id="txCard"><div class="tbl-scroll"><table>
           <thead><tr><th>Fecha / hora</th><th>N° operación</th><th>Comercio</th><th>Monto</th><th>Tarjeta</th><th>Estatus</th><th>Destino</th><th></th></tr></thead>
@@ -994,71 +1269,114 @@ tbody tr:hover{background:#fbfaff}
       <section class="view" id="view-conciliacion">
         <div class="sec-tabs">
           <button class="sec-tab on" data-stab="resultado" onclick="conTab(this)">Último resultado</button>
-          <button class="sec-tab" data-stab="cargar" onclick="conTab(this)">Cargar archivo</button>
           <button class="sec-tab" data-stab="historial" onclick="conTab(this)">Historial</button>
         </div>
 
         <div class="sec-panel" id="stab-historial">
           <div class="card tbl-card">
             <div class="tbl-scroll"><table>
-              <thead><tr><th>Archivo</th><th>Periodo</th><th>Cargado por</th><th>Fecha de carga</th><th>Estado</th><th>Registros</th><th>Diferencias</th><th></th></tr></thead>
+              <thead><tr><th>Archivo (ejecución)</th><th>Periodo</th><th>Cargado por</th><th>Fecha de carga</th><th>Estatus</th><th>Descargar</th><th>Anular</th></tr></thead>
               <tbody id="conBody"></tbody>
             </table></div>
           </div>
         </div>
 
-        <div class="sec-panel" id="stab-cargar">
-          <div class="card panel" style="max-width:640px">
-            <h3 style="margin-bottom:6px">Cargar archivo de conciliación</h3>
-            <p style="color:var(--text-muted);font-size:13px;margin-bottom:20px">Sube tu archivo de transacciones fondeadas. Velpay lo cruza contra su archivo conciliado con el adquirente e identifica las diferencias.</p>
-            <div class="drop" id="drop" role="button" tabindex="0">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 16V4m0 0L7 9m5-5l5 5"/><path d="M4 17v2a1 1 0 001 1h14a1 1 0 001-1v-2"/></svg>
-              <div class="t">Arrastra tu archivo o haz clic para subir</div>
-              <div class="s">.xlsx o .csv con el layout Velpay · máx. 10 MB</div>
-            </div>
-            <div style="display:flex;align-items:center;justify-content:space-between;margin-top:14px;flex-wrap:wrap;gap:10px">
-              <a href="#" onclick="return false" style="display:inline-flex;align-items:center;gap:7px;color:var(--action-primary);font-weight:500;font-size:13px">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:15px;height:15px"><path d="M12 3v12m0 0l-4-4m4 4l4-4"/><path d="M5 21h14"/></svg>Descargar plantilla de layout</a>
-              <a href="#" onclick="return false" style="display:inline-flex;align-items:center;gap:7px;color:var(--text-muted);font-weight:500;font-size:13px">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:15px;height:15px"><circle cx="12" cy="12" r="9"/><path d="M12 8v4M12 16h.01"/></svg>Diccionario de campos</a>
-            </div>
-            <div style="margin-top:14px;padding:11px 14px;background:var(--warn-bg);border-radius:10px;color:var(--warn-text);font-size:12px">El layout definitivo lo define Operaciones — pendiente de confirmar en el PRD.</div>
-          </div>
-        </div>
 
         <div class="sec-panel on" id="stab-resultado">
-          <div class="two-col" style="margin-bottom:18px;align-items:start">
-            <div class="card panel">
-              <h3>Resumen ejecutivo · 08–14 sep 2026</h3>
-              <div class="kpi-grid" style="grid-template-columns:repeat(2,1fr);margin-top:14px">
-                <div class="card kpi" style="background:var(--ok-bg);border-color:transparent"><div class="lbl" style="color:var(--ok-text)">Conciliados</div><div class="val" style="color:var(--ok-text)">1,847</div><div class="sub" style="color:var(--ok-text)">$183,200 · 98.3%</div></div>
-                <div class="card kpi" style="background:var(--warn-bg);border-color:transparent"><div class="lbl" style="color:var(--warn-text)">Con diferencias</div><div class="val" style="color:var(--warn-text)">3</div><div class="sub" style="color:var(--warn-text)">$1,640 · 1.7%</div></div>
-              </div>
+          <!-- Indicadores row -->
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px">
+            <span style="font-size:13px;color:var(--text-muted);font-weight:500">Indicadores · 15–21 jul 2026</span>
+            <button class="secondary-button-outline" onclick="openPeriodDrawer()" style="font-size:13px">Ver estado del periodo</button>
+          </div>
+          <div class="con-kpi-row" style="margin-bottom:20px">
+            <div class="con-kpi con-kpi--ok">
+              <div class="con-kpi__lbl">Recibidas</div>
+              <div class="con-kpi__val">1,852</div>
+              <div class="con-kpi__sub">registros en el archivo</div>
             </div>
-            <div class="card panel">
-              <h3>Estado del periodo</h3>
-              <div class="field"><span class="k">Periodo</span><span class="v">08–14 sep 2026</span></div>
-              <div class="field"><span class="k">Estatus</span><span class="v"><span class="badge b-warn"><span class="bd"></span>Conciliado con diferencias</span></span></div>
-              <div class="field"><span class="k">Cargado por</span><span class="v">María Ruiz · 15/09/26 09:00</span></div>
-              <div class="field"><span class="k">Revisado por</span><span class="v">Luis Herrera · 15/09/26 10:15</span></div>
-              <div class="field"><span class="k">Cerrado</span><span class="v" style="color:var(--text-faint)">Pendiente</span></div>
-              <button class="btn btn-ghost btn-sm" style="margin-top:14px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:15px;height:15px"><path d="M12 3v12m0 0l-4-4m4 4l4-4M5 21h14"/></svg>Descargar archivo conciliado</button>
+            <div class="con-kpi con-kpi--ok">
+              <div class="con-kpi__lbl">Conciliadas</div>
+              <div class="con-kpi__val">1,847</div>
+              <div class="con-kpi__sub">coincidencia por ID</div>
+            </div>
+            <div class="con-kpi con-kpi--warn">
+              <div class="con-kpi__lbl">No encontradas en Velpay</div>
+              <div class="con-kpi__val">5</div>
+              <div class="con-kpi__sub">solo en el archivo</div>
+            </div>
+            <div class="con-kpi">
+              <div class="con-kpi__lbl">No encontradas en el archivo</div>
+              <div class="con-kpi__val con-kpi__val--muted">3</div>
+              <div class="con-kpi__sub">faltantes</div>
+            </div>
+            <div class="con-kpi">
+              <div class="con-kpi__lbl">Monto total del archivo</div>
+              <div class="con-kpi__val">$184,920</div>
+              <div class="con-kpi__sub">suma del archivo</div>
+            </div>
+            <div class="con-kpi con-kpi--ok">
+              <div class="con-kpi__lbl">Monto total conciliado</div>
+              <div class="con-kpi__val">$183,200</div>
+              <div class="con-kpi__sub">coincidentes</div>
             </div>
           </div>
           <div class="card tbl-card">
             <div class="tbl-scroll"><table>
-              <thead><tr><th>Folio</th><th>Comercio</th><th>Fecha</th><th>Monto proveedor</th><th>Monto Velpay</th><th>Resultado</th><th>Diferencia</th></tr></thead>
+              <thead><tr><th>ID transacción Velpay</th><th>Cód. autorización</th><th>Comercio</th><th>Importe en archivo</th><th>Importe en Velpay</th><th>Resultado</th></tr></thead>
               <tbody>
-                <tr><td class="mono">TRX-882341</td><td>Servicios TecnoRed</td><td class="mono">08/09/26</td><td class="num">$4,300.00</td><td class="num">$4,300.00</td><td><span class="badge b-ok"><span class="bd"></span>Conciliado</span></td><td class="num" style="color:var(--text-faint)">$0.00</td></tr>
-                <tr><td class="mono">TRX-882389</td><td>Refaccionaria El Motor</td><td class="mono">09/09/26</td><td class="num">$2,150.00</td><td class="num">$2,150.00</td><td><span class="badge b-ok"><span class="bd"></span>Conciliado</span></td><td class="num" style="color:var(--text-faint)">$0.00</td></tr>
-                <tr><td class="mono">TRX-882401</td><td>Autopartes del Norte</td><td class="mono">10/09/26</td><td class="num">$1,780.00</td><td class="num">$1,820.00</td><td><span class="badge b-warn"><span class="bd"></span>Dif. de monto</span></td><td class="num" style="color:var(--warn-text)">−$40.00</td></tr>
-                <tr><td class="mono">TRX-882512</td><td>Servicios TecnoRed</td><td class="mono">11/09/26</td><td class="num">$960.00</td><td class="num" style="color:var(--text-faint)">—</td><td><span class="badge b-err"><span class="bd"></span>Solo en proveedor</span></td><td class="num" style="color:var(--err-text)">$960.00</td></tr>
-                <tr><td class="mono">TRX-882601</td><td>Refaccionaria El Motor</td><td class="mono">12/09/26</td><td class="num" style="color:var(--text-faint)">—</td><td class="num">$640.00</td><td><span class="badge b-neutral"><span class="bd"></span>Solo en Velpay</span></td><td class="num" style="color:var(--text-muted)">−$640.00</td></tr>
+                <tr><td class="mono">VP-882341</td><td class="mono sub-2">AUT-44821</td><td>Servicios TecnoRed</td><td class="num">$4,300.00</td><td class="num">—</td><td><span class="badge b-ok"><span class="bd"></span>Coincidente</span></td></tr>
+                <tr><td class="mono">VP-882389</td><td class="mono sub-2">AUT-44890</td><td>Refaccionaria El Motor</td><td class="num">$2,150.00</td><td class="num">—</td><td><span class="badge b-ok"><span class="bd"></span>Coincidente</span></td></tr>
+                <tr><td class="mono">VP-882401</td><td class="mono sub-2">AUT-44901</td><td>Autopartes del Norte</td><td class="num">$1,780.00</td><td class="num">—</td><td><span class="badge b-ok"><span class="bd"></span>Coincidente</span></td></tr>
+                <tr><td class="mono">AP-882512</td><td class="mono sub-2">AUT-44999</td><td>Servicios TecnoRed</td><td class="num">$960.00</td><td class="num" style="color:var(--text-faint)">—</td><td><span class="badge b-warn"><span class="bd"></span>Solo en el archivo</span></td></tr>
+                <tr><td class="mono">VP-882601</td><td class="mono sub-2" style="color:var(--text-faint)">—</td><td style="color:var(--text-faint)">Refaccionaria El Motor</td><td class="num" style="color:var(--text-faint)">—</td><td class="num">$640.00</td><td><span class="badge b-neutral"><span class="bd"></span>Faltante en el archivo</span></td></tr>
               </tbody>
             </table></div>
           </div>
         </div>
       </section>
+
+      <!-- Drawer: Estado del periodo -->
+      <div class="period-drawer-overlay" id="periodDrawerOverlay" onclick="if(event.target===this)closePeriodDrawer()"></div>
+      <div class="period-drawer" id="periodDrawer">
+        <div class="period-drawer__head">
+          <span class="period-drawer__title">Estado del periodo</span>
+          <button class="period-drawer__close" onclick="closePeriodDrawer()" aria-label="Cerrar">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="width:18px;height:18px"><path d="M18 6L6 18M6 6l12 12"/></svg>
+          </button>
+        </div>
+        <div class="period-drawer__body">
+          <div class="field"><span class="k">Periodo</span><span class="v">15–21 jul 2026</span></div>
+          <div class="field"><span class="k">Estatus</span><span class="v"><span class="badge b-ok"><span class="bd"></span>Procesada</span></span></div>
+          <div class="field"><span class="k">Cargado por</span><span class="v">María Ruiz</span></div>
+          <div class="field"><span class="k">Fecha de carga</span><span class="v">24/07/26 09:14</span></div>
+          <div class="field"><span class="k">Archivo</span><span class="v mono" style="font-size:12px">conciliacion_jul_s4.xlsx</span></div>
+        </div>
+        <div class="period-drawer__foot">
+          <button class="secondary-button-outline" style="width:100%"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m0 0l-4-4m4 4l4-4M5 21h14"/></svg>Descargar resultado</button>
+          <button class="btn btn-ghost btn-sm" style="color:var(--err-text);width:100%;justify-content:center;margin-top:8px" onclick="closePeriodDrawer();openAnularModal(0)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:15px;height:15px"><path d="M18 6L6 18M6 6l12 12"/></svg>Anular ejecución</button>
+        </div>
+      </div>
+
+      <!-- Modal anulación de conciliación -->
+      <div class="modal-overlay" id="anularConOverlay">
+        <div class="modal-box" style="max-width:460px">
+          <div class="modal-head">
+            <h3>Anular ejecución de conciliación</h3>
+            <button class="modal-close" onclick="closeAnularModal()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
+          </div>
+          <div class="modal-body">
+            <p style="color:var(--text-muted);font-size:13px;margin-bottom:16px">La ejecución quedará como <b>Anulada</b>, dejará de contar en los indicadores y liberará el periodo para que subas el archivo corregido. El archivo original y su resultado se conservan en el historial (BR-094).</p>
+            <div class="form-field">
+              <span class="flabel">Motivo de anulación <span style="color:var(--err-text)">*</span></span>
+              <textarea id="anularMotivoInput" rows="3" placeholder="Describe por qué anulas esta ejecución..." style="width:100%;border:1.5px solid var(--border);border-radius:9px;padding:10px 12px;font:inherit;font-size:13px;resize:vertical;color:var(--text-body)"></textarea>
+            </div>
+          </div>
+          <div class="modal-foot">
+            <button class="btn btn-ghost" onclick="closeAnularModal()">Cancelar</button>
+            <button class="btn" style="background:var(--err-text);color:#fff;border-color:var(--err-text)" onclick="confirmarAnular()">Anular ejecución</button>
+          </div>
+        </div>
+      </div>
 
       <!-- ===== PERFIL ===== -->
       <section class="view" id="view-perfil">
@@ -1123,7 +1441,7 @@ tbody tr:hover{background:#fbfaff}
           <!-- ── L1 Lista ── -->
           <div id="dist-cartera-l1">
             <div style="display:flex;justify-content:flex-end;gap:10px;margin-bottom:12px;flex-wrap:wrap">
-              <div class="search" style="min-width:200px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4-4"/></svg><input placeholder="Busca por nombre, RFC o ID"></div>
+              <div class="velpay-search-bar"><div class="search-bar"><svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4-4"/></svg><input class="search-input" placeholder="Busca por nombre, RFC o ID"></div></div>
             </div>
             <div class="card tbl-card"><div class="tbl-scroll"><table>
               <thead><tr><th>Comercio</th><th>Estatus</th><th>Distribuidor</th><th>Fecha de alta</th><th>Sucursales</th><th style="text-align:right">Saldo anterior</th><th style="text-align:right">Saldo acumulado</th></tr></thead>
@@ -1281,10 +1599,10 @@ tbody tr:hover{background:#fbfaff}
 
       <!-- ===== DIST · REPORTES ===== -->
       <section class="view" id="view-dist-reportes">
-        <div class="ps-filters" style="margin-bottom:18px">
-          <span class="fsel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 9h18M8 3v4M16 3v4"/></svg>
+        <div class="velpay-module-options">
+          <span class="velpay-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 9h18M8 3v4M16 3v4"/></svg>
             <select aria-label="Período"><option>Septiembre 2026</option><option>Agosto 2026</option><option>Julio 2026</option><option>Q3 2026</option><option>2026 (anual)</option></select></span>
-          <span class="fsel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 4h18l-7 8v6l-4 2v-8z"/></svg>
+          <span class="velpay-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 4h18l-7 8v6l-4 2v-8z"/></svg>
             <select aria-label="Tipo"><option>Todos los reportes</option><option>Comisiones</option><option>Volumen</option><option>Comercios</option></select></span>
         </div>
         <div class="report-grid">
@@ -1316,14 +1634,14 @@ tbody tr:hover{background:#fbfaff}
 
         <!-- Pestaña: En proceso de vinculación -->
         <div class="sec-panel on" id="stab-ps-com-proceso">
-          <div class="toolbar" style="margin-bottom:14px">
-            <div class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4-4"/></svg><input placeholder="Busca por nombre o RFC"></div>
+          <div class="velpay-module-options">
+            <div class="velpay-search-bar"><div class="search-bar"><svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4-4"/></svg><input class="search-input" placeholder="Busca por nombre o RFC"></div></div>
             <span style="flex:1"></span>
             <!-- Punto de entrada al flujo de onboarding (repositorio externo).
                  Conectar aquí la URL o función de navegación cuando esté disponible. -->
-            <button class="btn btn-primary btn-sm" onclick="iniciarOnboarding(true)" style="display:flex;align-items:center;gap:7px;border-radius:8px">
+            <button class="btn btn-primary btn-sm" onclick="abrirAltaComercio()" style="display:flex;align-items:center;gap:7px;border-radius:8px">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="width:15px;height:15px"><path d="M12 5v14M5 12h14"/></svg>
-              Nuevo comercio
+              Agregar comercio
             </button>
           </div>
           <div class="card tbl-card"><div class="tbl-scroll"><table>
@@ -1334,9 +1652,9 @@ tbody tr:hover{background:#fbfaff}
 
         <!-- Pestaña: Comercios activos -->
         <div class="sec-panel" id="stab-ps-com-activos">
-          <div class="toolbar" style="margin-bottom:14px">
-            <div class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4-4"/></svg><input placeholder="Busca por nombre, RFC o ID de comercio"></div>
-            <button class="btn btn-ghost btn-sm" style="border-radius:8px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:15px;height:15px"><path d="M12 3v12m0 0l-4-4m4 4l4-4M5 21h14"/></svg>Exportar</button>
+          <div class="velpay-module-options">
+            <div class="velpay-search-bar"><div class="search-bar"><svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4-4"/></svg><input class="search-input" placeholder="Busca por nombre, RFC o ID de comercio"></div></div>
+            <button class="secondary-button-outline"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m0 0l-4-4m4 4l4-4M5 21h14"/></svg>Exportar</button>
           </div>
           <div class="card tbl-card"><div class="tbl-scroll"><table>
             <thead><tr><th>Comercio · RFC · Giro</th><th>Vinculado</th><th>Sucursales</th><th>Saldo mes ant.</th><th>Saldo del mes</th><th>Monto transaccionado</th><th>Trx</th><th>Cancelaciones</th><th>Saldo acumulado</th></tr></thead>
@@ -1346,35 +1664,25 @@ tbody tr:hover{background:#fbfaff}
 
       </section>
 
-      <!-- ===== PS · DISPERSIONES ===== -->
+      <!-- ===== PS · LIQUIDACIÓN Y ESTADOS DE CUENTA ===== -->
       <section class="view" id="view-ps-dispersiones">
-        <div class="kpi-grid" style="grid-template-columns:repeat(3,1fr);margin-bottom:20px">
-          <div class="card kpi">
-            <div class="ic" style="background:#e7f6ec;color:#188a4a"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14m0 0l-6-6m6 6l-6 6"/></svg></div>
-            <div class="lbl">Próxima dispersión <span class="tip"><span class="q">?</span><span class="box">Estimado del corte de hoy. Se confirma al cierre 23:59 y se dispersa T+1.</span></span></div>
-            <div class="val" style="color:var(--ok-text)">$47,355</div>
-            <div class="sub"><span class="badge b-info"><span class="bd"></span>En acumulación · corte 23:59</span></div>
-          </div>
-          <div class="card kpi">
-            <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg></div>
-            <div class="lbl">Dispersado del periodo</div>
-            <div class="val">$283,439</div>
-            <div class="sub up">▲ 7.2% vs. periodo anterior</div>
-          </div>
-          <div class="card kpi">
-            <div class="ic" style="background:var(--err-bg);color:var(--err-text)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h4l3-9 4 18 3-9h4"/></svg></div>
-            <div class="lbl">Reversas acumuladas</div>
-            <div class="val" style="color:var(--err-text)">$6,440</div>
-            <div class="sub down">16 cancelaciones · 4 cortes afectados</div>
-          </div>
+        <div class="velpay-module-options">
+          <span class="velpay-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 9h18M8 3v4M16 3v4"/></svg>
+            <select aria-label="Período"><option>Septiembre 2026</option><option>Agosto 2026</option><option>Julio 2026</option><option>Junio 2026</option></select></span>
+          <span class="velpay-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l1-5h16l1 5"/><path d="M4 9v11h16V9"/><path d="M9 20v-6h6v6"/></svg>
+            <select aria-label="Comercio"><option>Todos los comercios</option><option>Refaccionaria El Motor</option><option>Servicios TecnoRed</option><option>Autopartes del Norte</option><option>Taller Mecánico Díaz</option></select></span>
+          <span class="velpay-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg>
+            <select aria-label="Tipo de destino"><option>Ambos destinos</option><option>Cuenta del comercio</option><option>Cuenta del proveedor</option></select></span>
+          <span style="flex:1"></span>
+          <button class="secondary-button-outline"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m0 0l-4-4m4 4l4-4M5 21h14"/></svg>Exportar Excel</button>
         </div>
         <div class="card tbl-card">
           <div class="tbl-scroll"><table>
-            <thead><tr><th>Fecha de corte</th><th>Fecha dispersión</th><th>Saldo vendido</th><th>Cancelaciones</th><th>(−) Reversas</th><th>Ajuste</th><th>Monto pendiente</th><th>IVA</th><th>Monto dispersado</th><th>Saldo</th><th>Estatus</th><th>Cuenta destino</th></tr></thead>
+            <thead><tr><th>Periodo</th><th>Comercio / Sucursal</th><th>Destino</th><th>Tag destino</th><th>Trx</th><th>Monto bruto</th><th>Comisión</th><th>Ajustes</th><th>Monto neto</th><th>Cuenta destino</th><th>Estatus</th><th></th></tr></thead>
             <tbody id="psDispBody"></tbody>
           </table></div>
           <div class="tbl-foot">
-            <span>Mostrando 6 de 28 cortes</span>
+            <span>Mostrando 6 de 28 registros</span>
             <div class="pager">
               <button class="pg-arrow" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M19 12H5m0 0l6-6m-6 6l6 6"/></svg></button>
               <button class="pg-num on">1</button><button class="pg-num">2</button><button class="pg-num">3</button>
@@ -1382,7 +1690,7 @@ tbody tr:hover{background:#fbfaff}
             </div>
           </div>
         </div>
-        <p style="color:var(--text-faint);font-size:12px;margin-top:12px">El monto de <b>Reversas</b> corresponde a cancelaciones de días anteriores descontadas en este corte. La columna <b>Arrastrado</b> aplica cuando las reversas del día superaron el saldo vendido.</p>
+        <p style="color:var(--text-faint);font-size:12px;margin-top:12px">Cada transacción va completa a una sola cuenta destino — la que eligió el comercio al cobrar (BR-057). Dos tipos de destino: <b>Cuenta del comercio</b> y <b>Cuenta del proveedor de servicios</b>, cada una con su propia comisión (BR-058). Solo consulta y descarga: los montos no se pueden modificar (BR-062).</p>
       </section>
 
       <!-- ===== PS · COMISIONES ===== -->
@@ -1410,9 +1718,9 @@ tbody tr:hover{background:#fbfaff}
 
       <!-- ===== PS · LLAVES Y APROVISIONAMIENTO ===== -->
       <section class="view" id="view-ps-llaves">
-        <div class="toolbar">
-          <div class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4-4"/></svg><input placeholder="Busca por nombre o ID de comercio"></div>
-          <span class="pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 4h18l-7 8v6l-4 2v-8z"/></svg> Filtros</span>
+        <div class="velpay-module-options">
+          <div class="velpay-search-bar"><div class="search-bar"><svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4-4"/></svg><input class="search-input" placeholder="Busca por nombre o ID de comercio"></div></div>
+          <span class="velpay-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 4h18l-7 8v6l-4 2v-8z"/></svg> Filtros</span>
         </div>
         <div class="card tbl-card" style="margin-bottom:16px">
           <div class="tbl-scroll"><table>
@@ -1420,34 +1728,41 @@ tbody tr:hover{background:#fbfaff}
             <tbody id="psLlavesBody"></tbody>
           </table></div>
         </div>
-        <p style="color:var(--text-faint);font-size:12px;margin-top:12px">La <b>llave privada</b> se muestra una sola vez al generarse; después solo sus últimos 4 caracteres. Regenerar invalida la llave anterior y las terminales activas dejan de operar. El QR tiene vigencia de 48 h y es de un solo uso.</p>
+        <p style="color:var(--text-faint);font-size:12px;margin-top:12px">El QR no tiene vigencia ni fecha de expiración — una vez generado por Mesa de Control al habilitar la vinculación, el proveedor solo lo consulta y descarga. No puede revocarse ni renovarse (BR-040). Un solo QR sirve para todas las terminales del comercio (BR-035).</p>
       </section>
 
       <!-- ===== PS · USUARIOS ===== -->
       <section class="view" id="view-ps-usuarios">
-        <div class="toolbar">
-          <div class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4-4"/></svg><input placeholder="Busca por nombre o correo"></div>
-          <span class="pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 4h18l-7 8v6l-4 2v-8z"/></svg> Filtros</span>
+        <div class="velpay-module-options">
+          <div class="velpay-search-bar"><div class="search-bar"><svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4-4"/></svg><input class="search-input" placeholder="Busca por nombre o correo"></div></div>
+          <span class="velpay-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 4h18l-7 8v6l-4 2v-8z"/></svg> Filtros</span>
           <button class="btn btn-primary" onclick="openInvite()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 00-4-4H6a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="19" y1="8" x2="19" y2="14"/><line x1="22" y1="11" x2="16" y2="11"/></svg>Invitar usuario</button>
         </div>
         <div class="card tbl-card"><div class="tbl-scroll"><table>
-          <thead><tr><th>Usuario</th><th>Correo</th><th>Rol</th><th>Estatus</th><th>Último acceso</th><th>MFA</th><th></th></tr></thead>
+          <thead><tr><th>Usuario</th><th>Correo</th><th>Rol</th><th>Estatus</th><th>Último acceso</th><th></th></tr></thead>
           <tbody id="psUsuariosBody"></tbody>
         </table></div></div>
-        <p style="color:var(--text-faint);font-size:12px;margin-top:12px">El <b>Administrador</b> creado desde el BackOffice no puede autoeliminarse. Revocar el proveedor en el BackOffice revoca en cascada a todos sus usuarios.</p>
+        <p style="color:var(--text-faint);font-size:12px;margin-top:12px">Dos roles disponibles: <b>Administrador</b> (acceso completo, gestión de usuarios, puede anular archivos de conciliación) y <b>Vinculación</b> (solo ve Mis Comercios y Llaves y Aprovisionamiento — BR-066). El Administrador creado desde el BackOffice no puede autoeliminarse.</p>
       </section>
 
       <!-- ===== PS · REPORTES ===== -->
       <section class="view" id="view-ps-reportes">
+        <div class="velpay-module-options">
+          <span class="velpay-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 9h18M8 3v4M16 3v4"/></svg>
+            <select aria-label="Período"><option>Septiembre 2026</option><option>Agosto 2026</option><option>Julio 2026</option><option>Q3 2026 (3 meses)</option></select></span>
+          <span class="velpay-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l1-5h16l1 5"/><path d="M4 9v11h16V9"/><path d="M9 20v-6h6v6"/></svg>
+            <select aria-label="Comercio"><option>Todos los comercios</option><option>Refaccionaria El Motor</option><option>Servicios TecnoRed</option><option>Autopartes del Norte</option><option>Taller Mecánico Díaz</option></select></span>
+          <span style="color:var(--text-faint);font-size:12px;align-self:center">Rango máximo: 3 meses (BR-095)</span>
+        </div>
         <div class="report-grid">
           <div class="report-card">
             <div class="rc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg></div>
-            <div class="rc-body"><div class="rc-title">Dispersiones por periodo</div><div class="rc-desc">Con desglose de reversas y comisión de Velpay · Excel y PDF</div></div>
+            <div class="rc-body"><div class="rc-title">Dispersiones por periodo</div><div class="rc-desc">Con desglose de reversas y comisión de Velpay · Solo Excel</div></div>
             <button class="btn btn-ghost btn-sm">Generar</button>
           </div>
           <div class="report-card">
             <div class="rc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg></div>
-            <div class="rc-body"><div class="rc-title">Saldo vendido</div><div class="rc-desc">Por comercio y por tipo de servicio · filtro de fechas</div></div>
+            <div class="rc-body"><div class="rc-title">Saldo vendido</div><div class="rc-desc">Por comercio y por tipo de servicio · Solo Excel</div></div>
             <button class="btn btn-ghost btn-sm">Generar</button>
           </div>
           <div class="report-card">
@@ -1457,7 +1772,7 @@ tbody tr:hover{background:#fbfaff}
           </div>
           <div class="report-card">
             <div class="rc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/><path d="M4 20h16" opacity=".4"/></svg></div>
-            <div class="rc-body"><div class="rc-title">Histórico de conciliaciones</div><div class="rc-desc">Por periodo · porcentaje de match y diferencias acumuladas</div></div>
+            <div class="rc-body"><div class="rc-title">Histórico de conciliaciones</div><div class="rc-desc">Por periodo · porcentaje de match y diferencias acumuladas · Solo Excel</div></div>
             <button class="btn btn-ghost btn-sm">Generar</button>
           </div>
           <div class="report-card">
@@ -1467,7 +1782,7 @@ tbody tr:hover{background:#fbfaff}
           </div>
           <div class="report-card" style="background:var(--bg-subtle)">
             <div class="rc-icon" style="background:#fff"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 14h5M8 17h3"/></svg></div>
-            <div class="rc-body"><div class="rc-title">Programar envío por correo</div><div class="rc-desc">Recibe cualquier reporte de forma automática · semanal o mensual</div></div>
+            <div class="rc-body"><div class="rc-title">Programar envío por correo</div><div class="rc-desc">Recibe cualquier reporte de forma automática · diario, semanal o mensual</div></div>
             <button class="btn btn-ghost btn-sm">Configurar</button>
           </div>
         </div>
@@ -1475,13 +1790,16 @@ tbody tr:hover{background:#fbfaff}
 
       <!-- ===== PS · TRANSACCIONES ===== -->
       <section class="view" id="view-ps-transacciones">
-        <div class="toolbar">
-          <div class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4-4"/></svg><input placeholder="Busca por comercio, correo, teléfono o n° de operación"></div>
-          <span class="pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M3 10h18M8 2v4M16 2v4"/></svg> 01/07/26 – 31/07/26</span>
-          <span class="pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 4h18l-7 8v6l-4 2v-8z"/></svg> Filtros</span>
+        <div class="velpay-module-options">
+          <div class="velpay-search-bar"><div class="search-bar"><svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4-4"/></svg><input class="search-input" placeholder="Busca por comercio o n° de operación"></div></div>
+          <span class="velpay-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l1-5h16l1 5"/><path d="M4 9v11h16V9"/><path d="M9 20v-6h6v6"/></svg>
+            <select aria-label="Comercio"><option>Todos los comercios</option><option>Refaccionaria El Motor</option><option>Servicios TecnoRed</option><option>Autopartes del Norte</option><option>Taller Mecánico Díaz</option></select></span>
+          <span class="velpay-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M3 10h18M8 2v4M16 2v4"/></svg> 01/07/26 – 31/07/26</span>
+          <span class="velpay-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 4h18l-7 8v6l-4 2v-8z"/></svg> Filtros</span>
+          <button class="secondary-button-outline"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m0 0l-4-4m4 4l4-4M5 21h14"/></svg>Exportar Excel</button>
         </div>
         <div class="card tbl-card"><div class="tbl-scroll"><table>
-          <thead><tr><th>Fecha / hora</th><th>N° operación</th><th>Comercio</th><th>Monto</th><th>Tarjeta</th><th>Estatus</th><th>Destino</th><th></th></tr></thead>
+          <thead><tr><th>Fecha / hora</th><th>N° operación</th><th>Comercio</th><th>Monto</th><th>Tag destino</th><th>Tarjeta</th><th>Estatus</th><th>Destino liquidación</th><th></th></tr></thead>
           <tbody id="psTxBody"></tbody>
         </table></div>
         <div class="tbl-foot">
@@ -1492,7 +1810,72 @@ tbody tr:hover{background:#fbfaff}
             <button class="pg-arrow" aria-label="Siguiente"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m0 0l-6-6m6 6l-6 6"/></svg></button>
           </div>
         </div></div>
-        <p style="color:var(--text-faint);font-size:12px;margin-top:12px">El PS solo ve las transacciones cuyo <b>destino_fondo</b> es Proveedor de Servicios (BR-019).</p>
+        <p style="color:var(--text-faint);font-size:12px;margin-top:12px">El PS ve las transacciones atribuibles a sus vinculaciones. El <b>tag destino</b> es el que viajó con la transacción al momento del cobro y determina a qué cuenta se dispersó el monto completo (BR-004, BR-008).</p>
+      </section>
+
+      <!-- ===== PS · AVISOS ===== -->
+      <section class="view" id="view-ps-avisos">
+        <div class="two-col" style="align-items:start">
+          <div class="card panel" style="flex:2">
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:18px">
+              <h3>Bandeja de avisos</h3>
+              <button class="btn btn-ghost btn-sm">Marcar todos como leídos</button>
+            </div>
+            <div class="aviso-list">
+              <div class="aviso-row unread">
+                <div class="aviso-ic" style="background:var(--ok-bg);color:var(--ok-text)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg></div>
+                <div class="aviso-body">
+                  <div class="aviso-title">Vinculación habilitada — Farmacia El Roble</div>
+                  <div class="aviso-desc">Mesa de Control habilitó la vinculación. Ya puedes consultar el QR del comercio en Llaves y Aprovisionamiento.</div>
+                  <div class="aviso-time">Hoy · 10:14</div>
+                </div>
+              </div>
+              <div class="aviso-row unread">
+                <div class="aviso-ic" style="background:var(--warn-bg);color:var(--warn-text)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.3 3.3l-8.2 14.2a2 2 0 001.7 3h16.4a2 2 0 001.7-3L13.7 3.3a2 2 0 00-3.4 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></div>
+                <div class="aviso-body">
+                  <div class="aviso-title">Solicitud de alta requiere correcciones — Papelería Colores</div>
+                  <div class="aviso-desc">Comercial solicitó correcciones en la información del representante. Revisa el expediente y actualiza los datos.</div>
+                  <div class="aviso-time">Ayer · 15:42</div>
+                </div>
+              </div>
+              <div class="aviso-row">
+                <div class="aviso-ic" style="background:var(--info-bg);color:var(--info-text)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg></div>
+                <div class="aviso-body">
+                  <div class="aviso-title">Dispersión realizada — corte 29/nov/2026</div>
+                  <div class="aviso-desc">Se realizó una dispersión el 29/nov/2026. Consulta el detalle en Liquidación y estados de cuenta.</div>
+                  <div class="aviso-time">30/nov/2026 · 08:00</div>
+                </div>
+              </div>
+              <div class="aviso-row">
+                <div class="aviso-ic" style="background:var(--ok-bg);color:var(--ok-text)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg></div>
+                <div class="aviso-body">
+                  <div class="aviso-title">Solicitud aprobada — Ferretería Los Pinos</div>
+                  <div class="aviso-desc">Mesa de Control autorizó el alta. Falta que Finanzas Operativas registre las cuentas destino para habilitar la vinculación.</div>
+                  <div class="aviso-time">28/nov/2026 · 11:30</div>
+                </div>
+              </div>
+              <div class="aviso-row">
+                <div class="aviso-ic" style="background:var(--neutral-bg);color:var(--neutral-text)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/><path d="M4 20h16" opacity=".4"/></svg></div>
+                <div class="aviso-body">
+                  <div class="aviso-title">Conciliación procesada — semana 15–21 oct 2026</div>
+                  <div class="aviso-desc">Tu archivo fue procesado. Consulta los resultados en Conciliación.</div>
+                  <div class="aviso-time">22/oct/2026 · 09:14</div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:14px">
+            <div class="card panel">
+              <h3 style="margin-bottom:10px">Por correo recibes</h3>
+              <div style="display:flex;flex-direction:column;gap:8px;font-size:13px;color:var(--text-muted)">
+                <div style="display:flex;align-items:center;gap:8px"><svg viewBox="0 0 24 24" fill="none" stroke="var(--ok-text)" stroke-width="2.5" style="width:14px;height:14px;flex-shrink:0"><path d="M20 6L9 17l-5-5"/></svg>Liga de activación de cuenta</div>
+                <div style="display:flex;align-items:center;gap:8px"><svg viewBox="0 0 24 24" fill="none" stroke="var(--ok-text)" stroke-width="2.5" style="width:14px;height:14px;flex-shrink:0"><path d="M20 6L9 17l-5-5"/></svg>Recuperación de contraseña</div>
+                <div style="display:flex;align-items:center;gap:8px"><svg viewBox="0 0 24 24" fill="none" stroke="var(--ok-text)" stroke-width="2.5" style="width:14px;height:14px;flex-shrink:0"><path d="M20 6L9 17l-5-5"/></svg>Reportes programados</div>
+                <div style="display:flex;align-items:center;gap:8px;color:var(--text-faint)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="width:14px;height:14px;flex-shrink:0"><path d="M18 6L6 18M6 6l12 12"/></svg>Resto de avisos del portal (BR-096)</div>
+              </div>
+            </div>
+          </div>
+        </div>
       </section>
 
       <!-- ===== PS · MI PERFIL ===== -->
@@ -1516,21 +1899,19 @@ tbody tr:hover{background:#fbfaff}
           </div>
         </div>
         <div class="ptab-panel" id="ptab-seguridad" hidden>
-          <div style="display:flex;justify-content:flex-end;margin-bottom:16px">
-            <button class="btn btn-primary">Guardar cambios</button>
-          </div>
           <div class="card panel" style="margin-bottom:18px">
-            <div class="card-h"><span class="ic-round"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></svg></span><h3>Información general del usuario</h3></div>
+            <div class="card-h"><span class="ic-round"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></svg></span><h3>Datos del usuario</h3></div>
             <div class="form-grid">
               <div class="form-field">
-                <span class="flabel">Teléfono de la cuenta</span>
-                <div class="acct-line"><span class="val mono">+52 81 2233 4455</span><button class="link-act">Cambiar teléfono</button></div>
+                <span class="flabel">Correo de la cuenta</span>
+                <div class="acct-line"><span class="val">contacto@tecnored.mx</span></div>
               </div>
               <div class="form-field">
-                <span class="flabel">Correo de la cuenta</span>
-                <div class="acct-line"><span class="val">contacto@tecnored.mx</span><button class="link-act">Cambiar correo</button></div>
+                <span class="flabel">Teléfono de la cuenta</span>
+                <div class="acct-line"><span class="val mono">+52 81 2233 4455</span></div>
               </div>
             </div>
+            <p style="font-size:12px;color:var(--text-faint);margin-top:12px">Para modificar datos de contacto del proveedor, contacta a tu ejecutivo Velpay.</p>
           </div>
           <div class="card panel">
             <div class="card-h"><span class="ic-round"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.4-3 8.3-7 9.5-4-1.2-7-5.1-7-9.5V6z"/><path d="M9.2 12l1.9 1.9 3.7-3.8"/></svg></span><h3>Contraseña</h3></div>
@@ -1548,6 +1929,9 @@ tbody tr:hover{background:#fbfaff}
                 <div class="inp-wrap"><input type="password" placeholder="Confirmar contraseña nueva"><button class="eye" onclick="togglePw(this)" aria-label="Mostrar u ocultar contraseña"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3l18 18"/><path d="M10.6 5.1A9.8 9.8 0 0 1 12 5c6.5 0 10 7 10 7a17 17 0 0 1-3 3.8M6.6 6.6A17 17 0 0 0 2 12s3.5 7 10 7a9.7 9.7 0 0 0 4.2-.9"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg></button></div>
               </div>
             </div>
+            <div style="display:flex;justify-content:flex-end;margin-top:18px">
+              <button class="btn btn-primary">Cambiar contraseña</button>
+            </div>
           </div>
         </div>
       </section>
@@ -1556,42 +1940,91 @@ tbody tr:hover{background:#fbfaff}
   </main>
 </div>
 
-<!-- ============ MODAL: Estado de cuenta ============ -->
-<div class="edo-overlay" id="edoOverlay" onclick="if(event.target===this)closeEdoCta()">
-  <div class="edo-modal" role="dialog" aria-modal="true" aria-labelledby="edoTitle">
-    <div class="edo-doc" id="edoDoc">
-      <button class="edo-close" aria-label="Cerrar" onclick="closeEdoCta()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
-      <div class="edo-doc-head">
-        <div class="edo-doc-title" id="edoTitle">Estado de cuenta</div>
-      </div>
-      <div class="edo-meta">
-        <div class="edo-meta-col">
-          <div class="edo-meta-hd">Datos del distribuidor</div>
-          <div class="edo-meta-body">
-            <div class="edo-meta-name">PUNTO RED S.A. DE C.V.</div>
-            <div class="edo-meta-addr">AV. CONSTITUCIÓN 1500 PTE. PISO 3<br>MONTERREY, N.L. CP. 64000<br>RFC: PRE210548J21</div>
-          </div>
-        </div>
-        <div class="edo-meta-col">
-          <div class="edo-meta-hd">Inicio y corte</div>
-          <div class="edo-meta-body">
-            <div class="edo-meta-period" id="edoPeriod">01 al 30 de septiembre del 2026</div>
-            <div class="edo-totals" id="edoTotals"></div>
-          </div>
-        </div>
-      </div>
-      <div style="border:1px solid var(--border);border-radius:10px;overflow:auto">
-        <table class="edo-tbl">
-          <thead><tr><th>Fecha</th><th>Comercio</th><th class="r">Monto</th><th class="r">Comisión</th><th class="r">Ajustes</th><th class="r">IVA</th><th class="r">Total</th></tr></thead>
-          <tbody id="edoBody"></tbody>
-        </table>
+<!-- ============ PÁGINA: Estado de cuenta (full-screen) ============ -->
+<div class="edo-overlay" id="edoOverlay">
+  <!-- Header -->
+  <div class="edo-page-header">
+    <div style="display:flex;align-items:center;gap:16px">
+      <button class="edo-back" onclick="closeEdoCta()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:14px;height:14px"><path d="M19 12H5m0 0l6-6m-6 6l6 6"/></svg>
+        Comisiones
+      </button>
+      <div class="edo-breadcrumb">
+        <span>Comisiones</span>
+        <span class="sep">/</span>
+        <span class="cur">Estado de cuenta</span>
       </div>
     </div>
-    <div class="edo-footer">
-      <button class="btn btn-ghost" onclick="closeEdoCta()">Cancelar</button>
-      <button class="btn btn-danger" onclick="openRechazo()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:16px;height:16px"><circle cx="12" cy="12" r="9"/><path d="M4.93 4.93l14.14 14.14"/></svg>Rechazar</button>
-      <button class="btn btn-success" onclick="doEdoAccion('aprobar')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:16px;height:16px"><path d="M20 6L9 17l-5-5"/></svg>Aprobar</button>
+    <div style="display:flex;align-items:center;gap:10px">
+      <button class="btn btn-ghost btn-sm" style="gap:6px">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:14px;height:14px"><circle cx="12" cy="12" r="9"/><path d="M12 8v4M12 16h.01"/></svg>
+        Ayuda
+      </button>
+      <button class="btn btn-primary btn-sm" style="gap:6px" onclick="window.print()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:14px;height:14px"><path d="M12 16V4m0 0L7 9m5-5l5 5"/><path d="M4 17v2a1 1 0 001 1h14a1 1 0 001-1v-2"/></svg>
+        Descargar v1
+      </button>
     </div>
+  </div>
+
+  <!-- Content -->
+  <div class="edo-modal" id="edoDoc">
+    <!-- Period title + badges -->
+    <div class="edo-period-row">
+      <div class="edo-period-title" id="edoTitle">Septiembre 2026</div>
+      <div class="edo-badges">
+        <span class="edo-ver-badge"><span class="edo-ver-dot"></span>v1 · vigente</span>
+      </div>
+    </div>
+
+    <!-- Status -->
+    <div class="edo-status-lbl">ESTADO DE CUENTA</div>
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:20px">
+      <span style="font-size:14px;color:var(--text-muted)">Estatus</span>
+      <span class="edo-status-badge" id="edoStatusBadge"><span class="edo-status-dot"></span>Por revisar</span>
+    </div>
+
+    <!-- Summary card -->
+    <div class="edo-meta">
+      <div class="edo-meta-col">
+        <div class="edo-meta-hd">Datos del distribuidor</div>
+        <div class="edo-meta-body">
+          <div class="edo-meta-name">PUNTO RED S.A. DE C.V.</div>
+          <div class="edo-meta-addr" style="margin-top:6px">RFC: PRE•••••••J21</div>
+        </div>
+      </div>
+      <div class="edo-meta-col">
+        <div class="edo-meta-hd">Inicio y corte</div>
+        <div class="edo-meta-body">
+          <div class="edo-meta-period" id="edoPeriod">01 al 30 de septiembre del 2026</div>
+          <div id="edoTotals"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Table -->
+    <div class="edo-tbl-wrap">
+      <table class="edo-tbl">
+        <thead><tr>
+          <th>Distribuidor</th><th>Fecha</th><th>Comercio</th>
+          <th class="r">Monto</th><th class="r">Comisión</th><th class="r">Ajustes</th><th class="r">IVA</th><th class="r">Total</th>
+        </tr></thead>
+        <tbody id="edoBody"></tbody>
+      </table>
+      <div class="edo-tbl-note">Total = comisión + ajustes + IVA. El saldo de periodos anteriores es informativo y no entra en el total.</div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <div class="edo-footer">
+    <button class="btn btn-danger" onclick="openRechazo()">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:15px;height:15px"><circle cx="12" cy="12" r="9"/><path d="M4.93 4.93l14.14 14.14"/></svg>
+      Rechazar
+    </button>
+    <button class="btn btn-success" onclick="doEdoAccion('aprobar')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:15px;height:15px"><path d="M20 6L9 17l-5-5"/></svg>
+      Aprobar
+    </button>
   </div>
 </div>
 
@@ -1605,8 +2038,8 @@ tbody tr:hover{background:#fbfaff}
     <div class="modal-body">
       <p style="font-size:13px;color:var(--text-muted);margin-bottom:18px">Indica el motivo de tu rechazo. Una vez enviado, Velpay revisará tu caso y te responderá con un ajuste o una explicación.</p>
       <div class="form-row">
-        <label class="form-lbl" for="recMotivoSel">Motivo <span style="color:#dc2626">*</span></label>
-        <select class="form-sel" id="recMotivoSel">
+        <label class="velpay-form-label" for="recMotivoSel">Motivo <span style="color:#dc2626">*</span></label>
+        <select class="velpay-form-select" id="recMotivoSel">
           <option value="">— Selecciona un motivo —</option>
           <option>No coincide el monto total</option>
           <option>Falta un comercio de mi cartera</option>
@@ -1619,8 +2052,8 @@ tbody tr:hover{background:#fbfaff}
         <div class="form-hint err" id="recMotivoErr" style="display:none">Selecciona un motivo</div>
       </div>
       <div class="form-row">
-        <label class="form-lbl" for="recComercio">Comercio relacionado <span style="font-weight:400;color:var(--text-muted)">(opcional)</span></label>
-        <select class="form-sel" id="recComercio">
+        <label class="velpay-form-label" for="recComercio">Comercio relacionado <span style="font-weight:400;color:var(--text-muted)">(opcional)</span></label>
+        <select class="velpay-form-select" id="recComercio">
           <option value="">— Todos / no aplica —</option>
           <option>Abarrotes La Esquina</option>
           <option>Farmacia San José</option>
@@ -1631,19 +2064,19 @@ tbody tr:hover{background:#fbfaff}
         </select>
       </div>
       <div class="form-row">
-        <label class="form-lbl" for="recMonto">Monto en disputa <span style="font-weight:400;color:var(--text-muted)">(opcional)</span></label>
-        <input class="form-inp" id="recMonto" type="text" placeholder="Ej. $1,200.00">
+        <label class="velpay-form-label" for="recMonto">Monto en disputa <span style="font-weight:400;color:var(--text-muted)">(opcional)</span></label>
+        <input class="velpay-form-input" id="recMonto" type="text" placeholder="Ej. $1,200.00">
       </div>
       <div class="form-row">
-        <label class="form-lbl" for="recDesc">Descripción <span style="color:#dc2626">*</span></label>
-        <textarea class="form-inp" id="recDesc" rows="4" placeholder="Describe con detalle la diferencia o inconsistencia que encontraste…" style="resize:vertical" oninput="updRecCounter()"></textarea>
+        <label class="velpay-form-label" for="recDesc">Descripción <span style="color:#dc2626">*</span></label>
+        <textarea class="velpay-form-input" id="recDesc" rows="4" placeholder="Describe con detalle la diferencia o inconsistencia que encontraste…" style="resize:vertical" oninput="updRecCounter()"></textarea>
         <div style="display:flex;justify-content:space-between;align-items:center;margin-top:3px">
           <div class="form-hint err" id="recDescErr" style="display:none">Mínimo 20 caracteres</div>
           <div class="form-char-count" id="recCounter" style="margin-left:auto">0 / 20 mín.</div>
         </div>
       </div>
       <div class="form-row">
-        <label class="form-lbl">Adjuntos <span style="font-weight:400;color:var(--text-muted)">(máx. 3, opcional)</span></label>
+        <label class="velpay-form-label">Adjuntos <span style="font-weight:400;color:var(--text-muted)">(máx. 3, opcional)</span></label>
         <div class="form-attach-list" id="recAttachList"></div>
         <button class="form-attach-add" id="recAttachBtn" onclick="document.getElementById('recFileInput').click()">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:16px;height:16px"><path d="M21.44 11.05l-9.19 9.19a6 6 0 01-8.49-8.49l9.19-9.19a4 4 0 015.66 5.66l-9.2 9.19a2 2 0 01-2.83-2.83l8.49-8.48"/></svg>
@@ -1671,9 +2104,9 @@ tbody tr:hover{background:#fbfaff}
       <div class="modal-step on" id="bancoStep1">
         <p style="font-size:13px;color:var(--text-muted);margin-bottom:20px">Por seguridad, confirma tu contraseña antes de continuar. El cambio de cuenta bancaria requiere verificación adicional por parte de Velpay.</p>
         <div class="form-row">
-          <label class="form-lbl" for="bancoPwd">Contraseña actual <span style="color:#dc2626">*</span></label>
+          <label class="velpay-form-label" for="bancoPwd">Contraseña actual <span style="color:#dc2626">*</span></label>
           <div style="position:relative">
-            <input class="form-inp" id="bancoPwd" type="password" placeholder="••••••••" onkeydown="if(event.key==='Enter')bancoStep1Next()">
+            <input class="velpay-form-input" id="bancoPwd" type="password" placeholder="••••••••" onkeydown="if(event.key==='Enter')bancoStep1Next()">
             <button onclick="togglePwdVis('bancoPwd')" style="position:absolute;right:10px;top:50%;transform:translateY(-50%);background:none;border:none;cursor:pointer;color:var(--text-muted)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:15px;height:15px"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></button>
           </div>
           <div class="form-hint err" id="bancoPwdErr" style="display:none">Contraseña incorrecta</div>
@@ -1683,8 +2116,8 @@ tbody tr:hover{background:#fbfaff}
       <div class="modal-step" id="bancoStep2">
         <p style="font-size:13px;color:var(--text-muted);margin-bottom:18px">Completa todos los campos. El cambio no aplica hasta ser revisado y aprobado por Velpay (hasta 3 días hábiles).</p>
         <div class="form-row">
-          <label class="form-lbl" for="bancoNombre">Banco <span style="color:#dc2626">*</span></label>
-          <select class="form-sel" id="bancoNombre">
+          <label class="velpay-form-label" for="bancoNombre">Banco <span style="color:#dc2626">*</span></label>
+          <select class="velpay-form-select" id="bancoNombre">
             <option value="">— Selecciona banco —</option>
             <option>BBVA México</option><option>Banorte</option><option>Santander</option>
             <option>HSBC</option><option>Banamex (Citibanamex)</option><option>Scotiabank</option>
@@ -1693,24 +2126,24 @@ tbody tr:hover{background:#fbfaff}
           <div class="form-hint err" id="bancoNombreErr" style="display:none">Selecciona el banco</div>
         </div>
         <div class="form-row">
-          <label class="form-lbl" for="bancoCLABE">CLABE interbancaria (18 dígitos) <span style="color:#dc2626">*</span></label>
-          <input class="form-inp" id="bancoCLABE" type="text" maxlength="18" placeholder="000000000000000000" oninput="this.value=this.value.replace(/\D/g,'');validateCLABE()">
+          <label class="velpay-form-label" for="bancoCLABE">CLABE interbancaria (18 dígitos) <span style="color:#dc2626">*</span></label>
+          <input class="velpay-form-input" id="bancoCLABE" type="text" maxlength="18" placeholder="000000000000000000" oninput="this.value=this.value.replace(/\D/g,'');validateCLABE()">
           <div class="form-hint" id="clabeHint" style="margin-top:4px">18 dígitos · sin espacios ni guiones</div>
           <div class="form-hint err" id="bancoCLABEErr" style="display:none">CLABE inválida</div>
         </div>
         <div class="form-row">
-          <label class="form-lbl" for="bancoCLABEConf">Confirmar CLABE <span style="color:#dc2626">*</span></label>
-          <input class="form-inp" id="bancoCLABEConf" type="text" maxlength="18" placeholder="000000000000000000" oninput="this.value=this.value.replace(/\D/g,'')">
+          <label class="velpay-form-label" for="bancoCLABEConf">Confirmar CLABE <span style="color:#dc2626">*</span></label>
+          <input class="velpay-form-input" id="bancoCLABEConf" type="text" maxlength="18" placeholder="000000000000000000" oninput="this.value=this.value.replace(/\D/g,'')">
           <div class="form-hint err" id="bancoCLABEConfErr" style="display:none">Las CLABEs no coinciden</div>
         </div>
         <div class="form-row">
-          <label class="form-lbl" for="bancoTitular">Titular de la cuenta <span style="color:#dc2626">*</span></label>
-          <input class="form-inp" id="bancoTitular" type="text" placeholder="Nombre completo o razón social">
+          <label class="velpay-form-label" for="bancoTitular">Titular de la cuenta <span style="color:#dc2626">*</span></label>
+          <input class="velpay-form-input" id="bancoTitular" type="text" placeholder="Nombre completo o razón social">
           <div class="form-hint err" id="bancoTitularErr" style="display:none">Campo obligatorio</div>
         </div>
         <div class="form-row">
-          <label class="form-lbl" for="bancoMotivo">Motivo del cambio <span style="color:#dc2626">*</span></label>
-          <select class="form-sel" id="bancoMotivo">
+          <label class="velpay-form-label" for="bancoMotivo">Motivo del cambio <span style="color:#dc2626">*</span></label>
+          <select class="velpay-form-select" id="bancoMotivo">
             <option value="">— Selecciona motivo —</option>
             <option>Cambio de banco</option>
             <option>Cuenta cancelada</option>
@@ -1721,7 +2154,7 @@ tbody tr:hover{background:#fbfaff}
           <div class="form-hint err" id="bancoMotivoErr" style="display:none">Selecciona el motivo</div>
         </div>
         <div class="form-row">
-          <label class="form-lbl">Estado de cuenta bancario <span style="color:#dc2626">*</span></label>
+          <label class="velpay-form-label">Estado de cuenta bancario <span style="color:#dc2626">*</span></label>
           <p class="form-hint" style="margin-bottom:8px">PDF o imagen. No mayor a 3 meses. Debe mostrar CLABE y titular visibles.</p>
           <div id="bancoDocStatus" style="display:none;margin-bottom:8px">
             <div class="constancia-estado" style="background:var(--ok-bg)">
@@ -1783,8 +2216,8 @@ tbody tr:hover{background:#fbfaff}
       <!-- Paso 1: Formulario -->
       <div class="modal-step on" id="aclStep1">
         <div class="form-row">
-          <label class="form-lbl" for="aclCat">Categoría <span style="color:#dc2626">*</span></label>
-          <select class="form-sel" id="aclCat">
+          <label class="velpay-form-label" for="aclCat">Categoría <span style="color:#dc2626">*</span></label>
+          <select class="velpay-form-select" id="aclCat">
             <option value="">— Selecciona categoría —</option>
             <option>Diferencia en el monto de comisión</option>
             <option>Comercio no reflejado en mi cartera</option>
@@ -1796,15 +2229,15 @@ tbody tr:hover{background:#fbfaff}
           <div class="form-hint err" id="aclCatErr" style="display:none">Selecciona una categoría</div>
         </div>
         <div class="form-row">
-          <label class="form-lbl" for="aclDesc">Descripción <span style="color:#dc2626">*</span></label>
-          <textarea class="form-inp" id="aclDesc" rows="4" placeholder="Describe la situación con el mayor detalle posible…" style="resize:vertical" oninput="updAclCounter()"></textarea>
+          <label class="velpay-form-label" for="aclDesc">Descripción <span style="color:#dc2626">*</span></label>
+          <textarea class="velpay-form-input" id="aclDesc" rows="4" placeholder="Describe la situación con el mayor detalle posible…" style="resize:vertical" oninput="updAclCounter()"></textarea>
           <div style="display:flex;justify-content:space-between;align-items:center;margin-top:3px">
             <div class="form-hint err" id="aclDescErr" style="display:none">Mínimo 20 caracteres</div>
             <div class="form-char-count" id="aclCounter" style="margin-left:auto">0 / 20 mín.</div>
           </div>
         </div>
         <div class="form-row">
-          <label class="form-lbl">Adjuntos <span style="font-weight:400;color:var(--text-muted)">(máx. 3, opcional)</span></label>
+          <label class="velpay-form-label">Adjuntos <span style="font-weight:400;color:var(--text-muted)">(máx. 3, opcional)</span></label>
           <div class="form-attach-list" id="aclAttachList"></div>
           <button class="form-attach-add" id="aclAttachBtn" onclick="document.getElementById('aclFileInput').click()">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:16px;height:16px"><path d="M21.44 11.05l-9.19 9.19a6 6 0 01-8.49-8.49l9.19-9.19a4 4 0 015.66 5.66l-9.2 9.19a2 2 0 01-2.83-2.83l8.49-8.48"/></svg>
@@ -1912,7 +2345,7 @@ tbody tr:hover{background:#fbfaff}
   <div class="card qr-modal" style="max-width:500px" role="dialog" aria-modal="true" aria-labelledby="inviteTitle">
     <button class="qr-close" aria-label="Cerrar" onclick="closeInvite()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
     <div class="qr-title" id="inviteTitle">Invitar usuario</div>
-    <div class="qr-sub">El sistema enviará una liga de activación al correo. El usuario define su contraseña y configura MFA.</div>
+    <div class="qr-sub">El sistema enviará una liga de activación al correo. El usuario define su contraseña al activar su cuenta.</div>
     <div style="margin-top:20px">
       <div class="form-row">
         <div class="fld"><label>Nombre completo</label><input type="text" placeholder="Ej. Ana Torres"></div>
@@ -1922,9 +2355,8 @@ tbody tr:hover{background:#fbfaff}
         <label>Rol</label>
         <select>
           <option value="">Selecciona un rol…</option>
-          <option value="operacion">Operación — Dashboard, Comercios, Dispersiones y Conciliación</option>
-          <option value="consulta">Consulta — Solo lectura, sin acceso a llaves</option>
-          <option value="tecnico">Técnico — Llaves y Aprovisionamiento, sin información financiera</option>
+          <option value="admin">Administrador — Acceso completo; gestiona usuarios y puede anular archivos de conciliación</option>
+          <option value="vinculacion">Vinculación — Solo Mis Comercios y Llaves y Aprovisionamiento (BR-066)</option>
         </select>
       </div>
       <div style="padding:11px 14px;background:var(--info-bg);border-radius:10px;color:var(--info-text);font-size:12px;margin-bottom:20px">
@@ -1956,6 +2388,299 @@ tbody tr:hover{background:#fbfaff}
 </div>
 
 <!-- ============ PANTALLA: Onboarding split-view ============ -->
+<!-- ============ ALTA COMERCIO WORKSPACE ============ -->
+<div class="wsp-overlay" id="altaComercioWorkspace">
+
+  <!-- Commerce Workspace -->
+  <div class="commerce-workspace">
+
+    <!-- Sidebar -->
+    <div class="commerce-workspace__sidebar">
+      <div class="commerce-workspace__sidebar-header">
+        <button class="commerce-workspace__back" onclick="cerrarAltaComercio()" aria-label="Volver">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="width:20px;height:20px"><path d="M19 12H5m0 0l6-6m-6 6l6 6"/></svg>
+        </button>
+        <span class="commerce-workspace__name">Nuevo comercio</span>
+        <span class="commerce-workspace__badge commerce-workspace__badge--purple">Alta en proceso</span>
+      </div>
+      <div class="commerce-workspace__menu">
+        <div class="commerce-workspace__family-label">Expediente</div>
+        <button class="commerce-workspace__item commerce-workspace__item--active" id="wspNav0" onclick="wspGoToStep(0)">Datos generales</button>
+        <button class="commerce-workspace__item commerce-workspace__item--locked" id="wspNav1" onclick="wspGoToStep(1)">Documentos</button>
+        <div class="commerce-workspace__family-label">Envío</div>
+        <button class="commerce-workspace__item commerce-workspace__item--locked" id="wspNav2" onclick="wspGoToStep(2)">Confirmar y enviar</button>
+      </div>
+    </div>
+
+    <!-- Content area -->
+    <div class="commerce-workspace__content">
+
+      <!-- Paso 0: Datos generales -->
+      <div class="wsp-panel" id="wspPanel1">
+        <div class="wsp-panel-title">Datos generales</div>
+        <div class="wsp-panel-sub">Captura la información del comercio. Todos los campos marcados con <span style="color:#EF4444">*</span> son obligatorios.</div>
+
+        <div class="wsp-card">
+          <div class="wsp-card-title">Información del comercio</div>
+          <div class="wsp-card-body"><div class="wsp-form-row">
+            <div style="display:flex;flex-direction:column;gap:14px">
+              <div class="wsp-field">
+                <label class="velpay-form-label">Nombre comercial<span class="req">*</span></label>
+                <input class="velpay-form-input" id="wf_nombreComercial" placeholder="Nombre con el que opera">
+              </div>
+              <div class="wsp-field">
+                <label class="velpay-form-label">RFC<span class="req">*</span></label>
+                <input class="velpay-form-input" id="wf_rfc" placeholder="RFC del comercio" style="text-transform:uppercase" oninput="this.value=this.value.toUpperCase()">
+              </div>
+              <div class="wsp-field">
+                <label class="velpay-form-label">Tipo de persona<span class="req">*</span></label>
+                <select class="velpay-form-select" id="wf_tipoPersona">
+                  <option value="">Selecciona</option>
+                  <option>Moral</option>
+                  <option>Física con actividad empresarial</option>
+                </select>
+              </div>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:14px">
+              <div class="wsp-field">
+                <label class="velpay-form-label">Razón social / Nombre legal<span class="req">*</span></label>
+                <input class="velpay-form-input" id="wf_razonSocial" placeholder="Nombre fiscal completo">
+              </div>
+              <div class="wsp-field">
+                <label class="velpay-form-label">Giro de negocio<span class="req">*</span></label>
+                <select class="velpay-form-select" id="wf_giro">
+                  <option value="">Selecciona</option>
+                  <option>Pago de servicios</option>
+                  <option>Recargas telefónicas</option>
+                  <option>Tienda de conveniencia</option>
+                  <option>Farmacia</option>
+                  <option>Papelería</option>
+                  <option>Otro</option>
+                </select>
+              </div>
+              <div class="wsp-field">
+                <label class="velpay-form-label">Régimen fiscal<span class="req">*</span></label>
+                <select class="velpay-form-select" id="wf_regimen">
+                  <option value="">Selecciona</option>
+                  <option>601 — General de Ley Personas Morales</option>
+                  <option>612 — Personas Físicas con Actividades Empresariales</option>
+                  <option>626 — Régimen Simplificado de Confianza (RESICO)</option>
+                  <option>Otro</option>
+                </select>
+              </div>
+            </div>
+          </div></div>
+        </div>
+
+        <div class="wsp-card">
+          <div class="wsp-card-title">Domicilio fiscal</div>
+          <div class="wsp-card-body"><div class="wsp-form-row">
+            <div style="display:flex;flex-direction:column;gap:14px">
+              <div class="wsp-field">
+                <label class="velpay-form-label">Calle<span class="req">*</span></label>
+                <input class="velpay-form-input" id="wf_calle" placeholder="Av. Insurgentes Sur">
+              </div>
+              <div class="wsp-field">
+                <label class="velpay-form-label">Colonia<span class="req">*</span></label>
+                <input class="velpay-form-input" id="wf_colonia" placeholder="Colonia">
+              </div>
+              <div class="wsp-field">
+                <label class="velpay-form-label">Ciudad / Municipio<span class="req">*</span></label>
+                <input class="velpay-form-input" id="wf_ciudad" placeholder="Ciudad">
+              </div>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:14px">
+              <div class="wsp-field">
+                <label class="velpay-form-label">Número ext. / int.</label>
+                <input class="velpay-form-input" id="wf_numero" placeholder="1234 / 2B">
+              </div>
+              <div class="wsp-field">
+                <label class="velpay-form-label">C.P.<span class="req">*</span></label>
+                <input class="velpay-form-input" id="wf_cp" placeholder="00000" maxlength="5">
+              </div>
+              <div class="wsp-field">
+                <label class="velpay-form-label">Estado<span class="req">*</span></label>
+                <select class="velpay-form-select" id="wf_estado">
+                  <option value="">Selecciona</option>
+                  <option>Aguascalientes</option><option>Baja California</option><option>Baja California Sur</option>
+                  <option>Campeche</option><option>Chiapas</option><option>Chihuahua</option>
+                  <option>Ciudad de México</option><option>Coahuila</option><option>Colima</option>
+                  <option>Durango</option><option>Guanajuato</option><option>Guerrero</option>
+                  <option>Hidalgo</option><option>Jalisco</option><option>México</option>
+                  <option>Michoacán</option><option>Morelos</option><option>Nayarit</option>
+                  <option>Nuevo León</option><option>Oaxaca</option><option>Puebla</option>
+                  <option>Querétaro</option><option>Quintana Roo</option><option>San Luis Potosí</option>
+                  <option>Sinaloa</option><option>Sonora</option><option>Tabasco</option>
+                  <option>Tamaulipas</option><option>Tlaxcala</option><option>Veracruz</option>
+                  <option>Yucatán</option><option>Zacatecas</option>
+                </select>
+              </div>
+            </div>
+          </div></div>
+        </div>
+
+        <div class="wsp-card">
+          <div class="wsp-card-title">Representante legal</div>
+          <div class="wsp-card-body"><div class="wsp-form-row">
+            <div style="display:flex;flex-direction:column;gap:14px">
+              <div class="wsp-field">
+                <label class="velpay-form-label">Nombre completo<span class="req">*</span></label>
+                <input class="velpay-form-input" id="wf_repNombre" placeholder="Nombre del representante">
+              </div>
+              <div class="wsp-field">
+                <label class="velpay-form-label">RFC del representante<span class="req">*</span></label>
+                <input class="velpay-form-input" id="wf_repRfc" placeholder="RFC con homoclave">
+              </div>
+              <div class="wsp-field">
+                <label class="velpay-form-label">Cargo</label>
+                <input class="velpay-form-input" id="wf_repCargo" placeholder="Ej. Director General">
+              </div>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:14px">
+              <div class="wsp-field">
+                <label class="velpay-form-label">Tipo de identificación<span class="req">*</span></label>
+                <select class="velpay-form-select" id="wf_repIdTipo">
+                  <option value="">Selecciona</option>
+                  <option>INE / IFE</option>
+                  <option>Pasaporte</option>
+                  <option>Cédula profesional</option>
+                </select>
+              </div>
+              <div class="wsp-field">
+                <label class="velpay-form-label">Teléfono de contacto<span class="req">*</span></label>
+                <input class="velpay-form-input" id="wf_repTel" placeholder="10 dígitos" maxlength="10">
+              </div>
+              <div class="wsp-field">
+                <label class="velpay-form-label">Correo electrónico<span class="req">*</span></label>
+                <input class="velpay-form-input" id="wf_repEmail" placeholder="correo@empresa.com" type="email">
+              </div>
+            </div>
+          </div></div>
+        </div>
+      </div>
+
+      <!-- Paso 2: Documentos -->
+      <div class="wsp-panel" id="wspPanel2">
+        <div class="wsp-panel-title">Documentos</div>
+        <div class="wsp-panel-sub">Carga los documentos KYC del comercio. Los archivos deben estar en PDF, JPG o PNG y pesar menos de 10 MB cada uno.</div>
+
+        <div class="wsp-card">
+          <div class="wsp-card-title">Negocio</div>
+          <div class="wsp-card-body">
+          <div class="wsp-doc-cat">
+            <div class="wsp-doc-item" id="docItem_csf">
+              <div class="wsp-doc-ic">📋</div>
+              <div class="wsp-doc-info">
+                <div class="wsp-doc-name">Constancia de Situación Fiscal (CSF)</div>
+                <div class="wsp-doc-hint">Emitida por el SAT en los últimos 3 meses · Obligatorio</div>
+              </div>
+              <button class="wsp-doc-btn" onclick="wspUploadDoc(this,'docItem_csf')">Cargar</button>
+            </div>
+            <div class="wsp-doc-item" id="docItem_domicilio">
+              <div class="wsp-doc-ic">🏠</div>
+              <div class="wsp-doc-info">
+                <div class="wsp-doc-name">Comprobante de domicilio</div>
+                <div class="wsp-doc-hint">Recibo de agua, luz o teléfono no mayor a 3 meses · Obligatorio</div>
+              </div>
+              <button class="wsp-doc-btn" onclick="wspUploadDoc(this,'docItem_domicilio')">Cargar</button>
+            </div>
+            <div class="wsp-doc-item" id="docItem_fotos">
+              <div class="wsp-doc-ic">📷</div>
+              <div class="wsp-doc-info">
+                <div class="wsp-doc-name">Fotos del negocio</div>
+                <div class="wsp-doc-hint">Fachada, interior y área de cajas · Mínimo 3 fotos</div>
+              </div>
+              <button class="wsp-doc-btn" onclick="wspUploadDoc(this,'docItem_fotos')">Cargar</button>
+            </div>
+          </div></div>
+        </div>
+
+        <div class="wsp-card">
+          <div class="wsp-card-title">Representante legal</div>
+          <div class="wsp-card-body"><div class="wsp-doc-cat">
+            <div class="wsp-doc-item" id="docItem_id">
+              <div class="wsp-doc-ic">🪪</div>
+              <div class="wsp-doc-info">
+                <div class="wsp-doc-name">Identificación oficial vigente</div>
+                <div class="wsp-doc-hint">INE / Pasaporte — ambas caras · Obligatorio</div>
+              </div>
+              <button class="wsp-doc-btn" onclick="wspUploadDoc(this,'docItem_id')">Cargar</button>
+            </div>
+            <div class="wsp-doc-item" id="docItem_poder">
+              <div class="wsp-doc-ic">📜</div>
+              <div class="wsp-doc-info">
+                <div class="wsp-doc-name">Acta constitutiva o poder notarial</div>
+                <div class="wsp-doc-hint">Obligatorio para personas morales</div>
+              </div>
+              <button class="wsp-doc-btn" onclick="wspUploadDoc(this,'docItem_poder')">Cargar</button>
+            </div>
+          </div></div>
+        </div>
+
+        <div class="wsp-card">
+          <div class="wsp-card-title">Cuenta bancaria</div>
+          <div class="wsp-card-body"><div class="wsp-doc-cat">
+            <div class="wsp-doc-item" id="docItem_edo">
+              <div class="wsp-doc-ic">🏦</div>
+              <div class="wsp-doc-info">
+                <div class="wsp-doc-name">Estado de cuenta bancario</div>
+                <div class="wsp-doc-hint">Últimos 3 meses — debe mostrar CLABE y titular</div>
+              </div>
+              <button class="wsp-doc-btn" onclick="wspUploadDoc(this,'docItem_edo')">Cargar</button>
+            </div>
+          </div></div>
+        </div>
+      </div>
+
+      <!-- Paso 3: Confirmar y enviar -->
+      <div class="wsp-panel" id="wspPanel3">
+        <div class="wsp-panel-title">Confirmar y enviar</div>
+        <div class="wsp-panel-sub">Revisa que todo sea correcto antes de enviar. Una vez enviada, la solicitud no puede cancelarse.</div>
+
+        <div class="wsp-card" id="wspConfirmResumen">
+          <div class="wsp-card-title">Resumen de la solicitud</div>
+          <div class="wsp-card-body"><div id="wspConfirmContent"></div></div>
+        </div>
+
+        <div class="wsp-card" style="background:#FFFBEB;border-color:#FDE68A">
+          <div style="display:flex;gap:12px;align-items:flex-start">
+            <span style="font-size:18px;flex-shrink:0">⚠️</span>
+            <div>
+              <div style="font-size:13px;font-weight:600;color:#92400E;margin-bottom:4px">Antes de enviar</div>
+              <div style="font-size:12.5px;color:#78350F;line-height:1.6">Una vez enviada la solicitud, el equipo de Comercial de Velpay la revisará. No es posible cancelarla. Recibirás un aviso en la campana de notificaciones cuando haya una actualización del estatus.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Estado: enviado con éxito -->
+      <div class="wsp-panel" id="wspPanelSuccess">
+        <div class="wsp-success">
+          <div class="wsp-success-ic">✅</div>
+          <div style="font-size:22px;font-weight:700;color:#1A1A2E;margin-bottom:8px">Solicitud enviada</div>
+          <div style="font-size:14px;color:#6B7280;max-width:400px;margin:0 auto 24px;line-height:1.6">Velpay revisará tu solicitud. Puedes ver el estatus en la pestaña <b>En proceso de vinculación</b>.</div>
+          <div style="display:inline-block;background:#F3EDFE;border:1px solid #DDD0FC;border-radius:10px;padding:12px 24px;margin-bottom:28px">
+            <div style="font-size:11px;color:#9CA3AF;margin-bottom:2px">Folio de solicitud</div>
+            <div class="mono" style="font-size:17px;font-weight:700;color:#5B2FD6" id="wspFolio">SOL-0000000</div>
+          </div>
+          <div>
+            <button class="btn btn-primary" onclick="cerrarAltaComercio(true)">Ir a Mis Comercios</button>
+          </div>
+        </div>
+      </div>
+
+  </div><!-- /commerce-workspace__content -->
+</div><!-- /commerce-workspace -->
+
+  <!-- Footer con navegación -->
+  <div class="wsp-footer" id="wspFooter">
+    <button class="btn btn-ghost" id="wspBtnBack" onclick="cerrarAltaComercio()">Cancelar</button>
+    <span style="flex:1"></span>
+    <button class="btn btn-primary" id="wspBtnNext" onclick="wspNextStep()">Guardar y continuar</button>
+  </div>
+
+</div><!-- /altaComercioWorkspace -->
+
 <div id="onboardingOverlay" style="display:none;position:fixed;inset:0;z-index:9100;flex-direction:row">
 
   <!-- Panel izquierdo: onboarding -->
@@ -2239,11 +2964,14 @@ const led=[
   ["23/07/26","Punto Red S.A. de C.V.","Contracargo ganado","Contracargo_Ganado","CBK-0710","+ $2,150.00","+ $2,150.00","c","$84,918.51"],
   ["22/07/26","Punto Red S.A. de C.V.","Cancelación de venta","Cancelación","CAN-0722","— ","− $248.00","d","$82,768.51"],
 ];
+// con: [archivo, periodo, cargadoPor, fechaCarga, estatus, anulado, motivoAnulacion]
+// estatus: "ok" | "proc" | "err"
 const con=[
-  ["conciliacion_jul_s3.xlsx","15–21 jul","24/07/26 09:14","lista","0","ok"],
-  ["conciliacion_jul_s2.xlsx","08–14 jul","17/07/26 10:02","dif","3","dif"],
-  ["conciliacion_jul_s1.csv","01–07 jul","10/07/26 09:40","lista","0","ok"],
+  ["CON-0000003 · conciliacion_jul_s3.xlsx","15–21 jul 2026","María Ruiz","24/07/26 09:14","ok",false,""],
+  ["CON-0000002 · conciliacion_jul_s2.csv","08–14 jul 2026","María Ruiz","17/07/26 10:02","ok",true,"Archivo incorrecto — se subió el del periodo anterior"],
+  ["CON-0000001 · conciliacion_jul_s1.csv","01–07 jul 2026","Luis Herrera","10/07/26 09:40","ok",false,""],
 ];
+let _anularIdx=null;
 
 /* ---- Portal PS · datos ---- */
 // [nombre, RFC, giro, estatus, fechaVinc, suc, saldoMesAnt, saldoMes, montoTrx, trx, cancel, saldoAcum]
@@ -2270,6 +2998,166 @@ document.getElementById("psAltasBody").innerHTML=psAltas.map((r,i)=>`<tr style="
    El repo de onboarding emite: window.parent.postMessage('onboarding-complete', '*') */
 const ONBOARDING_URL_PROD  = "https://onboarding-mvp-pied.vercel.app?portal=punto-red";
 const ONBOARDING_URL_LOCAL = "http://localhost:3000?portal=punto-red";
+/* ── Alta Comercio Workspace ── */
+let _wspStep = 0;
+let _wspDoneSteps = new Set();
+let _wspUploaded = new Set();
+
+const WSP_STEPS = ["Datos generales","Documentos","Confirmar y enviar"];
+
+function abrirAltaComercio(){
+  _wspStep = 0;
+  _wspDoneSteps = new Set();
+  _wspUploaded = new Set();
+  // reset doc buttons
+  document.querySelectorAll(".wsp-doc-btn").forEach(b=>{b.className="wsp-doc-btn";b.textContent="Cargar";});
+  // reset form fields
+  ["wf_nombreComercial","wf_razonSocial","wf_rfc","wf_calle","wf_colonia","wf_numero","wf_cp","wf_ciudad",
+   "wf_repNombre","wf_repRfc","wf_repCargo","wf_repTel","wf_repEmail"].forEach(id=>{
+    const el=document.getElementById(id); if(el) el.value="";
+  });
+  ["wf_tipoPersona","wf_giro","wf_regimen","wf_estado","wf_repIdTipo"].forEach(id=>{
+    const el=document.getElementById(id); if(el) el.value="";
+  });
+  wspRenderNav();
+  wspShowStep(0);
+  document.getElementById("altaComercioWorkspace").style.display = "flex";
+  document.body.style.overflow = "hidden";
+}
+
+function cerrarAltaComercio(exito=false){
+  document.getElementById("altaComercioWorkspace").style.display = "none";
+  document.body.style.overflow = "";
+  if(exito){
+    const tbody = document.getElementById("psAltasBody");
+    if(tbody){
+      const nombre = document.getElementById("wf_nombreComercial").value || "Nuevo comercio";
+      const rfc = document.getElementById("wf_rfc").value || "—";
+      const hoy = new Date().toLocaleDateString("es-MX",{day:"2-digit",month:"short",year:"2-digit"});
+      const tr = document.createElement("tr");
+      tr.innerHTML = `<td><b style="color:var(--text-strong)">${nombre}</b></td><td class="mono sub-2">${rfc}</td><td>—</td><td class="mono sub-2">${hoy}</td><td><span class="badge b-warn"><span class="bd"></span>Solicitud enviada</span></td>`;
+      tbody.prepend(tr);
+    }
+  }
+}
+
+function wspShowStep(n){
+  _wspStep = n;
+  // panels
+  document.querySelectorAll(".wsp-panel").forEach((p,i)=>p.classList.toggle("on", i===n));
+  // footer
+  const btnBack = document.getElementById("wspBtnBack");
+  const btnNext = document.getElementById("wspBtnNext");
+  const footer  = document.getElementById("wspFooter");
+  const isSuccess = n === 3;
+  footer.style.display = isSuccess ? "none" : "flex";
+  if(!isSuccess){
+    if(n === 0){
+      btnBack.style.display = "block";
+      btnBack.textContent = "Cancelar";
+      btnBack.onclick = cerrarAltaComercio;
+      btnNext.textContent = "Guardar y continuar";
+    } else {
+      btnBack.style.display = "block";
+      btnBack.textContent = "Regresar";
+      btnBack.onclick = wspPrevStep;
+      btnNext.textContent = n === 2 ? "Enviar solicitud" : "Guardar y continuar";
+    }
+    btnNext.style.display = "block";
+  }
+  if(n === 2) wspBuildConfirm();
+  wspRenderNav();
+}
+
+function wspRenderNav(){
+  WSP_STEPS.forEach((_, i)=>{
+    const el = document.getElementById("wspNav"+i);
+    if(!el) return;
+    el.className = "commerce-workspace__item";
+    if(i === _wspStep) el.classList.add("commerce-workspace__item--active");
+    else if(_wspDoneSteps.has(i)) el.classList.add("commerce-workspace__item--done");
+    else el.classList.add("commerce-workspace__item--locked");
+  });
+}
+
+function wspGoToStep(n){
+  if(n === _wspStep) return;
+  if(n > _wspStep && !_wspDoneSteps.has(n-1)) return; // locked
+  if(n < _wspStep || _wspDoneSteps.has(n)) wspShowStep(n);
+}
+
+function wspNextStep(){
+  if(_wspStep === 0){
+    if(!wspValidateGeneral()) return;
+    _wspDoneSteps.add(0);
+    wspShowStep(1);
+  } else if(_wspStep === 1){
+    _wspDoneSteps.add(1);
+    wspShowStep(2);
+  } else if(_wspStep === 2){
+    wspEnviar();
+  }
+}
+
+function wspPrevStep(){
+  if(_wspStep > 0) wspShowStep(_wspStep - 1);
+}
+
+function wspValidateGeneral(){
+  const required = ["wf_nombreComercial","wf_razonSocial","wf_tipoPersona","wf_giro","wf_regimen",
+                    "wf_calle","wf_colonia","wf_cp","wf_ciudad","wf_estado",
+                    "wf_repNombre","wf_repRfc","wf_repIdTipo","wf_repTel","wf_repEmail"];
+  let ok = true;
+  required.forEach(id=>{
+    const el = document.getElementById(id);
+    if(!el) return;
+    const empty = !el.value.trim();
+    el.classList.toggle("is-invalid", empty);
+    if(empty) ok = false;
+  });
+  if(!ok){
+    document.querySelector("#wspPanel1 .wsp-card").scrollIntoView({behavior:"smooth",block:"start"});
+  }
+  return ok;
+}
+
+function wspUploadDoc(btn, itemId){
+  _wspUploaded.add(itemId);
+  btn.className = "wsp-doc-btn uploaded";
+  btn.textContent = "✓ Cargado";
+}
+
+function wspBuildConfirm(){
+  const v = id => (document.getElementById(id)||{}).value||"—";
+  const rows = [
+    ["RFC", _wspRfcEncontrado],
+    ["Nombre comercial", v("wf_nombreComercial")],
+    ["Razón social", v("wf_razonSocial")],
+    ["Tipo de persona", v("wf_tipoPersona")],
+    ["Giro", v("wf_giro")],
+    ["Régimen fiscal", v("wf_regimen")],
+    ["Domicilio", `${v("wf_calle")}, Col. ${v("wf_colonia")}, C.P. ${v("wf_cp")}, ${v("wf_ciudad")}, ${v("wf_estado")}`],
+    ["Representante legal", v("wf_repNombre")],
+    ["RFC representante", v("wf_repRfc")],
+    ["Teléfono", v("wf_repTel")],
+    ["Correo", v("wf_repEmail")],
+    ["Documentos cargados", _wspUploaded.size + " de 6"],
+  ];
+  document.getElementById("wspConfirmContent").innerHTML = rows.map(([k,val])=>
+    `<div class="wsp-confirm-row"><span class="wsp-confirm-key">${k}</span><span class="wsp-confirm-val">${val}</span></div>`
+  ).join("");
+}
+
+function wspEnviar(){
+  const folio = "SOL-" + String(Math.floor(1000000 + Math.random()*9000000));
+  document.getElementById("wspFolio").textContent = folio;
+  _wspDoneSteps.add(2);
+  document.querySelectorAll(".wsp-panel").forEach(p=>p.classList.remove("on"));
+  document.getElementById("wspPanelSuccess").classList.add("on");
+  document.getElementById("wspFooter").style.display = "none";
+  wspRenderNav();
+}
+
 function iniciarOnboarding(esNuevo=false){
   const overlay    = document.getElementById("onboardingOverlay");
   const placeholder= document.getElementById("onboardingPlaceholder");
@@ -2392,13 +3280,14 @@ const psTxDiarias={
   ],
 };
 // dispersiones [corte, dispersion, saldoVendido, cancelaciones, reversas, ajuste, montoPendiente, iva, montoDisp, saldo, estatus, cuenta]
+// psDispersiones: [periodo, comercio, sucursal, destino, tag, trx, bruto, comision, ajustes, neto, cuentaMask, estatus]
 const psDispersiones=[
-  ["15/09/26","16/09/26","$47,355","$0","$0","$0","$0","$7,577","$47,355","$47,355","En acumulación","••3421"],
-  ["14/09/26","15/09/26","$52,140","$0","−$1,280","$0","$0","$7,974","$49,817","$49,817","Dispersado","••3421"],
-  ["13/09/26","14/09/26","$38,900","$0","$0","$0","$0","$6,099","$38,122","$38,122","Dispersado","••3421"],
-  ["12/09/26","13/09/26","$0","$0","−$4,200","$0","−$4,200","$0","$0","−$4,200","Cerrado","••3421"],
-  ["11/09/26","12/09/26","$61,480","$0","$0","$0","$0","$9,637","$60,250","$60,250","Dispersado","••3421"],
-  ["10/09/26","11/09/26","$44,750","−$960","$0","$0","$0","$6,878","$42,895","$42,895","Dispersado","••3421"],
+  ["Sep 2026","Refaccionaria El Motor","Sucursal Centro","Proveedor de servicios","TAG-PS-01",148,"$47,355.00","$1,420.65","$0.00","$45,934.35","••••3421","Dispersado"],
+  ["Sep 2026","Refaccionaria El Motor","Sucursal Centro","Comercio","TAG-COM-01",62,"$18,640.00","$279.60","$0.00","$18,360.40","••••7890","Dispersado"],
+  ["Sep 2026","Servicios TecnoRed","Sucursal Norte","Proveedor de servicios","TAG-PS-02",211,"$63,890.00","$1,916.70","−$320.00","$61,653.30","••••3421","Dispersado"],
+  ["Sep 2026","Servicios TecnoRed","Sucursal Norte","Comercio","TAG-COM-02",89,"$26,750.00","$401.25","$0.00","$26,348.75","••••5544","Dispersado"],
+  ["Sep 2026","Autopartes del Norte","Sucursal Única","Proveedor de servicios","TAG-PS-03",94,"$28,210.00","$846.30","$0.00","$27,363.70","••••3421","Dispersado"],
+  ["Sep 2026","Taller Mecánico Díaz","Sucursal Única","Proveedor de servicios","TAG-PS-04",12,"$3,620.00","$108.60","$0.00","$3,511.40","••••3421","Pendiente"],
 ];
 // llaves [nombre, id, sucursales, terminales, estatus, pubKey, privKey, ambiente, fechaGen, ultimoUso]
 const psLlaves=[
@@ -2407,19 +3296,20 @@ const psLlaves=[
   ["Autopartes del Norte","CM-04833",4,11,"Aprovisionado","pk_live_c9e4f017a2b58340","sk_live_c07e5a29b1348fd6","Producción","15/04/2026","14/09/26 18:20"],
   ["Taller Mecánico Díaz","CM-04834",1,3,"Pendiente","pk_live_d1a5e328b4c69071","sk_live_5d4413af86e2701b","Sandbox","03/05/2026","10/09/26 11:22"],
 ];
-// usuarios [nombre, correo, rol, estatus, ultimoAcceso, mfa]
+// usuarios [nombre, correo, rol, estatus, ultimoAcceso]
 const psUsuarios=[
-  ["Luis Herrera","l.herrera@tecnored.mx","Administrador","Activo","15/09/26 09:12",true],
-  ["María Ruiz","m.ruiz@tecnored.mx","Operación","Activo","15/09/26 08:47",true],
-  ["Carlos Vega","c.vega@tecnored.mx","Técnico","Activo","14/09/26 16:30",false],
-  ["Ana Torres","a.torres@tecnored.mx","Consulta","Invitado","—",false],
-  ["Pedro Soto","p.soto@tecnored.mx","Operación","Bloqueado","10/09/26 11:22",true],
+  ["Luis Herrera","l.herrera@tecnored.mx","Administrador","Activo","15/09/26 09:12"],
+  ["María Ruiz","m.ruiz@tecnored.mx","Vinculación","Activo","15/09/26 08:47"],
+  ["Carlos Vega","c.vega@tecnored.mx","Vinculación","Activo","14/09/26 16:30"],
+  ["Ana Torres","a.torres@tecnored.mx","Administrador","Invitado","—"],
+  ["Pedro Soto","p.soto@tecnored.mx","Vinculación","Bloqueado","10/09/26 11:22"],
 ];
+// psTx: [fecha, operacion, comercio, monto, tag, tarjeta, estatus, estBadge, destino]
 const psTx=[
-  ["24/07/26 13:59","OP-7734902","Servicios TecnoRed","$4,300.00","Crédito","Aprobada","b-ok","Pending","b-neutral"],
-  ["24/07/26 12:47","OP-7734820","Refaccionaria El Motor","$2,150.00","Crédito","Aprobada","b-ok","Available","b-info"],
-  ["23/07/26 18:20","OP-7734511","Autopartes del Norte","$1,780.00","Débito","Aprobada","b-ok","Settlement","b-ok"],
-  ["23/07/26 17:02","OP-7734480","Servicios TecnoRed","$960.00","Crédito","Cancelada","b-warn","—","b-neutral"],
+  ["24/07/26 13:59","OP-7734902","Servicios TecnoRed","$4,300.00","TAG-PS-02","Crédito","Aprobada","b-ok","Proveedor de servicios"],
+  ["24/07/26 12:47","OP-7734820","Refaccionaria El Motor","$2,150.00","TAG-PS-01","Crédito","Aprobada","b-ok","Proveedor de servicios"],
+  ["23/07/26 18:20","OP-7734511","Autopartes del Norte","$1,780.00","TAG-COM-03","Débito","Aprobada","b-ok","Comercio"],
+  ["23/07/26 17:02","OP-7734480","Servicios TecnoRed","$960.00","TAG-PS-02","Crédito","Cancelada","b-warn","Proveedor de servicios"],
 ];
 
 /* ---------- Render ---------- */
@@ -2442,7 +3332,7 @@ $("#txBody").innerHTML=tx.map(r=>{const d=destinoDe[r[2]]||"Comercio";return `<t
 function calcIVA(str){const n=parseFloat(str.replace(/[$,]/g,""));return "$"+Math.round(n*0.16).toLocaleString("en-US");}
 function calcTotal(str){const n=parseFloat(str.replace(/[$,]/g,""));return "$"+Math.round(n*1.16).toLocaleString("en-US");}
 const comAcciones=(r,i)=>`<div style="display:flex;gap:6px;align-items:center">
-  <button class="btn btn-ghost btn-sm" style="gap:5px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:13px;height:13px"><path d="M12 3v12m0 0l-4-4m4 4l4-4M5 21h14"/></svg>Descargar EdoCta</button>
+  <button class="secondary-button-outline"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m0 0l-4-4m4 4l4-4M5 21h14"/></svg>Descargar EdoCta</button>
   <button class="kebab" onclick="openComMenu(event,${i})">⋯</button>
 </div>`;
 const spCell=sp=>{
@@ -2467,14 +3357,34 @@ $("#ledBody").innerHTML=led.map(r=>`<tr>
   <td style="text-align:right" class="${r[7]==='c'?'amt-c':'amt-d'}">${r[6]}</td>
   <td style="text-align:right" class="num">${r[8]}</td></tr>`).join("");
 
-const conMap={ok:["Lista","b-ok"],dif:["Con diferencias","b-warn"],proc:["En proceso","b-info"]};
+function openAnularModal(i){_anularIdx=i;document.getElementById("anularMotivoInput").value="";document.getElementById("anularConOverlay").classList.add("on");}
+function closeAnularModal(){document.getElementById("anularConOverlay").classList.remove("on");_anularIdx=null;}
+function confirmarAnular(){
+  const motivo=document.getElementById("anularMotivoInput").value.trim();
+  if(!motivo){document.getElementById("anularMotivoInput").style.borderColor="var(--err-text)";return;}
+  if(_anularIdx===null)return;
+  con[_anularIdx][5]=true;con[_anularIdx][6]=motivo;
+  closeAnularModal();renderCon();
+}
+document.getElementById("anularConOverlay").addEventListener("click",function(e){if(e.target===this)closeAnularModal();});
+
 function renderCon(){
   $("#conBody").innerHTML=con.map((r,i)=>{
-    const st=conMap[r[5]];const ready=r[5]==="ok"||r[5]==="dif";
-    const stCell=r[5]==="proc"?`<span class="badge b-info"><span class="spin"></span>En proceso</span>`:badge(st[0],st[1]);
-    return `<tr><td class="mono">${r[0]}</td><td>${r[1]}</td><td class="mono sub-2">${r[2]}</td>
-    <td>${stCell}</td><td class="num" style="color:${r[4]!=='0'?'var(--warn-text)':'var(--text-faint)'}">${r[4]}</td>
-    <td><button class="btn btn-ghost btn-sm" ${ready?'':'disabled'}>Descargar</button></td></tr>`}).join("");
+    const anulado=r[5];
+    const ready=!anulado&&r[4]==="ok";
+    const stCell=anulado
+      ?`<span class="badge b-err"><span class="bd"></span>Anulada</span>`
+      :r[4]==="proc"
+        ?`<span class="badge b-info"><span class="spin"></span>En proceso</span>`
+        :`<span class="badge b-ok"><span class="bd"></span>Procesada</span>`;
+    const anularBtn=!anulado&&r[4]!=="proc"
+      ?`<button class="btn btn-ghost btn-sm" style="color:var(--err-text)" onclick="openAnularModal(${i})">Anular</button>`
+      :`<span style="color:var(--text-faint)">—</span>`;
+    const motivoRow=anulado?`<div class="sub-2" style="color:var(--text-muted);margin-top:2px">Motivo: ${r[6]}</div>`:"";
+    return `<tr><td class="mono" style="max-width:220px;white-space:normal">${r[0]}${motivoRow}</td><td>${r[1]}</td><td class="mono sub-2">${r[2]}</td><td class="mono sub-2">${r[3]}</td>
+    <td>${stCell}</td>
+    <td><button class="btn btn-ghost btn-sm" ${ready?'':'disabled'}>Descargar</button></td>
+    <td>${anularBtn}</td></tr>`;}).join("");
 }
 renderCon();
 
@@ -2702,23 +3612,26 @@ $("#psComerciosBody").innerHTML=psComercios.map((r,i)=>`<tr style="cursor:pointe
   <td class="num" style="color:${r[10]>0?"var(--err-text)":"var(--text-faint)"}">${r[10]}</td>
   <td class="num" style="color:var(--action-secondary);font-weight:500">${r[11]}</td></tr>`).join("");
 
-/* Dispersiones */
+/* Dispersiones / Liquidación */
 const dispEstBadge=e=>{const m={
-  "En acumulación":"b-info","Cerrado":"b-neutral","En proceso":"b-warn","Dispersado":"b-ok","Rechazado":"b-err"
+  "Dispersado":"b-ok","Pendiente":"b-warn","Procesando":"b-info","Rechazado":"b-err"
 };return badge(e,m[e]||"b-neutral");};
+const dispDestIcon=d=>d==="Proveedor de servicios"
+  ?`<svg viewBox="0 0 24 24" fill="none" stroke="var(--info-text)" stroke-width="2" style="width:12px;height:12px;flex-shrink:0"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg>`
+  :`<svg viewBox="0 0 24 24" fill="none" stroke="var(--text-muted)" stroke-width="2" style="width:12px;height:12px;flex-shrink:0"><path d="M3 9l1-5h16l1 5"/><path d="M4 9v11h16V9"/><path d="M9 20v-6h6v6"/></svg>`;
 document.getElementById("psDispBody").innerHTML=psDispersiones.map(r=>`<tr>
-  <td class="mono">${r[0]}</td>
-  <td class="mono">${r[1]}</td>
-  <td class="num">${r[2]}</td>
-  <td class="num" style="color:${r[3]!=="$0"?"var(--err-text)":"var(--text-faint)"}">${r[3]==="$0"?"—":r[3]}</td>
-  <td class="num" style="color:${r[4]!=="$0"?"var(--err-text)":"var(--text-faint)"}">${r[4]==="$0"?"—":r[4]}</td>
-  <td class="num" style="color:${r[5]!=="$0"?"var(--warn-text)":"var(--text-faint)"}">${r[5]==="$0"?"—":r[5]}</td>
-  <td class="num" style="color:${r[6]!=="$0"?"var(--warn-text)":"var(--text-faint)"}">${r[6]==="$0"?"—":r[6]}</td>
+  <td>${r[0]}</td>
+  <td><b style="color:var(--text-strong)">${r[1]}</b><div class="sub-2">${r[2]}</div></td>
+  <td><div style="display:flex;align-items:center;gap:5px">${dispDestIcon(r[3])}<span style="font-size:12px;color:${r[3]==="Proveedor de servicios"?"var(--info-text)":"var(--text-muted)"}">${r[3]}</span></div></td>
+  <td class="mono sub-2">${r[4]}</td>
+  <td class="num">${r[5]}</td>
+  <td class="num">${r[6]}</td>
   <td class="num" style="color:var(--text-muted)">${r[7]}</td>
-  <td class="num" style="color:var(--text-strong)">${r[8]}</td>
-  <td class="num" style="color:${r[9].startsWith("−")?"var(--err-text)":"var(--text-strong)"}">${r[9]}</td>
-  <td>${dispEstBadge(r[10])}</td>
-  <td class="mono sub-2">${r[11]}</td></tr>`).join("");
+  <td class="num" style="color:${r[8]!=="$0.00"&&r[8]!=="$0"?"var(--warn-text)":"var(--text-faint)"}">${r[8]==="$0.00"||r[8]==="$0"?"—":r[8]}</td>
+  <td class="num" style="color:var(--text-strong);font-weight:500">${r[9]}</td>
+  <td class="mono sub-2">${r[10]}</td>
+  <td>${dispEstBadge(r[11])}</td>
+  <td><button class="btn btn-ghost btn-sm">Ver detalle</button></td></tr>`).join("");
 
 /* Llaves y Aprovisionamiento */
 (function renderLlaves(){
@@ -2769,14 +3682,13 @@ function copyLlave(b,val){
 }
 
 /* Usuarios */
-const rolColor={Administrador:"b-info",Operación:"b-neutral",Técnico:"b-neutral",Consulta:"b-neutral"};
+const rolColor={Administrador:"b-info",Vinculación:"b-neutral"};
 document.getElementById("psUsuariosBody").innerHTML=psUsuarios.map(u=>`<tr>
   <td><div class="user-cell"><div class="user-avatar">${u[0].split(" ").map(n=>n[0]).join("").slice(0,2)}</div><div><b style="color:var(--text-strong)">${u[0]}</b></div></div></td>
   <td class="sub-2">${u[1]}</td>
   <td>${badge(u[2],rolColor[u[2]]||"b-neutral")}</td>
   <td>${estBadge(u[3])}</td>
   <td class="mono sub-2">${u[4]}</td>
-  <td style="text-align:center">${u[5]?'<svg viewBox="0 0 24 24" fill="none" stroke="#188a4a" stroke-width="2.5" style="width:16px;height:16px"><path d="M20 6L9 17l-5-5"/></svg>':'<span style="color:var(--text-faint)">—</span>'}</td>
   <td><button class="kebab">⋯</button></td></tr>`).join("");
 
 function toggleKey(i){const el=$("#k"+i);const on=el.dataset.shown==="1";el.textContent=on?maskKey(el.dataset.full):el.dataset.full;el.dataset.shown=on?"0":"1";}
@@ -2791,7 +3703,8 @@ function togglePw(btn){const i=btn.parentElement.querySelector("input");const sh
 
 $("#psTxBody").innerHTML=psTx.map(r=>`<tr>
   <td class="mono">${r[0]}</td><td class="mono sub-2">${r[1]}</td><td>${r[2]}</td>
-  <td class="num">${r[3]}</td><td>${r[4]}</td><td>${badge(r[5],r[6])}</td><td>${badge("PS","b-info")}</td>
+  <td class="num">${r[3]}</td><td class="mono" style="font-size:11px;color:var(--text-muted)">${r[4]}</td>
+  <td>${r[5]}</td><td>${badge(r[6],r[7])}</td><td>${r[8]}</td>
   <td><button class="kebab">⋯</button></td></tr>`).join("");
 
 /* ---------- PS Dashboard ---------- */
@@ -3027,29 +3940,36 @@ const NAV={
       ["ps-dashboard","Dashboard",`<path d="M3 3v18h18"/><rect x="7" y="10" width="3" height="7"/><rect x="12" y="6" width="3" height="11"/><rect x="17" y="13" width="3" height="4"/>`],
       ["ps-comercios","Mis Comercios",`<path d="M3 9l1-5h16l1 5"/><path d="M4 9v11h16V9"/><path d="M9 20v-6h6v6"/>`],
       ["ps-llaves","Llaves y Aprov.",`<path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"/>`],
-      ["ps-dispersiones","Dispersiones",`<path d="M12 2v20M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/>`],
+      ["ps-transacciones","Transacciones",`<path d="M4 7h16M4 7l3-3M4 7l3 3"/><path d="M20 17H4m16 0l-3-3m3 3l-3 3"/>`],
+      ["ps-dispersiones","Liquidación",`<path d="M12 2v20M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/>`],
       ["conciliacion","Conciliación",`<path d="M20 6L9 17l-5-5"/><path d="M4 20h16" opacity=".4"/>`],
       ["ps-comisiones","Comisiones",`<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5c0-1.1 1.1-1.8 2.5-1.8s2.5.7 2.5 1.8-1.1 1.6-2.5 1.9-2.5.8-2.5 2 1.1 1.8 2.5 1.8 2.5-.7 2.5-1.8"/><path d="M12 6v1.7M12 16.3V18"/>`],
       ["ps-usuarios","Usuarios",`<path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/>`],
       ["ps-reportes","Reportes",`<path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><line x1="10" y1="9" x2="8" y2="9"/>`],
+      ["ps-avisos","Avisos",`<path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/>`],
       ["ps-perfil","Mi Perfil",`<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/>`],
     ]},
 };
 const titles={
   dashboard:"Dashboard","dist-cartera":"Mi Cartera",comisiones:"Comisiones",
   "dist-pagos":["Pagos y","Facturación"],"dist-reportes":"Reportes",perfil:"Mi Perfil",
-  "ps-dashboard":"Dashboard","ps-comercios":"Mis Comercios","ps-dispersiones":"Dispersiones",
+  "ps-dashboard":"Dashboard","ps-comercios":"Mis Comercios",
+  "ps-transacciones":"Transacciones",
+  "ps-dispersiones":["Liquidación y","Estados de cuenta"],
   "ps-comisiones":"Comisiones","ps-llaves":["Llaves y","Aprovisionamiento"],
-  "ps-usuarios":"Usuarios","ps-reportes":"Reportes","ps-perfil":"Mi Perfil",
+  "ps-usuarios":"Usuarios","ps-reportes":"Reportes",
+  "ps-avisos":"Avisos","ps-perfil":"Mi Perfil",
   conciliacion:"Conciliación",
 };
 const DL=t=>`<button class="btn btn-secondary"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m0 0l-4-4m4 4l4-4M5 21h14"/></svg>${t}</button>`;
 const actions={
   dashboard:"","dist-cartera":DL("Exportar"),comisiones:DL("Descargar"),
   "dist-pagos":"","dist-reportes":"",perfil:"",
-  "ps-dashboard":"","ps-comercios":DL("Descargar"),"ps-dispersiones":DL("Descargar"),
+  "ps-dashboard":"","ps-comercios":DL("Descargar"),
+  "ps-transacciones":"","ps-dispersiones":DL("Descargar"),
   "ps-comisiones":DL("Descargar"),"ps-llaves":"","ps-usuarios":"",
-  "ps-reportes":"","ps-perfil":"",conciliacion:"",
+  "ps-reportes":"","ps-avisos":"","ps-perfil":"",
+  conciliacion:`<button class="btn btn-primary" onclick="openConModal()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:16px;height:16px"><path d="M12 16V4m0 0L7 9m5-5l5 5"/><path d="M4 17v2a1 1 0 001 1h14a1 1 0 001-1v-2"/></svg>Cargar archivo</button>`,
 };
 function go(view){
   document.querySelectorAll(".nav-item").forEach(n=>n.classList.toggle("active",n.dataset.view===view));
@@ -3064,15 +3984,51 @@ let role="dist";
 /* Configuración del proveedor actual (viene del BackOffice).
    Para Punto Red, comisionAdicional está desactivada → el módulo Comisiones no aplica. */
 const PS_CONFIG={comisionAdicional:false};
-function renderNav(){
+let psSubRole='admin';
+// Items exclusivos del rol Vinculación (BR-066)
+const PS_VINC_ITEMS=new Set(['ps-comercios','ps-llaves','ps-avisos']);
+function setPsSubRole(r){
+  psSubRole=r;
+  document.getElementById("psTabAdmin").classList.toggle("on",r==="admin");
+  document.getElementById("psTabVinc").classList.toggle("on",r==="vinc");
+  renderNav(true);
+}
+function toggleBellPopover(e){
+  e.stopPropagation();
+  const pop=document.getElementById("bellPopover");
+  pop.classList.toggle("on");
+  if(pop.classList.contains("on")) setTimeout(()=>document.addEventListener("click",bellClickAway),0);
+}
+function closeBellPopover(){
+  document.getElementById("bellPopover").classList.remove("on");
+  document.removeEventListener("click",bellClickAway);
+}
+function bellClickAway(e){
+  if(!document.getElementById("bellPopover").contains(e.target)) closeBellPopover();
+}
+function confirmLogout(){
+  if(confirm("¿Cerrar sesión?")) location.reload();
+}
+function renderNav(keepView){
   const cfg=NAV[role];
-  const items=role==='ps'&&!PS_CONFIG.comisionAdicional
-    ? cfg.items.filter(it=>it[0]!=='ps-comisiones')
-    : cfg.items;
-  $("#nav").innerHTML=items.map((it,i)=>`<button class="nav-item${i===0?" active":""}" data-view="${it[0]}">
+  let items=cfg.items;
+  if(role==='ps'){
+    if(!PS_CONFIG.comisionAdicional) items=items.filter(it=>it[0]!=='ps-comisiones');
+    if(psSubRole==='vinc') items=items.filter(it=>PS_VINC_ITEMS.has(it[0]));
+  }
+  const seg=document.getElementById("psRoleSeg");
+  if(seg) seg.style.display=role==='ps'?'flex':'none';
+  const prevActive=document.querySelector(".nav-item.active")?.dataset.view;
+  $("#nav").innerHTML=items.map(it=>`<button class="nav-item" data-view="${it[0]}">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">${it[2]}</svg> ${it[1]}</button>`).join("");
   document.querySelectorAll(".nav-item").forEach(n=>n.addEventListener("click",()=>go(n.dataset.view)));
-  go(items[0][0]);
+  const bell=document.getElementById("bellBtn");
+  if(bell) bell.style.display=role==='ps'?'grid':'none';
+  if(keepView&&prevActive&&items.some(it=>it[0]===prevActive)){
+    go(prevActive);
+  } else {
+    go(items[0][0]);
+  }
 }
 document.querySelectorAll("#roleSeg button").forEach(b=>b.addEventListener("click",()=>{
   document.querySelectorAll("#roleSeg button").forEach(x=>x.classList.toggle("on",x===b));
@@ -3363,11 +4319,11 @@ function removeConstancia(){
 
 /* conciliación async simulation */
 function startCon(){
-  const name="conciliacion_jul_s4.xlsx";
-  con.unshift([name,"22–28 jul","24/07/26 "+new Date().toTimeString().slice(0,5),"—","—","proc"]);
+  const ts="24/07/26 "+new Date().toTimeString().slice(0,5);
+  con.unshift(["CON-0000004 · conciliacion_jul_s4.xlsx","22–28 jul 2026","Luis Herrera",ts,"proc",false,""]);
   renderCon();
   closeConModal();
-  setTimeout(()=>{con[0][5]="ok";con[0][3]="Lista";con[0][4]="0";renderCon();},2600);
+  setTimeout(()=>{con[0][4]="ok";renderCon();},2600);
 }
 $("#drop").addEventListener("click",startCon);
 $("#drop").addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();startCon();}});
@@ -3375,6 +4331,8 @@ $("#drop").addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.pre
 function openConModal(){$("#conOverlay").classList.add("on");document.addEventListener("keydown",conEsc);}
 function closeConModal(){$("#conOverlay").classList.remove("on");document.removeEventListener("keydown",conEsc);}
 function conEsc(e){if(e.key==="Escape")closeConModal();}
+function openPeriodDrawer(){$("#periodDrawer").classList.add("on");$("#periodDrawerOverlay").classList.add("on");}
+function closePeriodDrawer(){$("#periodDrawer").classList.remove("on");$("#periodDrawerOverlay").classList.remove("on");}
 /* ---------- Modal QR ---------- */
 let currentQR={};
 /* Placeholder de QR: patrón determinístico a partir del id (finder patterns + módulos). */
@@ -3442,6 +4400,21 @@ function openComMenu(e,idx){
   setTimeout(()=>document.addEventListener("click",closeComMenu,{once:true}),0);
 }
 function closeComMenu(){if(_comMenu){document.body.removeChild(_comMenu);_comMenu=null;}document.removeEventListener("click",closeComMenu);}
+
+/* ---------- KPI Comisión del periodo · seg TP / TNP / SPEI ---------- */
+const COM_SEG={
+  total:{val:"$42,186",   sub:"<span class='badge b-info'><span class='bd'></span>Pendiente de pago · 05/oct</span>"},
+  tp:   {val:"$31,980",   sub:"Tarjeta de Pago · 75.8% del total"},
+  tnp:  {val:"$6,206",    sub:"Transferencia No de Pago · 14.7%"},
+  spei: {val:"$4,000",    sub:"SPEI · 9.5% del total"},
+};
+function setComSeg(btn,key){
+  btn.closest(".seg-kpi").querySelectorAll("button").forEach(b=>b.classList.remove("on"));
+  btn.classList.add("on");
+  const d=COM_SEG[key];
+  document.getElementById("comPeriodoVal").textContent=d.val;
+  document.getElementById("comPeriodoSub").innerHTML=d.sub;
+}
 
 /* ---------- KPI Volumen de cartera · seg TP / TNP / SPEI ---------- */
 const VOL_SEG={
@@ -3534,6 +4507,25 @@ const EDO_COMERCIOS=[
   ["ÓPTICA VISIÓN CLARA","Pino Suárez 22","Óptica","MID-008-H"],
 ];
 
+function _edoRowsGrouped(periodLabel, type){
+  const [mon,yr]=periodLabel.split(" ");
+  const months={Enero:"01",Febrero:"02",Marzo:"03",Abril:"04",Mayo:"05",
+    Junio:"06",Julio:"07",Agosto:"08",Septiembre:"09",Octubre:"10",Noviembre:"11",Diciembre:"12"};
+  const m=months[mon]||"09";const y=(yr||"2026").slice(-2);
+  const distBase=[[3,480000,0],[7,215000,0],[9,312500,0],[12,98000,3.26],[15,540000,0]];
+  const subBase=[[13,1000,0],[15,300,0],[16,35060.17,0],[17,11400,0],[18,6680,0],[19,6200,0],[20,3910,3.26]];
+  const base=type==="dist"?distBase:subBase;
+  const comercios=type==="dist"?["ACTIVACION DEV","ACTIVACION DEV","PEDRODEV","PEDRODEV","ACTIVACION DEV"]:
+    ["PANADERIA","PANADERIA","PANADERIA","PANADERIA","PANADERIA","PANADERIA","PANADERIA"];
+  return base.map(([d,monto,aj],i)=>{
+    const com=monto*0.00465;
+    const iva=com*0.16;
+    const total=com+aj+iva;
+    const fecha=`${String(d).padStart(2,"0")}/${m}/${y}`;
+    return {fecha,comercio:comercios[i%comercios.length],monto,com,aj,iva,total};
+  });
+}
+
 function _edoRows(periodLabel){
   /* Generate ~8 realistic transaction rows tied to the period */
   const [mon,yr]=periodLabel.split(" ");
@@ -3559,56 +4551,103 @@ function _fmt(n){return"$"+n.toLocaleString("es-MX",{minimumFractionDigits:2,max
 
 function openEdoCta(idx){
   const r=com[idx];
-  const periodo=r[0]; // e.g. "Septiembre 2026"
-
-  /* Set period label */
+  const periodo=r[0];
   const months={Enero:"enero",Febrero:"febrero",Marzo:"marzo",Abril:"abril",Mayo:"mayo",
     Junio:"junio",Julio:"julio",Agosto:"agosto",Septiembre:"septiembre",Octubre:"octubre",
     Noviembre:"noviembre",Diciembre:"diciembre"};
   const [mon,yr]=periodo.split(" ");
   const mLow=months[mon]||mon.toLowerCase();
+
+  /* Period title and label */
+  document.getElementById("edoTitle").textContent=periodo;
   document.getElementById("edoPeriod").textContent=`01 al 30 de ${mLow} del ${yr||"2026"}`;
 
-  /* Build rows */
-  const rows=_edoRows(periodo);
-  let totalMonto=0,totalCom=0,totalIva=0,totalTotal=0;
-  const tbody=document.getElementById("edoBody");
-  let totalAjuste=0;
-  tbody.innerHTML=rows.map((row,ri)=>{
-    const ajusteVal=ri===0?-480:ri===3?-310:0;
-    totalMonto+=row.monto;totalCom+=row.com;totalIva+=row.iva;totalTotal+=row.total;totalAjuste+=ajusteVal;
-    const ajStr=ajusteVal<0?`<span style="color:var(--err-text)">−${_fmt(Math.abs(ajusteVal))}</span>`:`<span style="color:var(--text-faint)">—</span>`;
+  /* Status badge: approved vs pending */
+  const isPagada=r[7]==="Pagada";
+  const statusBadge=document.getElementById("edoStatusBadge");
+  if(isPagada){
+    statusBadge.innerHTML='<span style="width:7px;height:7px;border-radius:50%;background:#059669;display:inline-block"></span>Aprobado';
+    statusBadge.style.cssText='display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:99px;background:#ecfdf5;color:#059669;font-size:12px;font-weight:600';
+  } else {
+    statusBadge.innerHTML='<span style="width:7px;height:7px;border-radius:50%;background:#d97706;display:inline-block"></span>Por revisar';
+    statusBadge.style.cssText='display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:99px;background:#fffbeb;color:#d97706;font-size:12px;font-weight:600;border:1px solid #fde68a';
+  }
+
+  /* Generate grouped data: distribuidor rows + subdistribuidor rows */
+  const distRows=_edoRowsGrouped(periodo,"dist");
+  const subRows=_edoRowsGrouped(periodo,"sub");
+
+  /* Compute totals */
+  const sumAll=arr=>arr.reduce((s,x)=>s+x,0);
+  const distMonto=sumAll(distRows.map(x=>x.monto));
+  const distCom=sumAll(distRows.map(x=>x.com));
+  const distAj=sumAll(distRows.map(x=>x.aj));
+  const distIva=sumAll(distRows.map(x=>x.iva));
+  const distTot=sumAll(distRows.map(x=>x.total));
+  const subMonto=sumAll(subRows.map(x=>x.monto));
+  const subCom=sumAll(subRows.map(x=>x.com));
+  const subAj=sumAll(subRows.map(x=>x.aj));
+  const subIva=sumAll(subRows.map(x=>x.iva));
+  const subTot=sumAll(subRows.map(x=>x.total));
+
+  const totalMonto=distMonto+subMonto;
+  const totalCom=distCom+subCom;
+  const totalAj=distAj+subAj;
+  const totalIva=distIva+subIva;
+  const totalTotal=distTot+subTot;
+
+  /* Render summary totals */
+  const ajStr=totalAj!==0?_fmt(totalAj):"$0.00";
+  document.getElementById("edoTotals").innerHTML=`
+    <div class="edo-fin-row"><span>Comisión bruta</span><span>${_fmt(totalCom)}</span></div>
+    <div class="edo-fin-row"><span>Cancelaciones</span><span>+ $0.00</span></div>
+    <div class="edo-fin-row"><span>Contracargos</span><span style="color:${totalAj>0?"var(--ok-text)":"var(--text-muted)"}">+ ${ajStr}</span></div>
+    <div class="edo-fin-row"><span>Devoluciones</span><span>+ $0.00</span></div>
+    <hr class="edo-fin-sep">
+    <div class="edo-fin-row edo-fin-net"><span>Comisión neta</span><span>${_fmt(totalCom+totalAj)}</span></div>
+    <div class="edo-fin-row" style="margin-top:2px"><span style="color:var(--text-muted)">IVA (16%)</span><span style="color:var(--text-muted)">${_fmt(totalIva)}</span></div>
+    <hr class="edo-fin-sep">
+    <div class="edo-fin-row edo-fin-total"><span>Total a pagar</span><span class="edo-fin-total-val">${_fmt(totalTotal)}</span></div>
+    <div class="edo-fin-row" style="margin-top:4px;font-size:12px;color:var(--text-faint)"><span>Saldo pendiente de meses anteriores (informativo)</span><span>$0.00</span></div>`;
+
+  /* Render table grouped rows */
+  const mkRows=(rows,distName)=>rows.map(row=>{
+    const ajCell=row.aj!==0?`<span style="color:${row.aj>0?"var(--ok-text)":"var(--err-text)"}">+ ${_fmt(row.aj)}</span>`:`<span style="color:var(--text-faint)">—</span>`;
     return`<tr>
-      <td>${row.fecha}</td>
-      <td>${row.comercio}</td>
+      <td style="color:var(--text-muted);font-size:12px">${distName}</td>
+      <td style="color:var(--text-muted)">${row.fecha}</td>
+      <td style="font-weight:500;color:var(--text-strong)">${row.comercio}</td>
       <td class="r">${_fmt(row.monto)}</td>
       <td class="r">${_fmt(row.com)}</td>
-      <td class="r">${ajStr}</td>
+      <td class="r">${ajCell}</td>
       <td class="r">${_fmt(row.iva)}</td>
       <td class="r">${_fmt(row.total)}</td>
     </tr>`;
-  }).join("")+`<tr style="font-weight:600;background:#f7f5ff;border-top:2px solid #e5e0f5">
-    <td colspan="2">Total del período</td>
-    <td class="r">${_fmt(totalMonto)}</td>
-    <td class="r">${_fmt(totalCom)}</td>
-    <td class="r" style="color:var(--err-text)">−${_fmt(Math.abs(totalAjuste))}</td>
-    <td class="r">${_fmt(totalIva)}</td>
-    <td class="r">${_fmt(totalTotal)}</td>
+  }).join("");
+
+  const mkSubtotRow=(label,monto,com,aj,iva,tot,cls="subtot")=>`<tr class="${cls}">
+    <td colspan="3">${label}</td>
+    <td class="r">${_fmt(monto)}</td><td class="r">${_fmt(com)}</td>
+    <td class="r">${aj!==0?`+ ${_fmt(aj)}`:"—"}</td>
+    <td class="r">${_fmt(iva)}</td><td class="r">${_fmt(tot)}</td>
   </tr>`;
 
-  /* Totals summary */
-  document.getElementById("edoTotals").innerHTML=
-    `<div style="display:flex;flex-direction:column;gap:2px;margin-top:6px">
-      <div style="display:flex;justify-content:space-between;gap:32px;font-size:13px;color:#5a5a7a"><span>Comisión bruta</span><span>${_fmt(totalCom)}</span></div>
-      <div style="display:flex;justify-content:space-between;gap:32px;font-size:13px;color:#5a5a7a"><span>IVA (16%)</span><span>${_fmt(totalIva)}</span></div>
-      <div style="display:flex;justify-content:space-between;gap:32px;font-size:14px;font-weight:600;color:#111827;border-top:1px solid #e5e0f5;margin-top:4px;padding-top:4px"><span>Total a pagar</span><span>${_fmt(totalTotal)}</span></div>
-    </div>`;
+  document.getElementById("edoBody").innerHTML=
+    `<tr class="grp-hd"><td colspan="8">DISTRIBUIDOR · PUNTO RED S.A. DE C.V.</td></tr>`+
+    mkRows(distRows,"Punto Red")+
+    mkSubtotRow("Subtotal Punto Red",distMonto,distCom,distAj,distIva,distTot,"subtot-dist")+
+    `<tr class="grp-hd"><td colspan="8">SUBDISTRIBUIDOR · PUNTO RED SUR</td></tr>`+
+    mkRows(subRows,"Punto Red Sur")+
+    mkSubtotRow("Subtotal Punto Red Sur",subMonto,subCom,subAj,subIva,subTot,"subtot-dist")+
+    mkSubtotRow("Total del período",totalMonto,totalCom,totalAj,totalIva,totalTotal,"grand-tot");
 
   document.getElementById("edoOverlay").classList.add("on");
+  document.body.style.overflow="hidden";
 }
 
 function closeEdoCta(){
   document.getElementById("edoOverlay").classList.remove("on");
+  document.body.style.overflow="";
 }
 
 function doEdoAccion(accion){
@@ -3634,7 +4673,7 @@ function openRechazo(){
   document.getElementById("recAttachList").innerHTML="";
   document.getElementById("recAttachBtn").style.display="flex";
   ["recMotivoErr","recDescErr"].forEach(id=>document.getElementById(id).style.display="none");
-  ["recMotivoSel","recDesc"].forEach(id=>document.getElementById(id).classList.remove("err"));
+  ["recMotivoSel","recDesc"].forEach(id=>document.getElementById(id).classList.remove("is-invalid"));
   updRecCounter();
   document.getElementById("rechazoOverlay").classList.add("on");
 }
@@ -3663,10 +4702,10 @@ function submitRechazo(){
   let ok=true;
   const motivo=document.getElementById("recMotivoSel").value;
   const desc=document.getElementById("recDesc").value.trim();
-  if(!motivo){document.getElementById("recMotivoErr").style.display="block";document.getElementById("recMotivoSel").classList.add("err");ok=false;}
-  else{document.getElementById("recMotivoErr").style.display="none";document.getElementById("recMotivoSel").classList.remove("err");}
-  if(desc.length<20){document.getElementById("recDescErr").style.display="block";document.getElementById("recDesc").classList.add("err");ok=false;}
-  else{document.getElementById("recDescErr").style.display="none";document.getElementById("recDesc").classList.remove("err");}
+  if(!motivo){document.getElementById("recMotivoErr").style.display="block";document.getElementById("recMotivoSel").classList.add("is-invalid");ok=false;}
+  else{document.getElementById("recMotivoErr").style.display="none";document.getElementById("recMotivoSel").classList.remove("is-invalid");}
+  if(desc.length<20){document.getElementById("recDescErr").style.display="block";document.getElementById("recDesc").classList.add("is-invalid");ok=false;}
+  else{document.getElementById("recDescErr").style.display="none";document.getElementById("recDesc").classList.remove("is-invalid");}
   if(!ok)return;
   closeRechazo();
   doEdoAccion("rechazar");
@@ -3759,7 +4798,7 @@ function openAclaracion(ctx){
   document.getElementById("aclAttachList").innerHTML="";
   document.getElementById("aclAttachBtn").style.display="flex";
   ["aclCatErr","aclDescErr"].forEach(id=>document.getElementById(id).style.display="none");
-  ["aclCat","aclDesc"].forEach(id=>document.getElementById(id).classList.remove("err"));
+  ["aclCat","aclDesc"].forEach(id=>document.getElementById(id).classList.remove("is-invalid"));
   document.getElementById("aclContextLabel").textContent=ctx?"Relacionado con: "+ctx:"";
   document.getElementById("aclStep1").classList.add("on");
   document.getElementById("aclStep2").classList.remove("on");
@@ -3791,10 +4830,10 @@ function submitAclaracion(){
   let ok=true;
   const cat=document.getElementById("aclCat").value;
   const desc=document.getElementById("aclDesc").value.trim();
-  if(!cat){document.getElementById("aclCatErr").style.display="block";document.getElementById("aclCat").classList.add("err");ok=false;}
-  else{document.getElementById("aclCatErr").style.display="none";document.getElementById("aclCat").classList.remove("err");}
-  if(desc.length<20){document.getElementById("aclDescErr").style.display="block";document.getElementById("aclDesc").classList.add("err");ok=false;}
-  else{document.getElementById("aclDescErr").style.display="none";document.getElementById("aclDesc").classList.remove("err");}
+  if(!cat){document.getElementById("aclCatErr").style.display="block";document.getElementById("aclCat").classList.add("is-invalid");ok=false;}
+  else{document.getElementById("aclCatErr").style.display="none";document.getElementById("aclCat").classList.remove("is-invalid");}
+  if(desc.length<20){document.getElementById("aclDescErr").style.display="block";document.getElementById("aclDesc").classList.add("is-invalid");ok=false;}
+  else{document.getElementById("aclDescErr").style.display="none";document.getElementById("aclDesc").classList.remove("is-invalid");}
   if(!ok)return;
   document.getElementById("aclFolio").textContent="ACL-"+String(Math.floor(10000+Math.random()*90000));
   document.getElementById("aclFolioCtx").textContent=_aclContext||"General";
@@ -3803,6 +4842,15 @@ function submitAclaracion(){
   document.getElementById("aclStep2").classList.add("on");
   document.getElementById("aclModalFoot").style.display="none";
 }
+
+// Auto-tooltip on truncated table cells
+document.addEventListener("mouseover", e => {
+  const td = e.target.closest("td");
+  if(!td) return;
+  if(td.scrollWidth > td.clientWidth) {
+    if(!td.title) td.title = td.innerText.trim();
+  }
+});
 </script>
 </body>
 </html>
