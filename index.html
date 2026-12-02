@@ -1123,7 +1123,7 @@ body.dark-mode .velpay-form-input,body.dark-mode .velpay-form-select{background:
       <!-- ===== PS · DASHBOARD ===== -->
       <section class="view" id="view-ps-dashboard">
         <!-- Filtros -->
-        <div class="velpay-module-options">
+        <div class="velpay-module-options" style="align-items:center">
           <span class="velpay-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 9h18M8 3v4M16 3v4"/></svg>
             <select id="ps2Period" aria-label="Período" onchange="renderPs2Kpis()">
               <option value="hoy">Hoy</option>
@@ -1143,6 +1143,7 @@ body.dark-mode .velpay-form-input,body.dark-mode .velpay-form-select{background:
           <span class="velpay-chip">
             <select aria-label="Comercio"><option>Todos los comercios</option><option>Refaccionaria El Motor</option><option>Servicios TecnoRed</option><option>Autopartes del Norte</option><option>Taller Mecánico Díaz</option></select></span>
           <span style="flex:1"></span>
+          <span style="font-size:12px;color:var(--text-faint)">Última actualización: 02/dic/2026 09:14</span>
           <button class="secondary-button-outline"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m0 0l-4-4m4 4l4-4M5 21h14"/></svg>Exportar</button>
         </div>
 
@@ -1700,7 +1701,7 @@ body.dark-mode .velpay-form-input,body.dark-mode .velpay-form-select{background:
             </button>
           </div>
           <div class="card tbl-card"><div class="tbl-scroll"><table>
-            <thead><tr><th>Comercio · Razón social</th><th>RFC</th><th>Giro</th><th>Fecha de registro</th><th>Estatus de vinculación</th></tr></thead>
+            <thead><tr><th>Comercio · Razón social</th><th>RFC</th><th>Tipo de persona</th><th>Fecha de registro</th><th>Estatus de vinculación</th><th></th></tr></thead>
             <tbody id="psAltasBody"></tbody>
           </table></div></div>
         </div>
@@ -1712,7 +1713,7 @@ body.dark-mode .velpay-form-input,body.dark-mode .velpay-form-select{background:
             <button class="secondary-button-outline"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m0 0l-4-4m4 4l4-4M5 21h14"/></svg>Exportar</button>
           </div>
           <div class="card tbl-card"><div class="tbl-scroll"><table>
-            <thead><tr><th>Comercio · RFC · Giro</th><th>Vinculado</th><th>Sucursales</th><th>Saldo mes ant.</th><th>Saldo del mes</th><th>Monto transaccionado</th><th>Trx</th><th>Cancelaciones</th><th>Saldo acumulado</th></tr></thead>
+            <thead><tr><th>Comercio · Razón social</th><th>RFC</th><th>Tipo de persona</th><th>Fecha de vinculación</th><th>Estatus operativo</th><th>Sucursales</th><th>Última actividad</th><th>Volumen conciliado</th></tr></thead>
             <tbody id="psComerciosBody"></tbody>
           </table></div></div>
         </div>
@@ -1810,35 +1811,64 @@ body.dark-mode .velpay-form-input,body.dark-mode .velpay-form-select{background:
           <span style="color:var(--text-faint);font-size:12px;align-self:center">Rango máximo: 3 meses (BR-095)</span>
         </div>
         <div class="report-grid">
-          <div class="report-card">
-            <div class="rc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg></div>
-            <div class="rc-body"><div class="rc-title">Dispersiones por periodo</div><div class="rc-desc">Con desglose de reversas y comisión de Velpay · Solo Excel</div></div>
-            <button class="btn btn-ghost btn-sm">Generar</button>
-          </div>
-          <div class="report-card">
-            <div class="rc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg></div>
-            <div class="rc-body"><div class="rc-title">Saldo vendido</div><div class="rc-desc">Por comercio y por tipo de servicio · Solo Excel</div></div>
-            <button class="btn btn-ghost btn-sm">Generar</button>
-          </div>
+          <!-- Reporte Transaccional -->
           <div class="report-card">
             <div class="rc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h4l3-9 4 18 3-9h4"/></svg></div>
-            <div class="rc-body"><div class="rc-title">Cancelaciones y reversas</div><div class="rc-desc">Por comercio y por periodo · identifica focos de atención</div></div>
-            <button class="btn btn-ghost btn-sm">Generar</button>
+            <div class="rc-body">
+              <div class="rc-title">Reporte transaccional</div>
+              <div class="rc-desc">Transacciones del periodo filtradas por comercio y destino · Solo Excel</div>
+              <div style="margin-top:10px;display:flex;flex-wrap:wrap;gap:6px">
+                <label style="font-size:11.5px;color:var(--text-muted);display:flex;align-items:center;gap:4px"><input type="checkbox" checked style="accent-color:var(--action-primary)"> Fecha/hora</label>
+                <label style="font-size:11.5px;color:var(--text-muted);display:flex;align-items:center;gap:4px"><input type="checkbox" checked style="accent-color:var(--action-primary)"> ID operación</label>
+                <label style="font-size:11.5px;color:var(--text-muted);display:flex;align-items:center;gap:4px"><input type="checkbox" checked style="accent-color:var(--action-primary)"> Comercio</label>
+                <label style="font-size:11.5px;color:var(--text-muted);display:flex;align-items:center;gap:4px"><input type="checkbox" checked style="accent-color:var(--action-primary)"> Monto</label>
+                <label style="font-size:11.5px;color:var(--text-muted);display:flex;align-items:center;gap:4px"><input type="checkbox" checked style="accent-color:var(--action-primary)"> Tag destino</label>
+                <label style="font-size:11.5px;color:var(--text-muted);display:flex;align-items:center;gap:4px"><input type="checkbox" style="accent-color:var(--action-primary)"> Tarjeta</label>
+                <label style="font-size:11.5px;color:var(--text-muted);display:flex;align-items:center;gap:4px"><input type="checkbox" checked style="accent-color:var(--action-primary)"> Estatus</label>
+              </div>
+            </div>
+            <button class="btn btn-ghost btn-sm" style="align-self:flex-end">Generar Excel</button>
           </div>
+          <!-- Reporte Liquidación -->
           <div class="report-card">
-            <div class="rc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/><path d="M4 20h16" opacity=".4"/></svg></div>
-            <div class="rc-body"><div class="rc-title">Histórico de conciliaciones</div><div class="rc-desc">Por periodo · porcentaje de match y diferencias acumuladas · Solo Excel</div></div>
-            <button class="btn btn-ghost btn-sm">Generar</button>
+            <div class="rc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg></div>
+            <div class="rc-body">
+              <div class="rc-title">Reporte de liquidación</div>
+              <div class="rc-desc">Estados de cuenta por periodo, destino y comercio · Solo Excel</div>
+              <div style="margin-top:10px;display:flex;flex-wrap:wrap;gap:6px">
+                <label style="font-size:11.5px;color:var(--text-muted);display:flex;align-items:center;gap:4px"><input type="checkbox" checked style="accent-color:var(--action-primary)"> Periodo</label>
+                <label style="font-size:11.5px;color:var(--text-muted);display:flex;align-items:center;gap:4px"><input type="checkbox" checked style="accent-color:var(--action-primary)"> Comercio/Sucursal</label>
+                <label style="font-size:11.5px;color:var(--text-muted);display:flex;align-items:center;gap:4px"><input type="checkbox" checked style="accent-color:var(--action-primary)"> Destino</label>
+                <label style="font-size:11.5px;color:var(--text-muted);display:flex;align-items:center;gap:4px"><input type="checkbox" checked style="accent-color:var(--action-primary)"> Monto neto</label>
+                <label style="font-size:11.5px;color:var(--text-muted);display:flex;align-items:center;gap:4px"><input type="checkbox" style="accent-color:var(--action-primary)"> Comisión</label>
+                <label style="font-size:11.5px;color:var(--text-muted);display:flex;align-items:center;gap:4px"><input type="checkbox" style="accent-color:var(--action-primary)"> IVA</label>
+                <label style="font-size:11.5px;color:var(--text-muted);display:flex;align-items:center;gap:4px"><input type="checkbox" checked style="accent-color:var(--action-primary)"> Estatus</label>
+              </div>
+            </div>
+            <button class="btn btn-ghost btn-sm" style="align-self:flex-end">Generar Excel</button>
           </div>
-          <div class="report-card">
-            <div class="rc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5c0-1 1.1-1.8 2.5-1.8s2.5.8 2.5 1.8-1.1 1.6-2.5 1.9-2.5.8-2.5 2 1.1 1.8 2.5 1.8 2.5-.7 2.5-1.8"/></svg></div>
-            <div class="rc-body"><div class="rc-title">Comisiones</div><div class="rc-desc">Solo si aplica según configuración del proveedor</div></div>
-            <button class="btn btn-ghost btn-sm">Generar</button>
-          </div>
+          <!-- Programar envío -->
           <div class="report-card" style="background:var(--bg-subtle)">
             <div class="rc-icon" style="background:#fff"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 14h5M8 17h3"/></svg></div>
-            <div class="rc-body"><div class="rc-title">Programar envío por correo</div><div class="rc-desc">Recibe cualquier reporte de forma automática · diario, semanal o mensual</div></div>
-            <button class="btn btn-ghost btn-sm">Configurar</button>
+            <div class="rc-body">
+              <div class="rc-title">Programar envío por correo</div>
+              <div class="rc-desc">Recibe reportes automáticos · diario, semanal o mensual</div>
+              <div style="margin-top:12px;display:flex;flex-direction:column;gap:8px">
+                <div style="display:flex;align-items:center;gap:8px">
+                  <span style="font-size:12px;color:var(--text-muted);width:60px">Tipo</span>
+                  <select style="flex:1;font-size:12.5px;border:1px solid var(--border);border-radius:7px;padding:5px 8px;font-family:inherit"><option>Transaccional</option><option>Liquidación</option></select>
+                </div>
+                <div style="display:flex;align-items:center;gap:8px">
+                  <span style="font-size:12px;color:var(--text-muted);width:60px">Frecuencia</span>
+                  <select style="flex:1;font-size:12.5px;border:1px solid var(--border);border-radius:7px;padding:5px 8px;font-family:inherit"><option>Diario</option><option>Semanal</option><option>Mensual</option></select>
+                </div>
+                <div style="display:flex;align-items:center;gap:8px">
+                  <span style="font-size:12px;color:var(--text-muted);width:60px">Correo</span>
+                  <input type="email" placeholder="destinatario@empresa.com" style="flex:1;font-size:12.5px;border:1px solid var(--border);border-radius:7px;padding:5px 8px;font-family:inherit">
+                </div>
+              </div>
+            </div>
+            <button class="btn btn-ghost btn-sm" style="align-self:flex-end">Guardar</button>
           </div>
         </div>
       </section>
@@ -2565,6 +2595,17 @@ body.dark-mode .velpay-form-input,body.dark-mode .velpay-form-select{background:
     <!-- Content area -->
     <div class="commerce-workspace__content">
 
+      <!-- Corrections banner (shown in correction mode) -->
+      <div id="wspCorrBanner" style="display:none;margin-bottom:20px;padding:14px 18px;background:#FEF2F2;border:1px solid #FECACA;border-radius:10px">
+        <div style="display:flex;align-items:flex-start;gap:10px">
+          <span style="font-size:16px;line-height:1.2">⚠️</span>
+          <div>
+            <div style="font-size:13px;font-weight:600;color:#991B1B;margin-bottom:4px">Esta solicitud requiere correcciones</div>
+            <div id="wspCorrText" style="font-size:12.5px;color:#7F1D1D;line-height:1.5"></div>
+          </div>
+        </div>
+      </div>
+
       <!-- Paso 0: Datos generales -->
       <div class="wsp-panel" id="wspPanel1">
         <div class="wsp-panel-title">Datos generales</div>
@@ -2584,7 +2625,7 @@ body.dark-mode .velpay-form-input,body.dark-mode .velpay-form-select{background:
               </div>
               <div class="wsp-field">
                 <label class="velpay-form-label">Tipo de persona<span class="req">*</span></label>
-                <select class="velpay-form-select" id="wf_tipoPersona">
+                <select class="velpay-form-select" id="wf_tipoPersona" onchange="wspUpdateDocVisibility()">
                   <option value="">Selecciona</option>
                   <option>Moral</option>
                   <option>Física con actividad empresarial</option>
@@ -3123,20 +3164,89 @@ let _anularIdx=null;
 // [nombre, RFC, giro, estatus, fechaVinc, suc, saldoMesAnt, saldoMes, montoTrx, trx, cancel, saldoAcum]
 /* Comercios PS en proceso de vinculación [nombre, RFC, giro, fechaRegistro, estatus] */
 const psAltas=[
-  ["Farmacia El Roble",    "FER220418T81","Farmacia",       "08/oct/26","Pendiente de revisión"],
-  ["Papelería Colores",    "PLC210930K55","Papelería",      "14/oct/26","En revisión"],
-  ["Ferretería Los Pinos", "FLP190603N20","Ferretería",     "20/oct/26","Pre-registro"],
+  ["Farmacia El Roble",    "FER220418T81","Persona moral",                   "08/oct/26","Pendiente de revisión"],
+  ["Papelería Colores",    "PLC210930K55","Persona física con act. emp.",     "14/oct/26","Requiere correcciones"],
+  ["Ferretería Los Pinos", "FLP190603N20","Persona moral",                   "20/oct/26","Pre-registro"],
 ];
 const psVincBadge=e=>{
   const m={"Pre-registro":"b-neutral","Pendiente de revisión":"b-warn","En revisión":"b-info","Requiere correcciones":"b-err","Aprobado":"b-ok"};
   return badge(e,m[e]||"b-neutral");
 };
-document.getElementById("psAltasBody").innerHTML=psAltas.map((r,i)=>`<tr style="cursor:pointer" onclick="openComercioProfile(${i},'proceso')">
-  <td><b style="color:var(--text-strong)">${r[0]}</b></td>
-  <td class="mono sub-2">${r[1]}</td>
-  <td>${r[2]}</td>
-  <td class="mono sub-2">${r[3]}</td>
-  <td>${psVincBadge(r[4])}</td></tr>`).join("");
+function renderPsAltas(){
+  document.getElementById("psAltasBody").innerHTML=psAltas.map((r,i)=>{
+    const isCorr = r[4]==="Requiere correcciones";
+    const isDraft = r[4]==="Pre-registro";
+    const acciones = isCorr
+      ? `<button class="btn btn-ghost btn-sm" style="color:var(--action-primary)" onclick="event.stopPropagation();abrirCorreccionesComercio(${i})">Ver correcciones</button>`
+      : isDraft
+        ? `<button class="btn btn-ghost btn-sm" style="color:var(--err-text)" onclick="event.stopPropagation();eliminarBorrador(${i})">Eliminar borrador</button>`
+        : "";
+    return `<tr style="cursor:pointer" onclick="openComercioProfile(${i},'proceso')">
+      <td><b style="color:var(--text-strong)">${r[0]}</b></td>
+      <td class="mono sub-2">${r[1]}</td>
+      <td style="font-size:12px">${r[2]}</td>
+      <td class="mono sub-2">${r[3]}</td>
+      <td>${psVincBadge(r[4])}</td>
+      <td>${acciones}</td></tr>`;
+  }).join("");
+}
+renderPsAltas();
+
+/* P2-07: Eliminar borrador (Pre-registro) */
+function eliminarBorrador(i){
+  if(!confirm(`¿Eliminar el borrador de "${psAltas[i][0]}"? Esta acción no se puede deshacer.`)) return;
+  psAltas.splice(i, 1);
+  renderPsAltas();
+}
+
+/* P2-06: Ver correcciones — abre el workspace en modo corrección */
+const _corrData = {
+  /* Papelería Colores — campos con observaciones del revisor */
+  1: {
+    texto: "• RFC no coincide con la Constancia de Situación Fiscal<br>• Falta estado de cuenta bancario de los últimos 3 meses<br>• El acta constitutiva está vencida (más de 2 años de antigüedad)",
+    paso: 1 /* abrir directo en Documentos */
+  }
+};
+function abrirCorreccionesComercio(i){
+  _wspStep = 0;
+  _wspDoneSteps = new Set([0]);   /* Datos generales marcado como hecho */
+  _wspUploaded = new Set();
+  document.querySelectorAll(".wsp-doc-btn").forEach(b=>{b.className="wsp-doc-btn";b.textContent="Cargar";});
+  /* Pre-fill nombre del comercio */
+  const el = document.getElementById("wf_nombreComercial");
+  if(el) el.value = psAltas[i][0];
+  const rfcEl = document.getElementById("wf_rfc");
+  if(rfcEl) rfcEl.value = psAltas[i][1];
+  /* Show corrections banner */
+  const banner = document.getElementById("wspCorrBanner");
+  const corrInfo = _corrData[i];
+  if(banner){
+    banner.style.display = "block";
+    document.getElementById("wspCorrText").innerHTML = corrInfo
+      ? corrInfo.texto
+      : "El revisor ha solicitado cambios en esta solicitud. Corrige los campos indicados y vuelve a enviar.";
+  }
+  /* Set tipo de persona from stored data and update doc visibility */
+  const tipoEl = document.getElementById("wf_tipoPersona");
+  if(tipoEl){
+    const rawTipo = psAltas[i][2] || "";
+    tipoEl.value = rawTipo.includes("moral") || rawTipo === "Moral" ? "Moral" : "Física con actividad empresarial";
+  }
+  wspUpdateDocVisibility();
+  wspRenderNav();
+  wspShowStep(corrInfo ? corrInfo.paso : 1);
+  document.getElementById("altaComercioWorkspace").style.display = "flex";
+  document.body.style.overflow = "hidden";
+}
+
+/* P2-05: Mostrar/ocultar Acta constitutiva según tipo de persona (BR-021) */
+function wspUpdateDocVisibility(){
+  const tipo = (document.getElementById("wf_tipoPersona")||{}).value || "";
+  const poderItem = document.getElementById("docItem_poder");
+  if(!poderItem) return;
+  /* Solo persona moral requiere acta constitutiva / poder notarial */
+  poderItem.style.display = tipo === "Moral" ? "" : "none";
+}
 
 /* Punto de entrada al flujo de onboarding externo.
    esLocal=true  → usa el dev server local (localhost:3000)
@@ -3165,6 +3275,10 @@ function abrirAltaComercio(){
   ["wf_tipoPersona","wf_giro","wf_regimen","wf_estado","wf_repIdTipo"].forEach(id=>{
     const el=document.getElementById(id); if(el) el.value="";
   });
+  /* Hide corrections banner and reset doc visibility */
+  const corrBanner = document.getElementById("wspCorrBanner");
+  if(corrBanner) corrBanner.style.display = "none";
+  wspUpdateDocVisibility();
   wspRenderNav();
   wspShowStep(0);
   document.getElementById("altaComercioWorkspace").style.display = "flex";
@@ -3396,11 +3510,12 @@ window.addEventListener("message", e => {
   }
 });
 
+// psComercios: [nombre, RFC, tipoPers, fechaVinc, estOper, sucursales, ultimaAct, volConciliado]
 const psComercios=[
-  ["Refaccionaria El Motor","REM160812H33","Refaccionaria","Activo","12/03/2026",3,"$138,400","$142,880","$151,200",176,4,"$142,880"],
-  ["Servicios TecnoRed","STE190322Q45","Servicios","Activo","28/02/2026",2,"$311,200","$318,750","$328,540",233,7,"$318,750"],
-  ["Autopartes del Norte","APN200714K12","Autopartes","Activo","15/04/2026",4,"$94,800","$99,120","$103,400",155,3,"$99,120"],
-  ["Taller Mecánico Díaz","TMD180529R08","Taller mecánico","Sin actividad","03/05/2026",1,"$51,400","$48,200","$48,200",0,2,"$48,200"],
+  ["Refaccionaria El Motor","REM160812H33","Moral",                   "12/mar/2026","Activo",        3,"15/sep/2026","$151,200"],
+  ["Servicios TecnoRed",    "STE190322Q45","Moral",                   "28/feb/2026","Activo",        2,"15/sep/2026","$328,540"],
+  ["Autopartes del Norte",  "APN200714K12","Física con act. emp.",    "15/abr/2026","Activo",        4,"14/sep/2026","$103,400"],
+  ["Taller Mecánico Díaz",  "TMD180529R08","Física con act. emp.",    "03/may/2026","Sin actividad", 1,"01/ago/2026","$48,200"],
 ];
 // Transacciones diarias por comercio (demo)
 const psTxDiarias={
@@ -3747,16 +3862,16 @@ function maskPub(k){return k.slice(0,16)+"…";}
 
 /* Mis Comercios */
 const estBadge=e=>badge(e,e==="Activo"?"b-ok":e==="Sin actividad"?"b-neutral":e==="Invitado"?"b-warn":"b-err");
+const psEstOpBadge=e=>e==="Activo"?badge("Activo","b-ok"):badge("Sin actividad","b-neutral");
 $("#psComerciosBody").innerHTML=psComercios.map((r,i)=>`<tr style="cursor:pointer" onclick="openPsComercioDetalle(${i})">
-  <td><b style="color:var(--text-strong)">${r[0]}</b><div class="sub-2 mono">${r[1]} · ${r[2]}</div></td>
-  <td class="mono">${r[4]}</td>
+  <td><b style="color:var(--text-strong)">${r[0]}</b></td>
+  <td class="mono sub-2">${r[1]}</td>
+  <td style="font-size:12px">${r[2]}</td>
+  <td class="mono sub-2">${r[3]}</td>
+  <td>${psEstOpBadge(r[4])}</td>
   <td class="num">${r[5]}</td>
-  <td class="num">${r[6]}</td>
-  <td class="num" style="color:var(--text-strong)">${r[7]}</td>
-  <td class="num">${r[8]}</td>
-  <td class="num">${r[9].toLocaleString("en-US")}</td>
-  <td class="num" style="color:${r[10]>0?"var(--err-text)":"var(--text-faint)"}">${r[10]}</td>
-  <td class="num" style="color:var(--action-secondary);font-weight:500">${r[11]}</td></tr>`).join("");
+  <td class="mono sub-2">${r[6]}</td>
+  <td class="num" style="color:var(--ok-text);font-weight:500">${r[7]}</td></tr>`).join("");
 
 /* Dispersiones / Liquidación */
 const dispEstBadge=e=>{const m={
