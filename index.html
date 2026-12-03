@@ -1889,31 +1889,120 @@ body.dark-mode .velpay-form-input,body.dark-mode .velpay-form-select{background:
 
       <!-- ===== PS · LIQUIDACIÓN Y ESTADOS DE CUENTA ===== -->
       <section class="view" id="view-ps-dispersiones">
-        <div class="velpay-module-options">
+        <div class="sec-tabs">
+          <button class="sec-tab on" data-stab="comercio" onclick="liqTab(this)">Comercios</button>
+          <button class="sec-tab" data-stab="proveedor" onclick="liqTab(this)">Proveedor</button>
+        </div>
+
+        <div class="velpay-module-options" style="margin-top:14px">
           <span class="velpay-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 9h18M8 3v4M16 3v4"/></svg>
-            <select aria-label="Período"><option>Septiembre 2026</option><option>Agosto 2026</option><option>Julio 2026</option><option>Junio 2026</option></select></span>
+            <input type="date" value="2026-09-22" style="border:none;background:transparent;font:inherit;font-size:12.5px;color:var(--text-body);cursor:pointer;outline:none">
+            <span style="color:var(--text-muted);font-size:12px;margin:0 2px">–</span>
+            <input type="date" value="2026-09-24" style="border:none;background:transparent;font:inherit;font-size:12.5px;color:var(--text-body);cursor:pointer;outline:none"></span>
           <span class="velpay-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l1-5h16l1 5"/><path d="M4 9v11h16V9"/><path d="M9 20v-6h6v6"/></svg>
             <select aria-label="Comercio"><option>Todos los comercios</option><option>Refaccionaria El Motor</option><option>Servicios TecnoRed</option><option>Autopartes del Norte</option><option>Taller Mecánico Díaz</option></select></span>
-          <span class="velpay-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg>
-            <select aria-label="Tipo de destino"><option>Ambos destinos</option><option>Cuenta del comercio</option><option>Cuenta del proveedor</option></select></span>
           <span style="flex:1"></span>
           <button class="secondary-button-outline"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m0 0l-4-4m4 4l4-4M5 21h14"/></svg>Exportar Excel</button>
         </div>
-        <div class="card tbl-card">
-          <div class="tbl-scroll"><table>
-            <thead><tr><th>Periodo</th><th>Comercio / Sucursal</th><th>Destino</th><th>Tag destino</th><th>Trx</th><th>Monto bruto</th><th>Comisión</th><th>Ajustes</th><th>Monto neto</th><th>Cuenta destino</th><th>Estatus</th><th></th></tr></thead>
-            <tbody id="psDispBody"></tbody>
-          </table></div>
-          <div class="tbl-foot">
-            <span>Mostrando 6 de 28 registros</span>
-            <div class="pager">
-              <button class="pg-arrow" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M19 12H5m0 0l6-6m-6 6l6 6"/></svg></button>
-              <button class="pg-num on">1</button><button class="pg-num">2</button><button class="pg-num">3</button>
-              <button class="pg-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14m0 0l-6-6m6 6l-6 6"/></svg></button>
+
+        <div class="sec-panel on" id="stab-liq-comercio">
+          <div class="card tbl-card">
+            <div class="tbl-scroll"><table>
+              <thead><tr><th>Fecha</th><th>ID liquidación</th><th>Comercio</th><th>TAG</th><th>Trx</th><th>Monto bruto</th><th>Comisión</th><th>Ajustes</th><th>Monto neto</th><th>Cuenta destino</th><th>Estatus</th></tr></thead>
+              <tbody id="psLiqComercioBody"></tbody>
+            </table></div>
+          </div>
+        </div>
+
+        <div class="sec-panel" id="stab-liq-proveedor">
+          <div class="card tbl-card">
+            <div class="tbl-scroll"><table>
+              <thead><tr><th>Fecha</th><th>ID liquidación</th><th>Comercio</th><th>TAG</th><th>Trx</th><th>Monto bruto</th><th>Comisión</th><th>Ajustes</th><th>Monto neto</th><th>Cuenta destino</th><th>Estatus</th></tr></thead>
+              <tbody id="psLiqPSBody"></tbody>
+            </table></div>
+          </div>
+        </div>
+
+        <p style="color:var(--text-faint);font-size:12px;margin-top:12px">Las liquidaciones son diarias. Cada transacción va completa a una sola cuenta destino — la que eligió el comercio al cobrar (BR-057). Solo consulta y descarga: los montos no se pueden modificar (BR-062).</p>
+      </section>
+
+      <!-- ===== PS · DETALLE DE LIQUIDACIÓN ===== -->
+      <section class="view" id="view-liq-detalle">
+        <!-- Inline page header -->
+        <div style="display:flex;align-items:center;gap:14px;margin-bottom:24px">
+          <button onclick="go('ps-dispersiones')" style="width:36px;height:36px;border:1.5px solid var(--border);border-radius:9px;background:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;color:#374151;flex-shrink:0">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="width:18px;height:18px"><path d="M19 12H5m0 0l6-6m-6 6l6 6"/></svg>
+          </button>
+          <div>
+            <div style="font-size:11px;color:var(--text-muted);font-weight:500;text-transform:uppercase;letter-spacing:.05em">Liquidación</div>
+            <h1 id="liqDetId" style="font-size:18px;font-weight:700;color:#111827;margin:0;line-height:1.2">—</h1>
+          </div>
+          <div id="liqDetBadge" style="margin-left:4px"></div>
+          <span style="flex:1"></span>
+          <button class="secondary-button-outline"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m0 0l-4-4m4 4l4-4M5 21h14"/></svg>Descargar Excel</button>
+        </div>
+
+        <!-- Summary card -->
+        <div class="card" style="padding:20px 24px;margin-bottom:16px">
+          <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:16px;padding-bottom:16px;border-bottom:1px solid var(--border);margin-bottom:16px">
+            <div>
+              <div style="font-size:11.5px;color:var(--text-muted);margin-bottom:3px">Fecha</div>
+              <div id="liqDetFecha" style="font-size:13.5px;font-weight:600;color:#111827"></div>
+            </div>
+            <div>
+              <div style="font-size:11.5px;color:var(--text-muted);margin-bottom:3px">Comercio</div>
+              <div id="liqDetComercio" style="font-size:13.5px;font-weight:600;color:#111827"></div>
+            </div>
+            <div>
+              <div style="font-size:11.5px;color:var(--text-muted);margin-bottom:3px">TAG</div>
+              <div id="liqDetTag" style="font-family:monospace;font-size:12.5px;color:var(--action-primary);font-weight:600"></div>
+            </div>
+            <div>
+              <div style="font-size:11.5px;color:var(--text-muted);margin-bottom:3px">Cuenta destino</div>
+              <div id="liqDetCuenta" style="font-size:13px;color:#374151"></div>
+            </div>
+          </div>
+          <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:16px">
+            <div>
+              <div style="font-size:11.5px;color:var(--text-muted);margin-bottom:4px">Monto bruto</div>
+              <div id="liqDetBruto" style="font-size:17px;font-weight:600;color:#111827;font-variant-numeric:tabular-nums"></div>
+            </div>
+            <div>
+              <div style="font-size:11.5px;color:var(--text-muted);margin-bottom:4px">Comisión</div>
+              <div id="liqDetComision" style="font-size:17px;font-weight:500;color:var(--err-text);font-variant-numeric:tabular-nums"></div>
+            </div>
+            <div>
+              <div style="font-size:11.5px;color:var(--text-muted);margin-bottom:4px">Ajustes</div>
+              <div id="liqDetAjustes" style="font-size:17px;font-weight:500;color:var(--warn-text);font-variant-numeric:tabular-nums"></div>
+            </div>
+            <div>
+              <div style="font-size:11.5px;color:var(--text-muted);margin-bottom:4px">Monto neto</div>
+              <div id="liqDetNeto" style="font-size:19px;font-weight:700;color:var(--ok-text);font-variant-numeric:tabular-nums"></div>
             </div>
           </div>
         </div>
-        <p style="color:var(--text-faint);font-size:12px;margin-top:12px">Cada transacción va completa a una sola cuenta destino — la que eligió el comercio al cobrar (BR-057). Dos tipos de destino: <b>Cuenta del comercio</b> y <b>Cuenta del proveedor de servicios</b>, cada una con su propia comisión (BR-058). Solo consulta y descarga: los montos no se pueden modificar (BR-062).</p>
+
+        <!-- Depósitos a cuentas -->
+        <div class="card tbl-card" style="margin-bottom:16px">
+          <div style="font-size:14px;font-weight:600;color:#111827;padding:16px 20px 12px;border-bottom:1px solid var(--border)">Depósitos a cuentas</div>
+          <div class="tbl-scroll">
+            <table>
+              <thead><tr><th>CLABE / Cuenta</th><th>Banco</th><th>Titular</th><th style="text-align:right">Monto depositado</th><th>Estatus</th></tr></thead>
+              <tbody id="liqDetDepositos"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Transacciones por liquidar -->
+        <div class="card tbl-card">
+          <div style="font-size:14px;font-weight:600;color:#111827;padding:16px 20px 12px;border-bottom:1px solid var(--border)">Transacciones por liquidar</div>
+          <div class="tbl-scroll">
+            <table>
+              <thead><tr><th>ID transacción</th><th>N° operación</th><th>Tipo de movimiento</th><th>TAG</th><th>Marca</th><th>Tarjeta</th><th style="text-align:right">Monto</th><th>Estatus</th></tr></thead>
+              <tbody id="liqDetTrx"></tbody>
+            </table>
+          </div>
+        </div>
       </section>
 
       <!-- ===== PS · COMISIONES ===== -->
@@ -3870,14 +3959,23 @@ const psTxDiarias={
   ],
 };
 // dispersiones [corte, dispersion, saldoVendido, cancelaciones, reversas, ajuste, montoPendiente, iva, montoDisp, saldo, estatus, cuenta]
-// psDispersiones: [periodo, comercio, sucursal, destino, tag, trx, bruto, comision, ajustes, neto, cuentaMask, estatus]
-const psDispersiones=[
-  ["Sep 2026","Refaccionaria El Motor","Sucursal Centro","Proveedor de servicios","TAG-PS-01",148,"$47,355.00","$1,420.65","$0.00","$45,934.35","••••3421","Dispersado"],
-  ["Sep 2026","Refaccionaria El Motor","Sucursal Centro","Comercio","TAG-COM-01",62,"$18,640.00","$279.60","$0.00","$18,360.40","••••7890","Dispersado"],
-  ["Sep 2026","Servicios TecnoRed","Sucursal Norte","Proveedor de servicios","TAG-PS-02",211,"$63,890.00","$1,916.70","−$320.00","$61,653.30","••••3421","Dispersado"],
-  ["Sep 2026","Servicios TecnoRed","Sucursal Norte","Comercio","TAG-COM-02",89,"$26,750.00","$401.25","$0.00","$26,348.75","••••5544","Dispersado"],
-  ["Sep 2026","Autopartes del Norte","Sucursal Única","Proveedor de servicios","TAG-PS-03",94,"$28,210.00","$846.30","$0.00","$27,363.70","••••3421","Dispersado"],
-  ["Sep 2026","Taller Mecánico Díaz","Sucursal Única","Proveedor de servicios","TAG-PS-04",12,"$3,620.00","$108.60","$0.00","$3,511.40","••••3421","Pendiente"],
+// psLiqComercio: [fecha, idLiq, comercio, tag, trx, bruto, comision, ajustes, neto, cuentaMask, banco, estatus]
+const psLiqComercio=[
+  ["24/09/26","LIQ-COM-0024","Refaccionaria El Motor","TAG-COM-01",62,"$18,640.00","$279.60","—","$18,360.40","••••7890","BBVA","Depositado"],
+  ["24/09/26","LIQ-COM-0023","Servicios TecnoRed","TAG-COM-02",89,"$26,750.00","$401.25","—","$26,348.75","••••5544","Banamex","Depositado"],
+  ["23/09/26","LIQ-COM-0019","Autopartes del Norte","TAG-COM-03",48,"$14,420.00","$216.30","—","$14,203.70","••••2211","HSBC","Depositado"],
+  ["23/09/26","LIQ-COM-0018","Refaccionaria El Motor","TAG-COM-01",55,"$16,500.00","$247.50","−$320.00","$15,932.50","••••7890","BBVA","Depositado"],
+  ["22/09/26","LIQ-COM-0014","Servicios TecnoRed","TAG-COM-02",71,"$21,350.00","$320.25","—","$21,029.75","••••5544","Banamex","Depositado"],
+  ["22/09/26","LIQ-COM-0013","Taller Mecánico Díaz","TAG-COM-04",12,"$3,620.00","$54.30","—","$3,565.70","••••3309","Santander","Pendiente"],
+];
+// psLiqPS: [fecha, idLiq, comercio, tag, trx, bruto, comision, ajustes, neto, cuentaMask, banco, estatus]
+const psLiqPS=[
+  ["24/09/26","LIQ-PS-0024","Refaccionaria El Motor","TAG-PS-01",148,"$47,355.00","$1,420.65","—","$45,934.35","••••3421","BBVA","Depositado"],
+  ["24/09/26","LIQ-PS-0023","Servicios TecnoRed","TAG-PS-02",211,"$63,890.00","$1,916.70","−$320.00","$61,653.30","••••3421","BBVA","Depositado"],
+  ["23/09/26","LIQ-PS-0019","Autopartes del Norte","TAG-PS-03",94,"$28,210.00","$846.30","—","$27,363.70","••••3421","BBVA","Depositado"],
+  ["23/09/26","LIQ-PS-0018","Refaccionaria El Motor","TAG-PS-01",62,"$18,640.00","$559.20","—","$18,080.80","••••3421","BBVA","Depositado"],
+  ["22/09/26","LIQ-PS-0014","Servicios TecnoRed","TAG-PS-02",88,"$26,400.00","$792.00","—","$25,608.00","••••3421","BBVA","Depositado"],
+  ["22/09/26","LIQ-PS-0013","Taller Mecánico Díaz","TAG-PS-04",12,"$3,620.00","$108.60","—","$3,511.40","••••3421","BBVA","Pendiente"],
 ];
 // llaves [nombre, id, sucursales, terminales, estatus, pubKey, privKey, ambiente, fechaGen, ultimoUso]
 const psLlaves=[
@@ -4220,26 +4318,75 @@ function filterPsComercios(){
   renderPsComercios(filtered);
 }
 
-/* Dispersiones / Liquidación */
+/* Liquidación */
 const dispEstBadge=e=>{const m={
-  "Dispersado":"b-ok","Pendiente":"b-warn","Procesando":"b-info","Rechazado":"b-err"
+  "Depositado":"b-ok","Dispersado":"b-ok","Pendiente":"b-warn","Procesando":"b-info","Rechazado":"b-err"
 };return badge(e,m[e]||"b-neutral");};
-const dispDestIcon=d=>d==="Proveedor de servicios"
-  ?`<svg viewBox="0 0 24 24" fill="none" stroke="var(--info-text)" stroke-width="2" style="width:12px;height:12px;flex-shrink:0"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg>`
-  :`<svg viewBox="0 0 24 24" fill="none" stroke="var(--text-muted)" stroke-width="2" style="width:12px;height:12px;flex-shrink:0"><path d="M3 9l1-5h16l1 5"/><path d="M4 9v11h16V9"/><path d="M9 20v-6h6v6"/></svg>`;
-document.getElementById("psDispBody").innerHTML=psDispersiones.map(r=>`<tr>
-  <td>${r[0]}</td>
-  <td><b style="color:var(--text-strong)">${r[1]}</b><div class="sub-2">${r[2]}</div></td>
-  <td><div style="display:flex;align-items:center;gap:5px">${dispDestIcon(r[3])}<span style="font-size:12px;color:${r[3]==="Proveedor de servicios"?"var(--info-text)":"var(--text-muted)"}">${r[3]}</span></div></td>
-  <td class="mono sub-2">${r[4]}</td>
+
+function liqTab(el){
+  document.querySelectorAll("#view-ps-dispersiones .sec-tab").forEach(t=>t.classList.remove("on"));
+  el.classList.add("on");
+  const stab=el.dataset.stab;
+  document.getElementById("stab-liq-comercio").classList.toggle("on",stab==="comercio");
+  document.getElementById("stab-liq-proveedor").classList.toggle("on",stab==="proveedor");
+}
+
+const LIQ_SAMPLE_TRX={
+  "Refaccionaria El Motor":[1,5],
+  "Servicios TecnoRed":[0,3],
+  "Autopartes del Norte":[2,4],
+  "Taller Mecánico Díaz":[0,1,2],
+};
+
+function openLiqDetalle(tab,i){
+  const data=tab==="proveedor"?psLiqPS:psLiqComercio;
+  const r=data[i];
+  document.getElementById("liqDetId").textContent=r[1];
+  document.getElementById("liqDetBadge").innerHTML=dispEstBadge(r[11]);
+  document.getElementById("liqDetFecha").textContent=r[0];
+  document.getElementById("liqDetComercio").textContent=r[2];
+  document.getElementById("liqDetTag").textContent=r[3];
+  document.getElementById("liqDetCuenta").innerHTML=`${r[10]} <span class="mono" style="font-size:11.5px">${r[9]}</span>`;
+  document.getElementById("liqDetBruto").textContent=r[5];
+  document.getElementById("liqDetComision").textContent="− "+r[6];
+  document.getElementById("liqDetAjustes").textContent=r[7]==="—"?"—":r[7];
+  document.getElementById("liqDetNeto").textContent=r[8];
+  const titular=tab==="proveedor"?"Punto Red S.A. de C.V.":r[2];
+  const clabe="6461 8000 "+r[9].replace("••••","00");
+  document.getElementById("liqDetDepositos").innerHTML=`<tr>
+    <td class="mono sub-2">${clabe}</td>
+    <td>${r[10]}</td>
+    <td>${titular}</td>
+    <td class="num" style="font-weight:600">${r[8]}</td>
+    <td>${dispEstBadge(r[11])}</td></tr>`;
+  const idxList=LIQ_SAMPLE_TRX[r[2]]||[0,1,2];
+  document.getElementById("liqDetTrx").innerHTML=idxList.map(idx=>psTx[idx]).filter(Boolean).map(t=>`<tr>
+    <td class="mono sub-2">${t[10]}</td>
+    <td class="mono sub-2">${t[1]}</td>
+    <td>${txMovBadge(t[9])}</td>
+    <td class="mono sub-2" style="color:var(--action-primary)">${t[4]}</td>
+    <td>${txMarcaChip(t[11])}</td>
+    <td class="mono sub-2">${t[12]}</td>
+    <td class="num">${t[3]}</td>
+    <td>${badge(t[6],t[7])}</td></tr>`).join("");
+  go("liq-detalle");
+}
+
+const liqRowHtml=(r,i,tab)=>`<tr style="cursor:pointer" onclick="openLiqDetalle('${tab}',${i})">
+  <td class="mono sub-2">${r[0]}</td>
+  <td class="mono sub-2" style="color:var(--action-primary)">${r[1]}</td>
+  <td style="font-weight:500">${r[2]}</td>
+  <td class="mono sub-2">${r[3]}</td>
+  <td class="num">${r[4]}</td>
   <td class="num">${r[5]}</td>
-  <td class="num">${r[6]}</td>
-  <td class="num" style="color:var(--text-muted)">${r[7]}</td>
-  <td class="num" style="color:${r[8]!=="$0.00"&&r[8]!=="$0"?"var(--warn-text)":"var(--text-faint)"}">${r[8]==="$0.00"||r[8]==="$0"?"—":r[8]}</td>
-  <td class="num" style="color:var(--text-strong);font-weight:500">${r[9]}</td>
-  <td class="mono sub-2">${r[10]}</td>
-  <td>${dispEstBadge(r[11])}</td>
-  <td><button class="btn btn-ghost btn-sm" onclick="openPsEdoCta('${r[1]}','${r[2]}','${r[0]}')">Ver estado de cuenta</button></td></tr>`).join("");
+  <td class="num" style="color:var(--text-muted)">${r[6]}</td>
+  <td class="num" style="color:${r[7]!=="—"?"var(--warn-text)":"var(--text-faint)"}">${r[7]}</td>
+  <td class="num" style="font-weight:600;color:var(--text-strong)">${r[8]}</td>
+  <td class="mono sub-2">${r[9]}</td>
+  <td>${dispEstBadge(r[11])}</td></tr>`;
+
+document.getElementById("psLiqComercioBody").innerHTML=psLiqComercio.map((r,i)=>liqRowHtml(r,i,"comercio")).join("");
+document.getElementById("psLiqPSBody").innerHTML=psLiqPS.map((r,i)=>liqRowHtml(r,i,"proveedor")).join("");
 
 /* Llaves y Aprovisionamiento */
 (function renderLlaves(){
@@ -4582,6 +4729,7 @@ const titles={
   "ps-dashboard":"Dashboard","ps-comercios":"Mis Comercios",
   "ps-transacciones":"Transacciones",
   "ps-dispersiones":["Liquidación y","Estados de cuenta"],
+  "liq-detalle":"",
   "ps-comisiones":"Comisiones","ps-llaves":["Llaves y","Aprovisionamiento"],
   "ps-usuarios":"Usuarios","ps-reportes":"Reportes",
   "ps-avisos":"Avisos","ps-perfil":"Mi Perfil",
@@ -4593,7 +4741,7 @@ const actions={
   dashboard:"","dist-cartera":DL("Exportar"),comisiones:DL("Descargar"),
   "dist-pagos":"","dist-reportes":"",perfil:"",
   "ps-dashboard":"","ps-comercios":"",
-  "ps-transacciones":"","ps-dispersiones":DL("Descargar"),
+  "ps-transacciones":"","ps-dispersiones":"","liq-detalle":"",
   "ps-comisiones":DL("Descargar"),"ps-llaves":"","ps-usuarios":"",
   "ps-reportes":"","ps-avisos":"","ps-perfil":"",
   conciliacion:`<button class="btn btn-primary" onclick="openNuevaConciliacion()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:16px;height:16px"><path d="M12 16V4m0 0L7 9m5-5l5 5"/><path d="M4 17v2a1 1 0 001 1h14a1 1 0 001-1v-2"/></svg>Cargar archivo</button>`,
