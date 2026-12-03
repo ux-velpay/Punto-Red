@@ -1374,6 +1374,95 @@ body.dark-mode .velpay-form-input,body.dark-mode .velpay-form-select{background:
         </div>
       </section>
 
+      <!-- ===== ESTADOS DE CUENTA Y FACTURACIÓN ===== -->
+      <section class="view" id="view-estados-facturacion">
+
+        <!-- Filtros -->
+        <div class="card" style="padding:14px 18px;margin-bottom:20px">
+          <div style="display:flex;align-items:flex-end;gap:12px;flex-wrap:wrap">
+            <div style="display:flex;flex-direction:column;gap:4px;flex:1;min-width:200px">
+              <label style="font-size:12px;font-weight:500;color:var(--text-muted)">Comercio</label>
+              <select id="efComercio" style="height:36px;border:1px solid var(--border-strong);border-radius:8px;padding:0 10px;font-size:13.5px;color:var(--text-strong);background:#fff">
+                <option value="">Todos los comercios</option>
+                <option>Comercio Alfa SA de CV</option>
+                <option>Distribuidora Beta SRL</option>
+                <option>Tiendas Gama SA de CV</option>
+                <option>Farmacia Delta SA de CV</option>
+                <option>Panadería Omega SC</option>
+              </select>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:4px">
+              <label style="font-size:12px;font-weight:500;color:var(--text-muted)">Mes</label>
+              <select id="efMes" style="height:36px;border:1px solid var(--border-strong);border-radius:8px;padding:0 10px;font-size:13.5px;color:var(--text-strong);background:#fff">
+                <option value="11">Noviembre</option>
+                <option value="10">Octubre</option>
+                <option value="9">Septiembre</option>
+                <option value="8">Agosto</option>
+              </select>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:4px">
+              <label style="font-size:12px;font-weight:500;color:var(--text-muted)">Año</label>
+              <select id="efAnio" style="height:36px;border:1px solid var(--border-strong);border-radius:8px;padding:0 10px;font-size:13.5px;color:var(--text-strong);background:#fff">
+                <option>2026</option>
+                <option>2025</option>
+              </select>
+            </div>
+            <button class="btn btn-primary" style="height:36px;white-space:nowrap" onclick="renderEfBody()">Buscar</button>
+          </div>
+        </div>
+
+        <!-- KPIs -->
+        <div class="kpi-grid" style="grid-template-columns:repeat(4,1fr);margin-bottom:20px">
+          <div class="card kpi">
+            <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l1-5h16l1 5"/><path d="M4 9v11h16V9"/><path d="M9 20v-6h6v6"/></svg></div>
+            <div class="lbl">Comercios con estado generado</div>
+            <div class="val">4 <span style="font-size:16px;font-weight:400;color:var(--text-muted)">de 5</span></div>
+            <div class="sub" style="color:var(--text-muted)">Noviembre 2026</div>
+          </div>
+          <div class="card kpi">
+            <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5c0-1 1.1-1.8 2.5-1.8s2.5.8 2.5 1.8-1.1 1.6-2.5 1.9-2.5.8-2.5 2 1.1 1.8 2.5 1.8 2.5-.7 2.5-1.8"/><path d="M12 6v1.5M12 16.5V18"/></svg></div>
+            <div class="lbl">Total comisiones retenidas</div>
+            <div class="val">$60,470.50</div>
+            <div class="sub up">▲ 8.4% vs. octubre</div>
+          </div>
+          <div class="card kpi">
+            <div class="ic" style="background:var(--info-bg);color:var(--info-text)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="M9 12h6M9 16h4"/></svg></div>
+            <div class="lbl">Total a facturar (con IVA)</div>
+            <div class="val" style="color:var(--action-secondary)">$70,145.78</div>
+            <div class="sub" style="color:var(--text-muted)">IVA incluido $9,675.28</div>
+          </div>
+          <div class="card kpi">
+            <div class="ic" style="background:var(--ok-bg);color:var(--ok-text)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg></div>
+            <div class="lbl">Concordancia</div>
+            <div class="val" style="color:var(--ok-text);font-size:17px">Estado = Factura</div>
+            <div class="sub"><span class="badge b-ok"><span class="bd"></span>Regla de negocio cumplida</span></div>
+          </div>
+        </div>
+
+        <!-- Tabla principal -->
+        <div class="card tbl-card">
+          <div style="display:flex;align-items:center;justify-content:space-between;padding:14px 18px 2px">
+            <span style="font-size:14px;font-weight:600;color:var(--text-strong)">Noviembre 2026 · 4 estados generados, 1 pendiente</span>
+          </div>
+          <div class="tbl-scroll"><table>
+            <thead><tr>
+              <th>Comercio</th>
+              <th>RFC</th>
+              <th>Periodo</th>
+              <th>Fecha cierre</th>
+              <th style="text-align:right">Liquidaciones</th>
+              <th style="text-align:right">Comisiones retenidas</th>
+              <th style="text-align:right">IVA (16%)</th>
+              <th style="text-align:right">Total factura</th>
+              <th>Estatus</th>
+              <th>Acciones</th>
+            </tr></thead>
+            <tbody id="efBody"></tbody>
+          </table></div>
+        </div>
+
+      </section>
+
       <!-- ===== ESTADO DE CUENTA ===== -->
       <section class="view" id="view-estado">
         <div class="card tbl-card" style="margin-bottom:18px">
@@ -1908,7 +1997,7 @@ body.dark-mode .velpay-form-input,body.dark-mode .velpay-form-select{background:
         <div class="sec-panel on" id="stab-liq-comercio">
           <div class="card tbl-card">
             <div class="tbl-scroll"><table>
-              <thead><tr><th>Fecha</th><th>ID liquidación</th><th>Comercio</th><th>TAG</th><th>Trx</th><th>Monto bruto</th><th>Comisión</th><th>Ajustes</th><th>Monto neto</th><th>Cuenta destino</th><th>Estatus</th></tr></thead>
+              <thead><tr><th>Fecha</th><th>ID liquidación</th><th>Comercio</th><th>Trx totales</th><th>Monto bruto</th><th>Comisión</th><th>Ajustes</th><th>Monto neto</th><th>Estatus</th></tr></thead>
               <tbody id="psLiqComercioBody"></tbody>
             </table></div>
           </div>
@@ -1954,11 +2043,11 @@ body.dark-mode .velpay-form-input,body.dark-mode .velpay-form-select{background:
               <div id="liqDetComercio" style="font-size:13.5px;font-weight:600;color:#111827"></div>
             </div>
             <div>
-              <div style="font-size:11.5px;color:var(--text-muted);margin-bottom:3px">TAG</div>
+              <div id="liqDetTagLbl" style="font-size:11.5px;color:var(--text-muted);margin-bottom:3px">TAG</div>
               <div id="liqDetTag" style="font-family:monospace;font-size:12.5px;color:var(--action-primary);font-weight:600"></div>
             </div>
             <div>
-              <div style="font-size:11.5px;color:var(--text-muted);margin-bottom:3px">Cuenta destino</div>
+              <div id="liqDetCuentaLbl" style="font-size:11.5px;color:var(--text-muted);margin-bottom:3px">Cuenta destino</div>
               <div id="liqDetCuenta" style="font-size:13px;color:#374151"></div>
             </div>
           </div>
@@ -1995,7 +2084,7 @@ body.dark-mode .velpay-form-input,body.dark-mode .velpay-form-select{background:
 
         <!-- Transacciones por liquidar -->
         <div class="card tbl-card">
-          <div style="font-size:14px;font-weight:600;color:#111827;padding:16px 20px 12px;border-bottom:1px solid var(--border)">Transacciones por liquidar</div>
+          <div id="liqDetTrxLbl" style="font-size:14px;font-weight:600;color:#111827;padding:16px 20px 12px;border-bottom:1px solid var(--border)">Transacciones por liquidar</div>
           <div class="tbl-scroll">
             <table>
               <thead><tr><th>ID transacción</th><th>N° operación</th><th>Tipo de movimiento</th><th>TAG</th><th>Marca</th><th>Tarjeta</th><th style="text-align:right">Monto</th><th>Estatus</th></tr></thead>
@@ -2801,6 +2890,19 @@ body.dark-mode .velpay-form-input,body.dark-mode .velpay-form-select{background:
 </div>
 
 <!-- ============ DRAWER: Detalle de corte ============ -->
+<!-- ===== DRAWER: Detalle estado de cuenta ===== -->
+<div class="drawer-overlay" id="efDrawerOverlay" onclick="closeEfDrawer()"></div>
+<aside class="drawer" id="efDrawer" role="dialog" aria-modal="true" style="width:min(700px,95vw)">
+  <div class="drawer-head">
+    <div>
+      <div class="dh-title" id="efDrawerTitle">Estado de cuenta</div>
+      <div class="dh-sub" id="efDrawerSub"></div>
+    </div>
+    <button class="drawer-close" aria-label="Cerrar" onclick="closeEfDrawer()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  </div>
+  <div class="drawer-body" id="efDrawerBody"></div>
+</aside>
+
 <div class="drawer-overlay" id="drawerOverlay" onclick="closeDetalle()"></div>
 <aside class="drawer" id="mainDrawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle">
   <div class="drawer-head">
@@ -3959,16 +4061,18 @@ const psTxDiarias={
   ],
 };
 // dispersiones [corte, dispersion, saldoVendido, cancelaciones, reversas, ajuste, montoPendiente, iva, montoDisp, saldo, estatus, cuenta]
-// psLiqComercio: [fecha, idLiq, comercio, tag, trx, bruto, comision, ajustes, neto, cuentaMask, banco, estatus]
+// psLiqComercio (tab Comercios): todas las trx del comercio, sin importar destino
+// [fecha, idLiq, comercio, trx_total, bruto, comision, ajustes, neto, estatus]
 const psLiqComercio=[
-  ["24/09/26","LIQ-COM-0024","Refaccionaria El Motor","TAG-COM-01",62,"$18,640.00","$279.60","—","$18,360.40","••••7890","BBVA","Depositado"],
-  ["24/09/26","LIQ-COM-0023","Servicios TecnoRed","TAG-COM-02",89,"$26,750.00","$401.25","—","$26,348.75","••••5544","Banamex","Depositado"],
-  ["23/09/26","LIQ-COM-0019","Autopartes del Norte","TAG-COM-03",48,"$14,420.00","$216.30","—","$14,203.70","••••2211","HSBC","Depositado"],
-  ["23/09/26","LIQ-COM-0018","Refaccionaria El Motor","TAG-COM-01",55,"$16,500.00","$247.50","−$320.00","$15,932.50","••••7890","BBVA","Depositado"],
-  ["22/09/26","LIQ-COM-0014","Servicios TecnoRed","TAG-COM-02",71,"$21,350.00","$320.25","—","$21,029.75","••••5544","Banamex","Depositado"],
-  ["22/09/26","LIQ-COM-0013","Taller Mecánico Díaz","TAG-COM-04",12,"$3,620.00","$54.30","—","$3,565.70","••••3309","Santander","Pendiente"],
+  ["24/09/26","LIQ-COM-0024","Refaccionaria El Motor",210,"$65,995.00","$1,700.25","—","$64,294.75","Depositado"],
+  ["24/09/26","LIQ-COM-0023","Servicios TecnoRed",300,"$90,640.00","$2,317.95","—","$88,322.05","Depositado"],
+  ["23/09/26","LIQ-COM-0019","Autopartes del Norte",142,"$42,630.00","$1,062.60","—","$41,567.40","Depositado"],
+  ["23/09/26","LIQ-COM-0018","Refaccionaria El Motor",117,"$35,140.00","$806.70","−$320.00","$34,013.30","Depositado"],
+  ["22/09/26","LIQ-COM-0014","Servicios TecnoRed",159,"$47,750.00","$1,112.25","—","$46,637.75","Depositado"],
+  ["22/09/26","LIQ-COM-0013","Taller Mecánico Díaz",24,"$7,240.00","$162.90","—","$7,077.10","Pendiente"],
 ];
-// psLiqPS: [fecha, idLiq, comercio, tag, trx, bruto, comision, ajustes, neto, cuentaMask, banco, estatus]
+// psLiqPS (tab Proveedor): solo trx destinadas a Punto Red, desglosadas por comercio
+// [fecha, idLiq, comercio, tag, trx, bruto, comision, ajustes, neto, cuentaMask, banco, estatus]
 const psLiqPS=[
   ["24/09/26","LIQ-PS-0024","Refaccionaria El Motor","TAG-PS-01",148,"$47,355.00","$1,420.65","—","$45,934.35","••••3421","BBVA","Depositado"],
   ["24/09/26","LIQ-PS-0023","Servicios TecnoRed","TAG-PS-02",211,"$63,890.00","$1,916.70","−$320.00","$61,653.30","••••3421","BBVA","Depositado"],
@@ -3977,6 +4081,13 @@ const psLiqPS=[
   ["22/09/26","LIQ-PS-0014","Servicios TecnoRed","TAG-PS-02",88,"$26,400.00","$792.00","—","$25,608.00","••••3421","BBVA","Depositado"],
   ["22/09/26","LIQ-PS-0013","Taller Mecánico Díaz","TAG-PS-04",12,"$3,620.00","$108.60","—","$3,511.40","••••3421","BBVA","Pendiente"],
 ];
+// Cuentas bancarias de cada comercio (para depósitos en detalle Comercios)
+const COM_ACCOUNTS={
+  "Refaccionaria El Motor":{cuenta:"••••7890",banco:"BBVA"},
+  "Servicios TecnoRed":{cuenta:"••••5544",banco:"Banamex"},
+  "Autopartes del Norte":{cuenta:"••••2211",banco:"HSBC"},
+  "Taller Mecánico Díaz":{cuenta:"••••3309",banco:"Santander"},
+};
 // llaves [nombre, id, sucursales, terminales, estatus, pubKey, privKey, ambiente, fechaGen, ultimoUso]
 const psLlaves=[
   ["Refaccionaria El Motor","CM-04831",3,8,"Aprovisionado","pk_live_a3f8b21c9e7d4501","sk_live_9f2a7c41e8b6d05a","Producción","12/03/2026","15/09/26 08:34"],
@@ -4331,36 +4442,11 @@ function liqTab(el){
   document.getElementById("stab-liq-proveedor").classList.toggle("on",stab==="proveedor");
 }
 
-const LIQ_SAMPLE_TRX={
-  "Refaccionaria El Motor":[1,5],
-  "Servicios TecnoRed":[0,3],
-  "Autopartes del Norte":[2,4],
-  "Taller Mecánico Díaz":[0,1,2],
-};
+const parseMXN=s=>parseFloat(String(s).replace(/[$,]/g,"").replace("−","-"))||0;
+const fmtMXN=n=>"$"+n.toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});
 
-function openLiqDetalle(tab,i){
-  const data=tab==="proveedor"?psLiqPS:psLiqComercio;
-  const r=data[i];
-  document.getElementById("liqDetId").textContent=r[1];
-  document.getElementById("liqDetBadge").innerHTML=dispEstBadge(r[11]);
-  document.getElementById("liqDetFecha").textContent=r[0];
-  document.getElementById("liqDetComercio").textContent=r[2];
-  document.getElementById("liqDetTag").textContent=r[3];
-  document.getElementById("liqDetCuenta").innerHTML=`${r[10]} <span class="mono" style="font-size:11.5px">${r[9]}</span>`;
-  document.getElementById("liqDetBruto").textContent=r[5];
-  document.getElementById("liqDetComision").textContent="− "+r[6];
-  document.getElementById("liqDetAjustes").textContent=r[7]==="—"?"—":r[7];
-  document.getElementById("liqDetNeto").textContent=r[8];
-  const titular=tab==="proveedor"?"Punto Red S.A. de C.V.":r[2];
-  const clabe="6461 8000 "+r[9].replace("••••","00");
-  document.getElementById("liqDetDepositos").innerHTML=`<tr>
-    <td class="mono sub-2">${clabe}</td>
-    <td>${r[10]}</td>
-    <td>${titular}</td>
-    <td class="num" style="font-weight:600">${r[8]}</td>
-    <td>${dispEstBadge(r[11])}</td></tr>`;
-  const idxList=LIQ_SAMPLE_TRX[r[2]]||[0,1,2];
-  document.getElementById("liqDetTrx").innerHTML=idxList.map(idx=>psTx[idx]).filter(Boolean).map(t=>`<tr>
+function liqTrxRow(t){
+  return `<tr>
     <td class="mono sub-2">${t[10]}</td>
     <td class="mono sub-2">${t[1]}</td>
     <td>${txMovBadge(t[9])}</td>
@@ -4368,11 +4454,95 @@ function openLiqDetalle(tab,i){
     <td>${txMarcaChip(t[11])}</td>
     <td class="mono sub-2">${t[12]}</td>
     <td class="num">${t[3]}</td>
-    <td>${badge(t[6],t[7])}</td></tr>`).join("");
+    <td>${badge(t[6],t[7])}</td></tr>`;
+}
+
+function openLiqDetalle(tab,i){
+  if(tab==="comercio"){
+    // r: [fecha, idLiq, comercio, trx_total, bruto, comision, ajustes, neto, estatus]
+    const r=psLiqComercio[i];
+    document.getElementById("liqDetId").textContent=r[1];
+    document.getElementById("liqDetBadge").innerHTML=dispEstBadge(r[8]);
+    document.getElementById("liqDetFecha").textContent=r[0];
+    document.getElementById("liqDetComercio").textContent=r[2];
+    document.getElementById("liqDetTagLbl").textContent="Trx totales";
+    document.getElementById("liqDetTag").textContent=r[3];
+    document.getElementById("liqDetTag").style.fontFamily="inherit";
+    document.getElementById("liqDetTag").style.color="var(--text-strong)";
+    document.getElementById("liqDetCuentaLbl").textContent="Destinos";
+    document.getElementById("liqDetCuenta").textContent="Comercio + Punto Red";
+    document.getElementById("liqDetBruto").textContent=r[4];
+    document.getElementById("liqDetComision").textContent="− "+r[5];
+    document.getElementById("liqDetAjustes").textContent=r[6];
+    document.getElementById("liqDetNeto").textContent=r[7];
+    // Deposits: two rows — comercio portion + PS portion
+    const psRow=psLiqPS.find(p=>p[2]===r[2]&&p[0]===r[0]);
+    const acc=COM_ACCOUNTS[r[2]]||{cuenta:"••••0000",banco:"—"};
+    const psNeto=psRow?psRow[8]:"—";
+    const comNeto=psRow?fmtMXN(parseMXN(r[7])-parseMXN(psRow[8])):r[7];
+    const est=r[8];
+    document.getElementById("liqDetDepositos").innerHTML=`
+      <tr>
+        <td class="mono sub-2">6461 8000 00${acc.cuenta.replace("••••","")}</td>
+        <td>${acc.banco}</td><td>${r[2]}</td>
+        <td class="num" style="font-weight:600">${comNeto}</td>
+        <td>${dispEstBadge(est)}</td>
+      </tr>
+      <tr>
+        <td class="mono sub-2">6461 8000 003421</td>
+        <td>BBVA</td><td>Punto Red S.A. de C.V.</td>
+        <td class="num" style="font-weight:600">${psNeto}</td>
+        <td>${dispEstBadge(psRow?psRow[11]:est)}</td>
+      </tr>`;
+    // Transactions: ALL for this comercio regardless of destination
+    const trxRows=psTx.filter(t=>t[2]===r[2]);
+    document.getElementById("liqDetTrxLbl").textContent="Transacciones por liquidar — todas las destinaciones";
+    document.getElementById("liqDetTrx").innerHTML=(trxRows.length?trxRows:psTx.slice(0,3)).map(liqTrxRow).join("");
+  } else {
+    // r: [fecha, idLiq, comercio, tag, trx, bruto, comision, ajustes, neto, cuentaMask, banco, estatus]
+    const r=psLiqPS[i];
+    document.getElementById("liqDetId").textContent=r[1];
+    document.getElementById("liqDetBadge").innerHTML=dispEstBadge(r[11]);
+    document.getElementById("liqDetFecha").textContent=r[0];
+    document.getElementById("liqDetComercio").textContent=r[2];
+    document.getElementById("liqDetTagLbl").textContent="TAG";
+    document.getElementById("liqDetTag").textContent=r[3];
+    document.getElementById("liqDetTag").style.fontFamily="monospace";
+    document.getElementById("liqDetTag").style.color="var(--action-primary)";
+    document.getElementById("liqDetCuentaLbl").textContent="Cuenta destino";
+    document.getElementById("liqDetCuenta").innerHTML=`${r[10]} <span class="mono" style="font-size:11.5px">${r[9]}</span>`;
+    document.getElementById("liqDetBruto").textContent=r[5];
+    document.getElementById("liqDetComision").textContent="− "+r[6];
+    document.getElementById("liqDetAjustes").textContent=r[7];
+    document.getElementById("liqDetNeto").textContent=r[8];
+    // Deposits: one row to Punto Red
+    document.getElementById("liqDetDepositos").innerHTML=`<tr>
+      <td class="mono sub-2">6461 8000 003421</td>
+      <td>${r[10]}</td><td>Punto Red S.A. de C.V.</td>
+      <td class="num" style="font-weight:600">${r[8]}</td>
+      <td>${dispEstBadge(r[11])}</td></tr>`;
+    // Transactions: only PS-destined for this comercio
+    const trxRows=psTx.filter(t=>t[2]===r[2]&&t[8]==="Proveedor de servicios");
+    document.getElementById("liqDetTrxLbl").textContent="Transacciones por liquidar — destinadas a Punto Red";
+    document.getElementById("liqDetTrx").innerHTML=(trxRows.length?trxRows:psTx.filter(t=>t[8]==="Proveedor de servicios").slice(0,2)).map(liqTrxRow).join("");
+  }
   go("liq-detalle");
 }
 
-const liqRowHtml=(r,i,tab)=>`<tr style="cursor:pointer" onclick="openLiqDetalle('${tab}',${i})">
+// Comercios tab: sin TAG ni cuenta (estructura de 9 campos)
+const liqRowComercio=(r,i)=>`<tr style="cursor:pointer" onclick="openLiqDetalle('comercio',${i})">
+  <td class="mono sub-2">${r[0]}</td>
+  <td class="mono sub-2" style="color:var(--action-primary)">${r[1]}</td>
+  <td style="font-weight:500">${r[2]}</td>
+  <td class="num">${r[3]}</td>
+  <td class="num">${r[4]}</td>
+  <td class="num" style="color:var(--text-muted)">${r[5]}</td>
+  <td class="num" style="color:${r[6]!=="—"?"var(--warn-text)":"var(--text-faint)"}">${r[6]}</td>
+  <td class="num" style="font-weight:600;color:var(--text-strong)">${r[7]}</td>
+  <td>${dispEstBadge(r[8])}</td></tr>`;
+
+// Proveedor tab: con TAG y cuenta (estructura de 12 campos)
+const liqRowPS=(r,i)=>`<tr style="cursor:pointer" onclick="openLiqDetalle('proveedor',${i})">
   <td class="mono sub-2">${r[0]}</td>
   <td class="mono sub-2" style="color:var(--action-primary)">${r[1]}</td>
   <td style="font-weight:500">${r[2]}</td>
@@ -4385,8 +4555,8 @@ const liqRowHtml=(r,i,tab)=>`<tr style="cursor:pointer" onclick="openLiqDetalle(
   <td class="mono sub-2">${r[9]}</td>
   <td>${dispEstBadge(r[11])}</td></tr>`;
 
-document.getElementById("psLiqComercioBody").innerHTML=psLiqComercio.map((r,i)=>liqRowHtml(r,i,"comercio")).join("");
-document.getElementById("psLiqPSBody").innerHTML=psLiqPS.map((r,i)=>liqRowHtml(r,i,"proveedor")).join("");
+document.getElementById("psLiqComercioBody").innerHTML=psLiqComercio.map(liqRowComercio).join("");
+document.getElementById("psLiqPSBody").innerHTML=psLiqPS.map(liqRowPS).join("");
 
 /* Llaves y Aprovisionamiento */
 (function renderLlaves(){
@@ -4704,6 +4874,7 @@ const NAV={
       ["dashboard","Dashboard",`<path d="M3 3v18h18"/><rect x="7" y="10" width="3" height="7"/><rect x="12" y="6" width="3" height="11"/><rect x="17" y="13" width="3" height="4"/>`],
       ["dist-cartera","Mi Cartera",`<path d="M3 9l1-5h16l1 5"/><path d="M4 9v11h16V9"/><path d="M9 20v-6h6v6"/>`],
       ["comisiones","Comisiones",`<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5c0-1.1 1.1-1.8 2.5-1.8s2.5.7 2.5 1.8-1.1 1.6-2.5 1.9-2.5.8-2.5 2 1.1 1.8 2.5 1.8 2.5-.7 2.5-1.8"/><path d="M12 6v1.7M12 16.3V18"/>`],
+      ["estados-facturacion","Estados de cuenta y facturación",`<path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="M9 12h6M9 16h4"/>`],
       ["dist-pagos","Pagos y Facturación",`<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 14h5M8 17h3"/>`],
       ["dist-reportes","Reportes",`<path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><line x1="10" y1="9" x2="8" y2="9"/>`],
       ["perfil","Mi Perfil",`<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/>`],
@@ -4725,6 +4896,7 @@ const NAV={
 };
 const titles={
   dashboard:"Dashboard","dist-cartera":"Mi Cartera",comisiones:"Comisiones",
+  "estados-facturacion":["Estados de cuenta y","Facturación"],
   "dist-pagos":["Pagos y","Facturación"],"dist-reportes":"Reportes",perfil:"Mi Perfil",
   "ps-dashboard":"Dashboard","ps-comercios":"Mis Comercios",
   "ps-transacciones":"Transacciones",
@@ -4739,6 +4911,7 @@ const titles={
 const DL=t=>`<button class="btn btn-secondary"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m0 0l-4-4m4 4l4-4M5 21h14"/></svg>${t}</button>`;
 const actions={
   dashboard:"","dist-cartera":DL("Exportar"),comisiones:DL("Descargar"),
+  "estados-facturacion":"",
   "dist-pagos":"","dist-reportes":"",perfil:"",
   "ps-dashboard":"","ps-comercios":"",
   "ps-transacciones":"","ps-dispersiones":"","liq-detalle":"",
@@ -5740,6 +5913,124 @@ function addReportSchedule(){
 function removeReportSchedule(btn){
   btn.closest(".report-sched-row").remove();
 }
+
+/* ===== ESTADOS DE CUENTA Y FACTURACIÓN ===== */
+const EF_DATA=[
+  {id:1,comercio:"Comercio Alfa SA de CV",rfc:"CALF200101ABC",periodo:"Nov 2026",cierre:"30 nov 2026",liquidaciones:22,comisiones:18420.50,iva:2947.28,total:21367.78,estatus:"generado"},
+  {id:2,comercio:"Distribuidora Beta SRL",rfc:"DBSR190305XYZ",periodo:"Nov 2026",cierre:"30 nov 2026",liquidaciones:19,comisiones:9810.00,iva:1569.60,total:11379.60,estatus:"generado"},
+  {id:3,comercio:"Tiendas Gama SA de CV",rfc:"TGAM180612GHI",periodo:"Nov 2026",cierre:"30 nov 2026",liquidaciones:25,comisiones:24150.00,iva:3864.00,total:28014.00,estatus:"generado"},
+  {id:4,comercio:"Farmacia Delta SA de CV",rfc:"FDEL210903JKL",periodo:"Nov 2026",cierre:"30 nov 2026",liquidaciones:18,comisiones:8090.00,iva:1294.40,total:9384.40,estatus:"generado"},
+  {id:5,comercio:"Panadería Omega SC",rfc:"POME150820MNO",periodo:"Nov 2026",cierre:"Pendiente",liquidaciones:"—",comisiones:null,iva:null,total:null,estatus:"pendiente"},
+];
+const EF_DETALLE={
+  1:[
+    {fecha:"01 nov",folio:"LIQ-2026-1101",txns:142,volumen:82500,comision:825.00},
+    {fecha:"02 nov",folio:"LIQ-2026-1102",txns:118,volumen:67200,comision:672.00},
+    {fecha:"03 nov",folio:"LIQ-2026-1103",txns:135,volumen:78300,comision:783.00},
+    {fecha:"04 nov",folio:"LIQ-2026-1104",txns:160,volumen:94100,comision:941.00},
+    {fecha:"05 nov",folio:"LIQ-2026-1105",txns:109,volumen:62000,comision:620.00},
+    {fecha:"08 nov",folio:"LIQ-2026-1108",txns:174,volumen:101400,comision:1014.00},
+    {fecha:"09 nov",folio:"LIQ-2026-1109",txns:131,volumen:76200,comision:762.00},
+    {fecha:"10 nov",folio:"LIQ-2026-1110",txns:148,volumen:86500,comision:865.00},
+    {fecha:"11 nov",folio:"LIQ-2026-1111",txns:122,volumen:71100,comision:711.00},
+    {fecha:"12 nov",folio:"LIQ-2026-1112",txns:155,volumen:90300,comision:903.00},
+    {fecha:"15 nov",folio:"LIQ-2026-1115",txns:167,volumen:97400,comision:974.00},
+    {fecha:"16 nov",folio:"LIQ-2026-1116",txns:139,volumen:81000,comision:810.00},
+    {fecha:"17 nov",folio:"LIQ-2026-1117",txns:128,volumen:74600,comision:746.00},
+    {fecha:"18 nov",folio:"LIQ-2026-1118",txns:146,volumen:85000,comision:850.00},
+    {fecha:"19 nov",folio:"LIQ-2026-1119",txns:112,volumen:65200,comision:652.00},
+    {fecha:"22 nov",folio:"LIQ-2026-1122",txns:181,volumen:105500,comision:1055.00},
+    {fecha:"23 nov",folio:"LIQ-2026-1123",txns:143,volumen:83300,comision:833.00},
+    {fecha:"24 nov",folio:"LIQ-2026-1124",txns:136,volumen:79200,comision:792.00},
+    {fecha:"25 nov",folio:"LIQ-2026-1125",txns:119,volumen:69400,comision:694.00},
+    {fecha:"26 nov",folio:"LIQ-2026-1126",txns:154,volumen:89700,comision:897.00},
+    {fecha:"29 nov",folio:"LIQ-2026-1129",txns:162,volumen:94400,comision:944.00},
+    {fecha:"30 nov",folio:"LIQ-2026-1130",txns:171,volumen:99650,comision:996.50},
+  ],
+};
+function mxn(n){return n==null?"—":"$"+n.toLocaleString("es-MX",{minimumFractionDigits:2,maximumFractionDigits:2});}
+function renderEfBody(){
+  document.getElementById("efBody").innerHTML=EF_DATA.map(r=>{
+    const badge=r.estatus==="generado"
+      ?`<span class="badge b-ok"><span class="bd"></span>Generado</span>`
+      :`<span class="badge b-warn"><span class="bd"></span>Pendiente</span>`;
+    const acciones=r.estatus==="generado"
+      ?`<div style="display:flex;gap:5px;flex-wrap:wrap">
+          <button class="btn btn-secondary btn-sm" onclick="openEfDrawer(${r.id})">Ver detalle</button>
+          <button class="btn btn-secondary btn-sm" title="Descargar estado de cuenta PDF">EC PDF</button>
+          <button class="btn btn-secondary btn-sm" title="Descargar factura PDF">Fact. PDF</button>
+          <button class="btn btn-secondary btn-sm" title="Descargar factura XML">Fact. XML</button>
+        </div>`
+      :`<span style="font-size:12px;color:var(--text-faint)">Cierre pendiente</span>`;
+    return`<tr>
+      <td style="font-weight:500;color:var(--text-strong)">${r.comercio}</td>
+      <td class="num" style="font-size:12px;color:var(--text-muted)">${r.rfc}</td>
+      <td>${r.periodo}</td>
+      <td style="color:var(--text-muted);font-size:13px">${r.cierre}</td>
+      <td class="num">${typeof r.liquidaciones==="number"?r.liquidaciones:"—"}</td>
+      <td class="num" style="font-weight:500">${mxn(r.comisiones)}</td>
+      <td class="num">${mxn(r.iva)}</td>
+      <td class="num" style="font-weight:600">${mxn(r.total)}</td>
+      <td>${badge}</td>
+      <td>${acciones}</td>
+    </tr>`;
+  }).join("");
+}
+function openEfDrawer(id){
+  const r=EF_DATA.find(x=>x.id===id);
+  if(!r)return;
+  document.getElementById("efDrawerTitle").textContent=r.comercio;
+  document.getElementById("efDrawerSub").textContent=`Estado de cuenta · ${r.periodo} · RFC: ${r.rfc}`;
+  const detalle=EF_DETALLE[id]||[];
+  const rows=detalle.map(d=>`<tr>
+    <td>${d.fecha}</td>
+    <td class="num" style="font-size:12px;color:var(--text-muted)">${d.folio}</td>
+    <td class="num">${d.txns}</td>
+    <td class="num">${mxn(d.volumen)}</td>
+    <td class="num" style="font-weight:500;color:var(--text-strong)">${mxn(d.comision)}</td>
+  </tr>`).join("");
+  document.getElementById("efDrawerBody").innerHTML=`
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-bottom:20px">
+      <div style="background:var(--bg-subtle);border-radius:10px;padding:14px 16px">
+        <div style="font-size:12px;color:var(--text-muted);margin-bottom:4px">Comisiones retenidas</div>
+        <div style="font-size:18px;font-weight:600;color:var(--text-strong)">${mxn(r.comisiones)}</div>
+      </div>
+      <div style="background:var(--bg-subtle);border-radius:10px;padding:14px 16px">
+        <div style="font-size:12px;color:var(--text-muted);margin-bottom:4px">IVA (16%)</div>
+        <div style="font-size:18px;font-weight:600;color:var(--text-strong)">${mxn(r.iva)}</div>
+      </div>
+      <div style="background:var(--info-bg);border-radius:10px;padding:14px 16px">
+        <div style="font-size:12px;color:var(--info-text);margin-bottom:4px">Total a facturar</div>
+        <div style="font-size:18px;font-weight:700;color:var(--info-text)">${mxn(r.total)}</div>
+      </div>
+    </div>
+    <div style="display:flex;gap:8px;margin-bottom:18px">
+      <button class="btn btn-secondary btn-sm">Descargar EC PDF</button>
+      <button class="btn btn-secondary btn-sm">Descargar Factura PDF</button>
+      <button class="btn btn-secondary btn-sm">Descargar Factura XML</button>
+    </div>
+    <div style="font-size:13px;font-weight:600;color:var(--text-strong);margin-bottom:8px">Liquidaciones del mes (${r.liquidaciones})</div>
+    <div class="tbl-scroll"><table>
+      <thead><tr>
+        <th>Fecha</th><th>Folio de liquidación</th><th style="text-align:right">Transacciones</th>
+        <th style="text-align:right">Volumen liquidado</th><th style="text-align:right">Comisión retenida</th>
+      </tr></thead>
+      <tbody>${rows}</tbody>
+      <tfoot><tr style="border-top:2px solid var(--border-strong)">
+        <td colspan="4" style="text-align:right;font-weight:600;padding-top:10px">Total comisiones</td>
+        <td class="num" style="font-weight:700;color:var(--text-strong);padding-top:10px">${mxn(r.comisiones)}</td>
+      </tr></tfoot>
+    </table></div>
+    <p style="margin-top:14px;font-size:12px;color:var(--text-faint)">El total del estado de cuenta coincide con el importe de la factura. Generado automáticamente al cierre del mes.</p>
+  `;
+  document.getElementById("efDrawerOverlay").classList.add("on");
+  document.getElementById("efDrawer").classList.add("on");
+}
+function closeEfDrawer(){
+  document.getElementById("efDrawerOverlay").classList.remove("on");
+  document.getElementById("efDrawer").classList.remove("on");
+}
+(function initEf(){renderEfBody();})();
 </script>
 
 <!-- ============ MSG-07: Sesión expirada ============ -->
