@@ -2382,7 +2382,7 @@ body.dark-mode .velpay-form-input,body.dark-mode .velpay-form-select{background:
           </span>
         </div>
         <div class="card tbl-card"><div class="tbl-scroll"><table>
-          <thead><tr><th>ID transacción</th><th>Fecha transacción</th><th>Tipo de movimiento</th><th>N° operación</th><th>Comercio</th><th>Marca</th><th>Tarjeta</th><th>Tipo</th><th>Tipo auth</th><th style="text-align:right">Monto total</th><th>Estatus</th><th></th></tr></thead>
+          <thead><tr><th>ID transacción</th><th>Fecha transacción</th><th>Tipo de movimiento</th><th>N° operación</th><th>TAG</th><th>Comercio</th><th>Marca</th><th>Tarjeta</th><th>Tipo</th><th>Tipo auth</th><th style="text-align:right">Monto total</th><th>Estatus</th><th></th></tr></thead>
           <tbody id="psTxBody"></tbody>
         </table></div>
         <div class="tbl-foot">
@@ -5068,6 +5068,7 @@ $("#psTxBody").innerHTML=psTx.map(r=>`<tr>
   <td class="mono" style="font-size:12px">${r[0]}</td>
   <td>${txMovBadge(r[9])}</td>
   <td class="mono sub-2">${r[1]}</td>
+  <td class="mono sub-2">${r[4]}</td>
   <td style="font-weight:500">${r[2]}</td>
   <td>${txMarcaChip(r[11])}</td>
   <td class="mono sub-2">${r[12]}</td>
