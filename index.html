@@ -1775,11 +1775,25 @@ body.dark-mode .velpay-form-input,body.dark-mode .velpay-form-select{background:
         <!-- Pestaña: Comercios activos -->
         <div class="sec-panel" id="stab-ps-com-activos">
           <div class="velpay-module-options">
-            <div class="velpay-search-bar"><div class="search-bar"><svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4-4"/></svg><input class="search-input" placeholder="Busca por nombre, RFC o ID de comercio"></div></div>
+            <div class="velpay-search-bar"><div class="search-bar"><svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4-4"/></svg><input class="search-input" id="psComerciosSearch" oninput="filterPsComercios()" placeholder="Busca por nombre, razón social, RFC o ID"></div></div>
+            <span class="velpay-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 9h18M8 3v4M16 3v4"/></svg>
+              <select id="psComerciosPeriodo" onchange="filterPsComercios()" aria-label="Período de vinculación">
+                <option value="">Todos los periodos</option>
+                <option>2026 — Q1</option>
+                <option>2026 — Q2</option>
+                <option>2026 — Q3</option>
+                <option>2025</option>
+              </select></span>
+            <span class="velpay-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 3H2l8 9.46V19l4 2v-8.54L22 3z"/></svg>
+              <select id="psComerciosEstatus" onchange="filterPsComercios()" aria-label="Estatus operativo">
+                <option value="">Todos los estatus</option>
+                <option>Activo</option>
+                <option>Sin actividad</option>
+              </select></span>
             <button class="secondary-button-outline"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m0 0l-4-4m4 4l4-4M5 21h14"/></svg>Exportar</button>
           </div>
           <div class="card tbl-card"><div class="tbl-scroll"><table>
-            <thead><tr><th>Comercio · Razón social</th><th>RFC</th><th>Tipo de persona</th><th>Fecha de vinculación</th><th>Estatus operativo</th><th>Sucursales</th><th>Última actividad</th><th>Volumen conciliado</th></tr></thead>
+            <thead><tr><th>Comercio</th><th>Razón social</th><th>RFC</th><th>ID comercio</th><th>Tipo de persona</th><th>Fecha de vinculación</th><th>Estatus</th><th>Contacto comercial</th><th>Última actividad</th></tr></thead>
             <tbody id="psComerciosBody"></tbody>
           </table></div></div>
         </div>
@@ -3754,12 +3768,12 @@ window.addEventListener("message", e => {
   }
 });
 
-// psComercios: [nombre, RFC, tipoPers, fechaVinc, estOper, sucursales, ultimaAct, volConciliado]
+// psComercios: [nombre, razonSocial, RFC, tipoPers, idComercio, fechaVinc, estOper, ultimaAct, contactoNombre, contactoEmail]
 const psComercios=[
-  ["Refaccionaria El Motor","REM160812H33","Moral",                   "12/mar/2026","Activo",        3,"15/sep/2026","$151,200"],
-  ["Servicios TecnoRed",    "STE190322Q45","Moral",                   "28/feb/2026","Activo",        2,"15/sep/2026","$328,540"],
-  ["Autopartes del Norte",  "APN200714K12","Física con act. emp.",    "15/abr/2026","Activo",        4,"14/sep/2026","$103,400"],
-  ["Taller Mecánico Díaz",  "TMD180529R08","Física con act. emp.",    "03/may/2026","Sin actividad", 1,"01/ago/2026","$48,200"],
+  ["Refaccionaria El Motor","Refaccionaria El Motor S.A. de C.V.",  "REM160812H33","Moral",               "COM-10024","12/mar/2026","Activo",        "15/sep/2026","Luis García",     "luis@refacnorte.mx"],
+  ["Servicios TecnoRed",    "Servicios TecnoRed S.A. de C.V.",       "STE190322Q45","Moral",               "COM-10031","28/feb/2026","Activo",        "15/sep/2026","Ana Ruiz",        "contacto@tecnored.mx"],
+  ["Autopartes del Norte",  "Autopartes del Norte SAPI de CV",        "APN200714K12","Física con act. emp.","COM-10047","15/abr/2026","Activo",        "14/sep/2026","Pedro Nava",      "pnava@autonorte.mx"],
+  ["Taller Mecánico Díaz",  "Carlos Díaz Hernández",                  "TMD180529R08","Física con act. emp.","COM-10052","03/may/2026","Sin actividad", "01/ago/2026","Carlos Díaz",     "taller.diaz@mail.com"],
 ];
 // Transacciones diarias por comercio (demo)
 const psTxDiarias={
@@ -4107,15 +4121,31 @@ function maskPub(k){return k.slice(0,16)+"…";}
 /* Mis Comercios */
 const estBadge=e=>badge(e,e==="Activo"?"b-ok":e==="Sin actividad"?"b-neutral":e==="Invitado"?"b-warn":"b-err");
 const psEstOpBadge=e=>e==="Activo"?badge("Activo","b-ok"):badge("Sin actividad","b-neutral");
-$("#psComerciosBody").innerHTML=psComercios.map((r,i)=>`<tr style="cursor:pointer" onclick="openPsComercioDetalle(${i})">
-  <td><b style="color:var(--text-strong)">${r[0]}</b></td>
-  <td class="mono sub-2">${r[1]}</td>
-  <td style="font-size:12px">${r[2]}</td>
-  <td class="mono sub-2">${r[3]}</td>
-  <td>${psEstOpBadge(r[4])}</td>
-  <td class="num">${r[5]}</td>
-  <td class="mono sub-2">${r[6]}</td>
-  <td class="num" style="color:var(--ok-text);font-weight:500">${r[7]}</td></tr>`).join("");
+function renderPsComercios(rows){
+  document.getElementById("psComerciosBody").innerHTML=rows.map((r,i)=>`<tr style="cursor:pointer" onclick="openPsComercioDetalle(${psComercios.indexOf(r)})">
+    <td><b style="color:var(--text-strong)">${r[0]}</b></td>
+    <td style="font-size:12px;color:#6B7280">${r[1]}</td>
+    <td class="mono sub-2">${r[2]}</td>
+    <td class="mono sub-2" style="color:var(--action-primary)">${r[4]}</td>
+    <td style="font-size:12px">${r[3]}</td>
+    <td class="mono sub-2">${r[5]}</td>
+    <td>${psEstOpBadge(r[6])}</td>
+    <td><div style="font-size:12.5px;line-height:1.4"><div style="font-weight:500;color:#374151">${r[8]}</div><div style="color:#9CA3AF;font-size:11.5px">${r[9]}</div></div></td>
+    <td class="mono sub-2">${r[7]}</td></tr>`).join("");
+}
+renderPsComercios(psComercios);
+function filterPsComercios(){
+  const q=(document.getElementById("psComerciosSearch").value||"").toLowerCase();
+  const per=(document.getElementById("psComerciosPeriodo").value||"").toLowerCase();
+  const est=(document.getElementById("psComerciosEstatus").value||"").toLowerCase();
+  const filtered=psComercios.filter(r=>{
+    const matchQ=!q||[r[0],r[1],r[2],r[4]].some(v=>v.toLowerCase().includes(q));
+    const matchEst=!est||r[6].toLowerCase()===est;
+    const matchPer=!per||r[5].toLowerCase().includes(per.replace(" — ","").replace("q","t").replace("t1","mar").replace("t2","jun").replace("t3","sep")||per);
+    return matchQ&&matchEst;
+  });
+  renderPsComercios(filtered);
+}
 
 /* Dispersiones / Liquidación */
 const dispEstBadge=e=>{const m={
@@ -4470,7 +4500,7 @@ const DL=t=>`<button class="btn btn-secondary"><svg viewBox="0 0 24 24" fill="no
 const actions={
   dashboard:"","dist-cartera":DL("Exportar"),comisiones:DL("Descargar"),
   "dist-pagos":"","dist-reportes":"",perfil:"",
-  "ps-dashboard":"","ps-comercios":DL("Descargar"),
+  "ps-dashboard":"","ps-comercios":"",
   "ps-transacciones":"","ps-dispersiones":DL("Descargar"),
   "ps-comisiones":DL("Descargar"),"ps-llaves":"","ps-usuarios":"",
   "ps-reportes":"","ps-avisos":"","ps-perfil":"",
