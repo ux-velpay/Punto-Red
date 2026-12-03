@@ -877,33 +877,34 @@ body.dark-mode tbody tr:hover td{background:#2A2A2A}
 /* ── Module options row ── */
 .velpay-module-options{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:16px}
 @media(max-width:991.98px){.velpay-module-options{gap:6px}.velpay-search-bar{flex-basis:100%}}
-/* ── Tx icon buttons + tooltip ── */
-.tx-icon-btn{position:relative;display:inline-flex;align-items:center;gap:5px;padding:7px 10px;border:1.5px solid var(--border);border-radius:9px;background:#fff;cursor:pointer;font-size:12.5px;font-family:inherit;color:#374151;transition:border-color .15s,background .15s;white-space:nowrap;flex-shrink:0}
-.tx-icon-btn:hover{border-color:#C4B5FD;background:#faf8ff}
-.tx-icon-btn svg{width:15px;height:15px;flex-shrink:0;stroke:#6B7280;transition:stroke .15s}
-.tx-icon-btn:hover svg{stroke:var(--action-primary)}
-.tx-icon-btn[data-tip]::after{content:attr(data-tip);position:absolute;top:calc(100% + 7px);left:50%;transform:translateX(-50%) scale(.9);opacity:0;background:#111827;color:#fff;font-size:11.5px;font-weight:500;padding:4px 9px;border-radius:6px;white-space:nowrap;pointer-events:none;z-index:200;transition:opacity .12s,transform .12s}
-.tx-icon-btn[data-tip]:hover::after{opacity:1;transform:translateX(-50%) scale(1)}
-
 /* ── Search bar ── */
 .velpay-search-bar{flex:1 1 0%;min-width:0}
 .search-bar{position:relative;display:flex;align-items:center}
-.search-icon{position:absolute;z-index:2;margin-left:14px;width:16px;height:16px;opacity:.4;flex-shrink:0}
+.search-icon{position:absolute;z-index:2;left:14px;top:11px;width:16px;height:16px;opacity:.4;flex-shrink:0}
 .search-input{width:100%;height:38px;padding:0 16px 0 40px;border:1px solid #E5E7EB;border-radius:10px;background:#fff;color:#374151;font-family:"Work Sans",sans-serif;font-size:14px;line-height:21px;outline:none;transition:border-color .15s,box-shadow .15s}
 .search-input::placeholder{color:#9CA3AF;font-size:14px}
 .search-input:focus{border-color:#C4B5FD;box-shadow:0 0 0 3px rgba(117,75,241,.08)}
+.search-total-items{position:absolute;right:15px;top:8.5px;color:#2D006D;font-family:"Work Sans",sans-serif;font-size:14px;line-height:21px;pointer-events:none;white-space:nowrap}
 
 /* ── Chips ── */
 .velpay-chip{display:inline-flex;align-items:center;justify-content:center;height:38px;padding:8px 12px;border:none;border-radius:10px;box-shadow:inset 0 0 0 1px #D0D5DD;background:#fff;color:#9B9A9B;font-family:"Work Sans",sans-serif;font-size:14px;line-height:24px;white-space:nowrap;cursor:pointer;transition:background-color .2s ease-in-out,box-shadow .2s ease-in-out}
-.velpay-chip svg{width:16px;height:16px;flex-shrink:0}
-.velpay-chip span{margin-left:8px}
+.velpay-chip svg{width:20px;height:20px;flex-shrink:0}
+.velpay-chip span{margin-left:8px;color:#9B9A9B}
 .velpay-chip:hover{background:#F9FAFB}
 .velpay-chip select{border:none;background:transparent;font-family:"Work Sans",sans-serif;font-size:14px;color:#374151;font-weight:500;outline:none;cursor:pointer;margin-left:8px}
+/* Chip solo-icono: Columnas */
+.velpay-chip--cols{width:44px;padding:8px}
+/* Chip solo-icono: Filtros */
+.velpay-chip--filt{width:48px;padding:8px 15px 8px 13px}
+/* Tooltip en chips */
+.velpay-chip[data-tip]{position:relative}
+.velpay-chip[data-tip]::after{content:attr(data-tip);position:absolute;top:calc(100% + 7px);left:50%;transform:translateX(-50%) scale(.9);opacity:0;background:#111827;color:#fff;font-size:12px;font-weight:500;padding:4px 9px;border-radius:6px;white-space:nowrap;pointer-events:none;z-index:200;transition:opacity .12s,transform .12s}
+.velpay-chip[data-tip]:hover::after{opacity:1;transform:translateX(-50%) scale(1)}
 
 /* ── Secondary outline button ── */
-.secondary-button-outline{display:inline-flex;align-items:center;gap:7px;height:38px;min-width:110px;padding:9px 18px;border:1px solid #D0D5DD;border-radius:8px;background:#fff;color:#374151;box-shadow:0 1px 2px rgba(16,24,40,.05);font-family:"Work Sans",sans-serif;font-size:14px;font-weight:500;letter-spacing:-0.32px;white-space:nowrap;cursor:pointer;transition:background-color .2s ease-in-out,box-shadow .2s ease-in-out}
+.secondary-button-outline{display:inline-flex;align-items:center;gap:7px;height:42px;min-width:110px;padding:9px 18px;border:1px solid #D0D5DD;border-radius:8px;background:#fff;color:#374151;box-shadow:0 1px 2px rgba(16,24,40,.05);font-family:"Work Sans",sans-serif;font-size:14px;font-weight:500;letter-spacing:-0.32px;white-space:nowrap;cursor:pointer;transition:background-color .2s ease-in-out,box-shadow .2s ease-in-out}
 .secondary-button-outline:hover{background:#F9FAFB;box-shadow:none}
-.secondary-button-outline svg{width:16px;height:16px;flex-shrink:0}
+.secondary-button-outline svg{width:15px;height:15px;flex-shrink:0}
 
 /* ── Form labels, inputs, selects ── */
 .velpay-form-label{display:block;margin:5px;font-family:"Work Sans",sans-serif;font-size:14px;font-weight:400;color:#424242;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -1384,28 +1385,6 @@ body.dark-mode .velpay-form-input,body.dark-mode .velpay-form-select{background:
       <!-- ===== ESTADOS DE CUENTA Y FACTURACIÓN ===== -->
       <section class="view" id="view-estados-facturacion">
 
-        <!-- Filtros -->
-        <div class="velpay-module-options">
-          <span class="velpay-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 9h18M8 3v4M16 3v4"/></svg>
-            <select id="efPeriodo" aria-label="Periodo">
-              <option>Noviembre 2026</option>
-              <option>Octubre 2026</option>
-              <option>Septiembre 2026</option>
-              <option>Agosto 2026</option>
-            </select></span>
-          <span class="velpay-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l1-5h16l1 5"/><path d="M4 9v11h16V9"/><path d="M9 20v-6h6v6"/></svg>
-            <select id="efComercio" aria-label="Comercio">
-              <option value="">Todos los comercios</option>
-              <option>Refaccionaria El Motor</option>
-              <option>Servicios TecnoRed</option>
-              <option>Autopartes del Norte</option>
-              <option>Taller Mecánico Díaz</option>
-              <option>Panadería Omega SC</option>
-            </select></span>
-          <span style="flex:1"></span>
-          <button class="secondary-button-outline"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m0 0l-4-4m4 4l4-4M5 21h14"/></svg>Exportar</button>
-        </div>
-
         <!-- KPIs -->
         <div class="kpi-grid" style="grid-template-columns:repeat(4,1fr);margin-bottom:20px">
           <div class="card kpi">
@@ -1434,7 +1413,28 @@ body.dark-mode .velpay-form-input,body.dark-mode .velpay-form-select{background:
           </div>
         </div>
 
-        <!-- Tabla principal -->
+        <!-- Filtros + tabla -->
+        <div class="velpay-module-options">
+          <span class="velpay-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 9h18M8 3v4M16 3v4"/></svg>
+            <select id="efPeriodo" aria-label="Periodo">
+              <option>Noviembre 2026</option>
+              <option>Octubre 2026</option>
+              <option>Septiembre 2026</option>
+              <option>Agosto 2026</option>
+            </select></span>
+          <span class="velpay-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l1-5h16l1 5"/><path d="M4 9v11h16V9"/><path d="M9 20v-6h6v6"/></svg>
+            <select id="efComercio" aria-label="Comercio">
+              <option value="">Todos los comercios</option>
+              <option>Refaccionaria El Motor</option>
+              <option>Servicios TecnoRed</option>
+              <option>Autopartes del Norte</option>
+              <option>Taller Mecánico Díaz</option>
+              <option>Panadería Omega SC</option>
+            </select></span>
+          <span style="flex:1"></span>
+          <button class="secondary-button-outline"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m0 0l-4-4m4 4l4-4M5 21h14"/></svg>Exportar</button>
+        </div>
+
         <div class="card tbl-card">
           <div class="tbl-scroll"><table>
             <thead><tr>
@@ -2225,18 +2225,18 @@ body.dark-mode .velpay-form-input,body.dark-mode .velpay-form-select{background:
         <div class="velpay-module-options" style="gap:10px">
           <!-- Buscador con contador interno -->
           <div class="velpay-search-bar" style="flex:1;min-width:200px">
-            <div class="search-bar" style="position:relative">
+            <div class="search-bar">
               <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4-4"/></svg>
-              <input class="search-input" placeholder="Busca por sucursal, tarjeta, ID transacción" style="padding-right:168px">
-              <span style="position:absolute;right:14px;top:50%;transform:translateY(-50%);font-size:12.5px;font-weight:600;color:var(--action-primary);pointer-events:none;white-space:nowrap">Mostrando 6 resultados</span>
+              <input class="search-input" placeholder="Busca por sucursal, tarjeta, ID transacción" style="padding-right:180px">
+              <span class="search-total-items">Mostrando 6 resultados</span>
             </div>
           </div>
           <!-- Separador -->
           <div style="width:1px;height:22px;background:var(--border);flex-shrink:0;margin:0 2px"></div>
           <!-- Comercio (select) -->
-          <span class="velpay-chip" style="flex-shrink:0">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:14px;height:14px;flex-shrink:0"><path d="M3 9l1-5h16l1 5"/><path d="M4 9v11h16V9"/><path d="M9 20v-6h6v6"/></svg>
-            <select aria-label="Comercio" style="border:none;background:transparent;font:inherit;font-size:12.5px;color:var(--text-body);cursor:pointer;outline:none">
+          <span class="velpay-chip">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l1-5h16l1 5"/><path d="M4 9v11h16V9"/><path d="M9 20v-6h6v6"/></svg>
+            <select aria-label="Comercio">
               <option>Todos los comercios</option>
               <option>Refaccionaria El Motor</option>
               <option>Servicios TecnoRed</option>
@@ -2245,18 +2245,18 @@ body.dark-mode .velpay-form-input,body.dark-mode .velpay-form-select{background:
             </select>
           </span>
           <!-- Periodo -->
-          <button class="tx-icon-btn" data-tip="Período">
+          <span class="velpay-chip" data-tip="Período">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M3 10h18M8 2v4M16 2v4"/></svg>
-            <span style="font-size:12px;color:#374151">Hoy</span>
-          </button>
+            <span>Hoy</span>
+          </span>
           <!-- Columnas -->
-          <button class="tx-icon-btn" data-tip="Columnas">
+          <span class="velpay-chip velpay-chip--cols" data-tip="Columnas">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="18" rx="1"/><rect x="14" y="3" width="7" height="18" rx="1"/></svg>
-          </button>
+          </span>
           <!-- Filtros -->
-          <button class="tx-icon-btn" data-tip="Filtros">
+          <span class="velpay-chip velpay-chip--filt" data-tip="Filtros">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="4" y1="6" x2="20" y2="6"/><line x1="7" y1="12" x2="17" y2="12"/><line x1="10" y1="18" x2="14" y2="18"/></svg>
-          </button>
+          </span>
         </div>
         <div class="card tbl-card"><div class="tbl-scroll"><table>
           <thead><tr><th>Tipo de movimiento</th><th>Fecha transacción</th><th>ID transacción</th><th>N° operación</th><th>Comercio</th><th>Marca</th><th>Tarjeta</th><th>Tipo</th><th>Alcance</th><th>Tipo auth</th><th style="text-align:right">Monto total</th><th>Estatus</th><th></th></tr></thead>
