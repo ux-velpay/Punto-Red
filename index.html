@@ -877,6 +877,13 @@ body.dark-mode tbody tr:hover td{background:#2A2A2A}
 /* ── Module options row ── */
 .velpay-module-options{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:16px}
 @media(max-width:991.98px){.velpay-module-options{gap:6px}.velpay-search-bar{flex-basis:100%}}
+/* ── Tx icon buttons + tooltip ── */
+.tx-icon-btn{position:relative;display:inline-flex;align-items:center;gap:5px;padding:7px 10px;border:1.5px solid var(--border);border-radius:9px;background:#fff;cursor:pointer;font-size:12.5px;font-family:inherit;color:#374151;transition:border-color .15s,background .15s;white-space:nowrap;flex-shrink:0}
+.tx-icon-btn:hover{border-color:#C4B5FD;background:#faf8ff}
+.tx-icon-btn svg{width:15px;height:15px;flex-shrink:0;stroke:#6B7280;transition:stroke .15s}
+.tx-icon-btn:hover svg{stroke:var(--action-primary)}
+.tx-icon-btn[data-tip]::after{content:attr(data-tip);position:absolute;top:calc(100% + 7px);left:50%;transform:translateX(-50%) scale(.9);opacity:0;background:#111827;color:#fff;font-size:11.5px;font-weight:500;padding:4px 9px;border-radius:6px;white-space:nowrap;pointer-events:none;z-index:200;transition:opacity .12s,transform .12s}
+.tx-icon-btn[data-tip]:hover::after{opacity:1;transform:translateX(-50%) scale(1)}
 
 /* ── Search bar ── */
 .velpay-search-bar{flex:1 1 0%;min-width:0}
@@ -2230,13 +2237,35 @@ body.dark-mode .velpay-form-input,body.dark-mode .velpay-form-select{background:
 
       <!-- ===== PS · TRANSACCIONES ===== -->
       <section class="view" id="view-ps-transacciones">
-        <div class="velpay-module-options">
-          <div class="velpay-search-bar"><div class="search-bar"><svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4-4"/></svg><input class="search-input" placeholder="Busca por comercio o n° de operación"></div></div>
-          <span class="velpay-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l1-5h16l1 5"/><path d="M4 9v11h16V9"/><path d="M9 20v-6h6v6"/></svg>
-            <select aria-label="Comercio"><option>Todos los comercios</option><option>Refaccionaria El Motor</option><option>Servicios TecnoRed</option><option>Autopartes del Norte</option><option>Taller Mecánico Díaz</option></select></span>
-          <span class="velpay-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M3 10h18M8 2v4M16 2v4"/></svg> 01/07/26 – 31/07/26</span>
-          <span class="velpay-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 4h18l-7 8v6l-4 2v-8z"/></svg> Filtros</span>
-          <button class="secondary-button-outline"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m0 0l-4-4m4 4l4-4M5 21h14"/></svg>Exportar Excel</button>
+        <div class="velpay-module-options" style="gap:10px">
+          <!-- Buscador principal -->
+          <div class="velpay-search-bar" style="flex:1;min-width:200px">
+            <div class="search-bar">
+              <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4-4"/></svg>
+              <input class="search-input" placeholder="Busca por sucursal, tarjeta, ID transacción">
+            </div>
+          </div>
+          <!-- Conteo de resultados -->
+          <span style="font-size:13px;font-weight:600;color:var(--action-primary);white-space:nowrap;flex-shrink:0">Mostrando 6 resultados</span>
+          <!-- Separador -->
+          <div style="width:1px;height:22px;background:var(--border);flex-shrink:0;margin:0 2px"></div>
+          <!-- Periodo -->
+          <button class="tx-icon-btn" data-tip="Período">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M3 10h18M8 2v4M16 2v4"/></svg>
+            <span style="font-size:12px;color:#374151">Hoy</span>
+          </button>
+          <!-- Comercio -->
+          <button class="tx-icon-btn" data-tip="Comercio">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l1-5h16l1 5"/><path d="M4 9v11h16V9"/><path d="M9 20v-6h6v6"/></svg>
+          </button>
+          <!-- Columnas -->
+          <button class="tx-icon-btn" data-tip="Columnas">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="18" rx="1"/><rect x="14" y="3" width="7" height="18" rx="1"/></svg>
+          </button>
+          <!-- Filtros -->
+          <button class="tx-icon-btn" data-tip="Filtros">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="4" y1="6" x2="20" y2="6"/><line x1="7" y1="12" x2="17" y2="12"/><line x1="10" y1="18" x2="14" y2="18"/></svg>
+          </button>
         </div>
         <div class="card tbl-card"><div class="tbl-scroll"><table>
           <thead><tr><th>Tipo de movimiento</th><th>Fecha transacción</th><th>ID transacción</th><th>N° operación</th><th>Comercio</th><th>Marca</th><th>Tarjeta</th><th>Tipo</th><th>Alcance</th><th>Tipo auth</th><th style="text-align:right">Monto total</th><th>Estatus</th><th></th></tr></thead>
@@ -4914,7 +4943,7 @@ const actions={
   "estados-facturacion":"",
   "dist-pagos":"","dist-reportes":"",perfil:"",
   "ps-dashboard":"","ps-comercios":"",
-  "ps-transacciones":"","ps-dispersiones":"","liq-detalle":"",
+  "ps-transacciones":DL("Exportar Excel"),"ps-dispersiones":"","liq-detalle":"",
   "ps-comisiones":DL("Descargar"),"ps-llaves":"","ps-usuarios":"",
   "ps-reportes":"","ps-avisos":"","ps-perfil":"",
   conciliacion:`<button class="btn btn-primary" onclick="openNuevaConciliacion()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:16px;height:16px"><path d="M12 16V4m0 0L7 9m5-5l5 5"/><path d="M4 17v2a1 1 0 001 1h14a1 1 0 001-1v-2"/></svg>Cargar archivo</button>`,
