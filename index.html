@@ -1860,7 +1860,7 @@ body.dark-mode .velpay-form-input,body.dark-mode .velpay-form-select{background:
         </div>
         <div class="card tbl-card" style="margin-bottom:16px">
           <div class="tbl-scroll"><table>
-            <thead><tr><th>Comercio</th><th>Sucursales</th><th>Terminales activas</th><th>Aprovisionamiento</th><th>Último uso llave</th><th></th></tr></thead>
+            <thead><tr><th>Comercio</th><th>Terminales activas</th><th>Aprovisionamiento</th><th>Último uso llave</th><th></th></tr></thead>
             <tbody id="psLlavesBody"></tbody>
           </table></div>
         </div>
@@ -4175,10 +4175,16 @@ document.getElementById("psDispBody").innerHTML=psDispersiones.map(r=>`<tr>
   const aprovBadge=e=>badge(e,e==="Aprovisionado"?"b-ok":"b-warn");
   tbody.innerHTML=psLlaves.map((r,i)=>`<tr>
     <td><b style="color:var(--text-strong)">${r[0]}</b><div class="sub-2 mono">${r[1]}</div></td>
-    <td class="num">${r[2]}</td><td class="num">${r[3]}</td>
+    <td class="num">${r[3]}</td>
     <td>${aprovBadge(r[4])}</td>
     <td class="mono sub-2">${r[9]}</td>
-    <td><button class="btn btn-ghost btn-sm" onclick="openLlavesModal(${i})">Ver llaves</button></td></tr>`).join("");
+    <td style="white-space:nowrap">
+      <button class="btn btn-ghost btn-sm" style="gap:5px;margin-right:4px" onclick="event.stopPropagation();openQR('${r[0].replace(/'/g,"\\'")}','${r[1]}')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:13px;height:13px;flex-shrink:0"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3M21 14v7h-7"/></svg>
+        Ver QR
+      </button>
+      <button class="btn btn-ghost btn-sm" onclick="openLlavesModal(${i})">Ver llaves</button>
+    </td></tr>`).join("");
 })();
 function openLlavesModal(i){
   const r=psLlaves[i];
