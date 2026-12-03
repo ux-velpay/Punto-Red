@@ -787,7 +787,7 @@ body.dark-mode tbody tr:hover td{background:#2A2A2A}
 .wsp-doc-cat{margin-bottom:0}
 .wsp-doc-cat-title{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.8px;color:#9CA3AF;margin-bottom:10px}
 .wsp-doc-item{display:flex;align-items:center;gap:14px;padding:12px 16px;background:#F9FAFB;border:1px solid #E5E7EB;border-radius:10px;margin-bottom:8px}
-.wsp-doc-ic{width:36px;height:36px;border-radius:9px;background:#EDE9FE;display:flex;align-items:center;justify-content:center;font-size:17px;flex-shrink:0}
+.wsp-doc-ic{width:36px;height:36px;border-radius:9px;background:#EDE9FE;display:flex;align-items:center;justify-content:center;flex-shrink:0}.wsp-doc-ic svg{width:18px;height:18px;stroke:#6D28D9;fill:none;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
 .wsp-doc-info{flex:1;min-width:0}
 .wsp-doc-name{font-size:13px;font-weight:600;color:#1A1A2E}
 .wsp-doc-hint{font-size:11.5px;color:#9CA3AF;margin-top:2px}
@@ -795,21 +795,22 @@ body.dark-mode tbody tr:hover td{background:#2A2A2A}
 .wsp-doc-btn:hover{border-color:#754BF1;color:#5B2FD6}
 .wsp-doc-btn.uploaded{border-color:#A7F3D0;background:#ECFDF5;color:#065F46}
 /* ── Type selection cards (Step 0) ── */
-.wsp-type-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:8px}
-.wsp-type-card{padding:28px 24px;border:2px solid #E5E7EB;border-radius:14px;cursor:pointer;background:#fff;transition:border-color .15s,background .15s;user-select:none}
-.wsp-type-card:hover{border-color:#C4B5FD;background:#FAFBFF}
-.wsp-type-card.selected{border-color:#754BF1;background:#F5F3FF}
+.wsp-type-grid{display:flex;flex-direction:row;gap:12px;margin-top:8px;max-width:80%}
+.wsp-type-card{padding:20px;border:1px solid #D0D5DD;border-radius:8px;cursor:pointer;background:#fff;transition:border-color .15s,box-shadow .15s;user-select:none;font-family:"Work Sans",sans-serif;position:relative}
+.wsp-type-card input[type=radio]{position:absolute;top:16px;right:16px;width:17px;height:17px;accent-color:#754BF1;cursor:pointer;pointer-events:none}
+.wsp-type-card:hover{border-color:#C4B5FD}
+.wsp-type-card.selected{border-color:#754BF1;background:#fff;box-shadow:0 0 0 2px #EDE9FE}
 .wsp-type-card-icon{font-size:34px;margin-bottom:12px}
-.wsp-type-card-name{font-size:16px;font-weight:700;color:#111827;margin-bottom:6px}
-.wsp-type-card-desc{font-size:13px;color:#6B7280;line-height:1.5;margin-bottom:14px}
+.wsp-type-card-name{font-size:16px;font-weight:500;color:#111827;margin-bottom:6px;font-family:"Work Sans",sans-serif}
+.wsp-type-card-desc{font-size:13px;color:#6B7280;line-height:1.5;margin-bottom:14px;font-family:"Work Sans",sans-serif}
 .wsp-type-tags{display:flex;flex-wrap:wrap;gap:6px}
-.wsp-type-tag{font-size:11px;background:#F3F4F6;color:#374151;padding:3px 8px;border-radius:999px}
+.wsp-type-tag{font-size:11px;background:#F3F4F6;color:#374151;padding:3px 8px;border-radius:999px;font-family:"Work Sans",sans-serif}
 .wsp-type-card.selected .wsp-type-tag{background:#EDE9FE;color:#5B2FD6}
 /* ── OCR pill on doc names ── */
 .wsp-ocr-pill{display:inline-block;font-size:9px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;background:#EDE9FE;color:#5B2FD6;padding:2px 5px;border-radius:4px;margin-left:6px;vertical-align:middle}
 /* ── Doc item OCR states ── */
 .wsp-doc-item--processing{background:#F5F3FF!important;border-color:#C4B5FD!important}
-.wsp-doc-item--extracted{background:#F0FDF4!important;border-color:#A7F3D0!important}
+.wsp-doc-item--extracted{background:#fff!important;border-color:#D0D5DD!important}
 .wsp-doc-item--error{background:#FEF2F2!important;border-color:#FECACA!important}
 .wsp-doc-ocr-status{margin-top:6px;font-size:11.5px;line-height:1.4}
 /* ── Doc progress bar ── */
@@ -823,8 +824,9 @@ body.dark-mode tbody tr:hover td{background:#2A2A2A}
 .wsp-legend-dot--review{background:#F59E0B}
 .wsp-legend-dot--manual{background:#D1D5DB}
 /* ── Field OCR / attention states ── */
-.wsp-field--ocr .velpay-form-input,.wsp-field--ocr .velpay-form-select{border-color:#A7F3D0;background:#F0FDF4}
-.wsp-field--attention .velpay-form-input,.wsp-field--attention .velpay-form-select{border-color:#FCD34D;background:#FFFBEB}
+.wsp-field--ocr .velpay-form-input,.wsp-field--ocr .velpay-form-select{border-color:#D0D5DD;background-color:#fff}
+.wsp-field--ocr .velpay-form-input{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2310B981' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='20 6 9 17 4 12'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;padding-right:36px}
+.wsp-field--attention .velpay-form-input,.wsp-field--attention .velpay-form-select{border-color:#D0D5DD;background-color:#fff}
 .wsp-field-badge{display:inline-block;font-size:9px;font-weight:700;letter-spacing:.4px;text-transform:uppercase;padding:2px 5px;border-radius:4px;margin-left:6px;vertical-align:middle}
 .wsp-field-badge--auto{background:#D1FAE5;color:#065F46}
 .wsp-field-badge--review{background:#FEF3C7;color:#92400E}
@@ -1104,14 +1106,14 @@ body.dark-mode .velpay-form-input,body.dark-mode .velpay-form-select{background:
       <section class="view on" id="view-dashboard">
         <!-- Filtros -->
         <div class="velpay-module-options">
-          <span class="velpay-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 9h18M8 3v4M16 3v4"/></svg>
+          <span class="velpay-chip"><svg viewBox="0 0 20 20" fill="none"><path d="M5.25 12C5.25 11.5858 5.58579 11.25 6 11.25H6.01C6.42421 11.25 6.76 11.5858 6.76 12V12.01C6.76 12.4242 6.42421 12.76 6.01 12.76H6C5.58579 12.76 5.25 12.4242 5.25 12.01V12Z" fill="currentColor"/><path d="M6 13.25C5.58579 13.25 5.25 13.5858 5.25 14V14.01C5.25 14.4242 5.58579 14.76 6 14.76H6.01C6.42421 14.76 6.76 14.4242 6.76 14.01V14C6.76 13.5858 6.42421 13.25 6.01 13.25H6Z" fill="currentColor"/><path d="M7.25 12C7.25 11.5858 7.58579 11.25 8 11.25H8.01C8.42421 11.25 8.76 11.5858 8.76 12V12.01C8.76 12.4242 8.42421 12.76 8.01 12.76H8C7.58579 12.76 7.25 12.4242 7.25 12.01V12Z" fill="currentColor"/><path d="M8 13.25C7.58579 13.25 7.25 13.5858 7.25 14V14.01C7.25 14.4242 7.58579 14.76 8 14.76H8.01C8.42421 14.76 8.76 14.4242 8.76 14.01V14C8.76 13.5858 8.42421 13.25 8.01 13.25H8Z" fill="currentColor"/><path d="M9.25 10C9.25 9.58579 9.58579 9.25 10 9.25H10.01C10.4242 9.25 10.76 9.58579 10.76 10V10.01C10.76 10.4242 10.4242 10.76 10.01 10.76H10C9.58579 10.76 9.25 10.4242 9.25 10.01V10Z" fill="currentColor"/><path d="M10 11.25C9.58579 11.25 9.25 11.5858 9.25 12V12.01C9.25 12.4242 9.58579 12.76 10 12.76H10.01C10.4242 12.76 10.76 12.4242 10.76 12.01V12C10.76 11.5858 10.4242 11.25 10.01 11.25H10Z" fill="currentColor"/><path d="M9.25 14C9.25 13.5858 9.58579 13.25 10 13.25H10.01C10.4242 13.25 10.76 13.5858 10.76 14V14.01C10.76 14.4242 10.4242 14.76 10.01 14.76H10C9.58579 14.76 9.25 14.4242 9.25 14.01V14Z" fill="currentColor"/><path d="M12 9.25C11.5858 9.25 11.25 9.58579 11.25 10V10.01C11.25 10.4242 11.5858 10.76 12 10.76H12.01C12.4242 10.76 12.76 10.4242 12.76 10.01V10C12.76 9.58579 12.4242 9.25 12.01 9.25H12Z" fill="currentColor"/><path d="M11.25 12C11.25 11.5858 11.5858 11.25 12 11.25H12.01C12.4242 11.25 12.76 11.5858 12.76 12V12.01C12.76 12.4242 12.4242 12.76 12.01 12.76H12C11.5858 12.76 11.25 12.4242 11.25 12.01V12Z" fill="currentColor"/><path d="M12 13.25C11.5858 13.25 11.25 13.5858 11.25 14V14.01C11.25 14.4242 11.5858 14.76 12 14.76H12.01C12.4242 14.76 12.76 14.4242 12.76 14.01V14C12.76 13.5858 12.4242 13.25 12.01 13.25H12Z" fill="currentColor"/><path d="M13.25 10C13.25 9.58579 13.5858 9.25 14 9.25H14.01C14.4242 9.25 14.76 9.58579 14.76 10V10.01C14.76 10.4242 14.4242 10.76 14.01 10.76H14C13.5858 10.76 13.25 10.4242 13.25 10.01V10Z" fill="currentColor"/><path d="M14 11.25C13.5858 11.25 13.25 11.5858 13.25 12V12.01C13.25 12.4242 13.5858 12.76 14 12.76H14.01C14.4242 12.76 14.76 12.4242 14.76 12.01V12C14.76 11.5858 14.4242 11.25 14.01 11.25H14Z" fill="currentColor"/><path fill-rule="evenodd" clip-rule="evenodd" d="M5.75 2C6.16421 2 6.5 2.33579 6.5 2.75V4H13.5V2.75C13.5 2.33579 13.8358 2 14.25 2C14.6642 2 15 2.33579 15 2.75V4H15.25C16.7688 4 18 5.23122 18 6.75V15.25C18 16.7688 16.7688 18 15.25 18H4.75C3.23122 18 2 16.7688 2 15.25V6.75C2 5.23122 3.23122 4 4.75 4H5V2.75C5 2.33579 5.33579 2 5.75 2ZM4.75 7.5C4.05964 7.5 3.5 8.05964 3.5 8.75V15.25C3.5 15.9404 4.05964 16.5 4.75 16.5H15.25C15.9404 16.5 16.5 15.9404 16.5 15.25V8.75C16.5 8.05964 15.9404 7.5 15.25 7.5H4.75Z" fill="currentColor"/></svg>
             <select aria-label="Período"><option>Septiembre 2026</option><option>Agosto 2026</option><option>Julio 2026</option></select></span>
           <span class="velpay-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h8M4 18h4"/></svg>
             <select aria-label="Comparar con"><option>vs. mes anterior</option><option>vs. mismo mes año ant.</option><option>Sin comparación</option></select></span>
           <span class="velpay-chip">
             <select aria-label="Comercio"><option>Todos los comercios</option><option>Abarrotes La Esquina</option><option>Farmacia San José</option><option>Refaccionaria El Motor</option></select></span>
           <span style="flex:1"></span>
-          <button class="secondary-button-outline"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m0 0l-4-4m4 4l4-4M5 21h14"/></svg>Exportar</button>
+          <button class="secondary-button-outline"><svg width="15" height="15" viewBox="0 0 15 15" fill="none"><path d="M14.0999 9.61938V12.5305C14.0999 12.9165 13.9466 13.2867 13.6736 13.5597C13.4006 13.8327 13.0304 13.986 12.6444 13.986H2.45554C2.06951 13.986 1.69929 13.8327 1.42632 13.5597C1.15335 13.2867 1 12.9165 1 12.5305V9.61938" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M3.91113 5.98047L7.54999 9.61933L11.1889 5.98047" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M7.5498 9.61926V0.885986" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Exportar</button>
         </div>
 
         <!-- KPIs fila 1 -->
@@ -1200,7 +1202,7 @@ body.dark-mode .velpay-form-input,body.dark-mode .velpay-form-select{background:
       <section class="view" id="view-ps-dashboard">
         <!-- Filtros -->
         <div class="velpay-module-options" style="align-items:center">
-          <span class="velpay-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 9h18M8 3v4M16 3v4"/></svg>
+          <span class="velpay-chip"><svg viewBox="0 0 20 20" fill="none"><path d="M5.25 12C5.25 11.5858 5.58579 11.25 6 11.25H6.01C6.42421 11.25 6.76 11.5858 6.76 12V12.01C6.76 12.4242 6.42421 12.76 6.01 12.76H6C5.58579 12.76 5.25 12.4242 5.25 12.01V12Z" fill="currentColor"/><path d="M6 13.25C5.58579 13.25 5.25 13.5858 5.25 14V14.01C5.25 14.4242 5.58579 14.76 6 14.76H6.01C6.42421 14.76 6.76 14.4242 6.76 14.01V14C6.76 13.5858 6.42421 13.25 6.01 13.25H6Z" fill="currentColor"/><path d="M7.25 12C7.25 11.5858 7.58579 11.25 8 11.25H8.01C8.42421 11.25 8.76 11.5858 8.76 12V12.01C8.76 12.4242 8.42421 12.76 8.01 12.76H8C7.58579 12.76 7.25 12.4242 7.25 12.01V12Z" fill="currentColor"/><path d="M8 13.25C7.58579 13.25 7.25 13.5858 7.25 14V14.01C7.25 14.4242 7.58579 14.76 8 14.76H8.01C8.42421 14.76 8.76 14.4242 8.76 14.01V14C8.76 13.5858 8.42421 13.25 8.01 13.25H8Z" fill="currentColor"/><path d="M9.25 10C9.25 9.58579 9.58579 9.25 10 9.25H10.01C10.4242 9.25 10.76 9.58579 10.76 10V10.01C10.76 10.4242 10.4242 10.76 10.01 10.76H10C9.58579 10.76 9.25 10.4242 9.25 10.01V10Z" fill="currentColor"/><path d="M10 11.25C9.58579 11.25 9.25 11.5858 9.25 12V12.01C9.25 12.4242 9.58579 12.76 10 12.76H10.01C10.4242 12.76 10.76 12.4242 10.76 12.01V12C10.76 11.5858 10.4242 11.25 10.01 11.25H10Z" fill="currentColor"/><path d="M9.25 14C9.25 13.5858 9.58579 13.25 10 13.25H10.01C10.4242 13.25 10.76 13.5858 10.76 14V14.01C10.76 14.4242 10.4242 14.76 10.01 14.76H10C9.58579 14.76 9.25 14.4242 9.25 14.01V14Z" fill="currentColor"/><path d="M12 9.25C11.5858 9.25 11.25 9.58579 11.25 10V10.01C11.25 10.4242 11.5858 10.76 12 10.76H12.01C12.4242 10.76 12.76 10.4242 12.76 10.01V10C12.76 9.58579 12.4242 9.25 12.01 9.25H12Z" fill="currentColor"/><path d="M11.25 12C11.25 11.5858 11.5858 11.25 12 11.25H12.01C12.4242 11.25 12.76 11.5858 12.76 12V12.01C12.76 12.4242 12.4242 12.76 12.01 12.76H12C11.5858 12.76 11.25 12.4242 11.25 12.01V12Z" fill="currentColor"/><path d="M12 13.25C11.5858 13.25 11.25 13.5858 11.25 14V14.01C11.25 14.4242 11.5858 14.76 12 14.76H12.01C12.4242 14.76 12.76 14.4242 12.76 14.01V14C12.76 13.5858 12.4242 13.25 12.01 13.25H12Z" fill="currentColor"/><path d="M13.25 10C13.25 9.58579 13.5858 9.25 14 9.25H14.01C14.4242 9.25 14.76 9.58579 14.76 10V10.01C14.76 10.4242 14.4242 10.76 14.01 10.76H14C13.5858 10.76 13.25 10.4242 13.25 10.01V10Z" fill="currentColor"/><path d="M14 11.25C13.5858 11.25 13.25 11.5858 13.25 12V12.01C13.25 12.4242 13.5858 12.76 14 12.76H14.01C14.4242 12.76 14.76 12.4242 14.76 12.01V12C14.76 11.5858 14.4242 11.25 14.01 11.25H14Z" fill="currentColor"/><path fill-rule="evenodd" clip-rule="evenodd" d="M5.75 2C6.16421 2 6.5 2.33579 6.5 2.75V4H13.5V2.75C13.5 2.33579 13.8358 2 14.25 2C14.6642 2 15 2.33579 15 2.75V4H15.25C16.7688 4 18 5.23122 18 6.75V15.25C18 16.7688 16.7688 18 15.25 18H4.75C3.23122 18 2 16.7688 2 15.25V6.75C2 5.23122 3.23122 4 4.75 4H5V2.75C5 2.33579 5.33579 2 5.75 2ZM4.75 7.5C4.05964 7.5 3.5 8.05964 3.5 8.75V15.25C3.5 15.9404 4.05964 16.5 4.75 16.5H15.25C15.9404 16.5 16.5 15.9404 16.5 15.25V8.75C16.5 8.05964 15.9404 7.5 15.25 7.5H4.75Z" fill="currentColor"/></svg>
             <select id="ps2Period" aria-label="Período" onchange="renderPs2Kpis()">
               <option value="hoy">Hoy</option>
               <option value="sep">Septiembre 2026</option>
@@ -1208,7 +1210,6 @@ body.dark-mode .velpay-form-input,body.dark-mode .velpay-form-select{background:
               <option value="jul">Julio 2026</option>
             </select></span>
           <span class="velpay-chip ms-wrap" id="ps2EntidadWrap" style="cursor:pointer;user-select:none;position:relative" onclick="toggleMs2()">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l1-5h16l1 5M4 9v11h16V9"/><path d="M9 20v-6h6v6"/></svg>
             <span id="ps2EntidadLabel" style="font-size:13.5px;color:var(--text-strong);font-weight:500">Comercio y Punto Red</span>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:14px;height:14px;color:var(--text-faint)"><polyline points="6 9 12 15 18 9"/></svg>
             <div id="ps2EntidadDrop" style="display:none;position:absolute;top:calc(100% + 6px);left:0;background:#fff;border:1px solid var(--border);border-radius:10px;box-shadow:var(--shadow-pop);padding:6px;min-width:180px;z-index:200" onclick="event.stopPropagation()">
@@ -1220,7 +1221,7 @@ body.dark-mode .velpay-form-input,body.dark-mode .velpay-form-select{background:
             <select aria-label="Comercio"><option>Todos los comercios</option><option>Refaccionaria El Motor</option><option>Servicios TecnoRed</option><option>Autopartes del Norte</option><option>Taller Mecánico Díaz</option></select></span>
           <span style="flex:1"></span>
           <span style="font-size:12px;color:var(--text-faint)">Última actualización: 02/dic/2026 09:14</span>
-          <button class="secondary-button-outline"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m0 0l-4-4m4 4l4-4M5 21h14"/></svg>Exportar</button>
+          <button class="secondary-button-outline"><svg width="15" height="15" viewBox="0 0 15 15" fill="none"><path d="M14.0999 9.61938V12.5305C14.0999 12.9165 13.9466 13.2867 13.6736 13.5597C13.4006 13.8327 13.0304 13.986 12.6444 13.986H2.45554C2.06951 13.986 1.69929 13.8327 1.42632 13.5597C1.15335 13.2867 1 12.9165 1 12.5305V9.61938" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M3.91113 5.98047L7.54999 9.61933L11.1889 5.98047" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M7.5498 9.61926V0.885986" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Exportar</button>
         </div>
 
         <!-- KPIs fila 1 -->
@@ -1284,7 +1285,7 @@ body.dark-mode .velpay-form-input,body.dark-mode .velpay-form-select{background:
       <section class="view" id="view-comercios">
         <div class="velpay-module-options">
           <div class="velpay-search-bar"><div class="search-bar"><svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4-4"/></svg><input class="search-input" placeholder="Busca por nombre, ID de comercio o sucursal"></div></div>
-          <span class="velpay-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 4h18l-7 8v6l-4 2v-8z"/></svg> Filtros</span>
+          <span class="velpay-chip"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6H17"/><path d="M5 10H15"/><path d="M8 14H11.5"/></svg> Filtros</span>
         </div>
         <div class="card tbl-card"><div class="tbl-scroll"><table>
           <thead><tr><th>Comercio</th><th>ID</th><th>Sucursal</th><th>Transacciones (mes)</th><th>Volumen</th><th>Comisión generada</th><th>Destino saldo</th><th>Estatus</th><th></th></tr></thead>
@@ -1297,8 +1298,8 @@ body.dark-mode .velpay-form-input,body.dark-mode .velpay-form-select{background:
         <div class="velpay-module-options">
           <div class="velpay-search-bar"><div class="search-bar"><svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4-4"/></svg><input class="search-input" placeholder="Busca por comercio, correo, teléfono o n° de operación" id="txSearch"></div></div>
           <span class="velpay-chip">Sucursales seleccionadas (todas) <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:14px"><path d="M6 9l6 6 6-6"/></svg></span>
-          <span class="velpay-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M3 10h18M8 2v4M16 2v4"/></svg> 01/07/26 – 31/07/26</span>
-          <span class="velpay-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 4h18l-7 8v6l-4 2v-8z"/></svg> Filtros</span>
+          <span class="velpay-chip"><svg viewBox="0 0 20 20" fill="none"><path d="M5.25 12C5.25 11.5858 5.58579 11.25 6 11.25H6.01C6.42421 11.25 6.76 11.5858 6.76 12V12.01C6.76 12.4242 6.42421 12.76 6.01 12.76H6C5.58579 12.76 5.25 12.4242 5.25 12.01V12Z" fill="currentColor"/><path d="M6 13.25C5.58579 13.25 5.25 13.5858 5.25 14V14.01C5.25 14.4242 5.58579 14.76 6 14.76H6.01C6.42421 14.76 6.76 14.4242 6.76 14.01V14C6.76 13.5858 6.42421 13.25 6.01 13.25H6Z" fill="currentColor"/><path d="M7.25 12C7.25 11.5858 7.58579 11.25 8 11.25H8.01C8.42421 11.25 8.76 11.5858 8.76 12V12.01C8.76 12.4242 8.42421 12.76 8.01 12.76H8C7.58579 12.76 7.25 12.4242 7.25 12.01V12Z" fill="currentColor"/><path d="M8 13.25C7.58579 13.25 7.25 13.5858 7.25 14V14.01C7.25 14.4242 7.58579 14.76 8 14.76H8.01C8.42421 14.76 8.76 14.4242 8.76 14.01V14C8.76 13.5858 8.42421 13.25 8.01 13.25H8Z" fill="currentColor"/><path d="M9.25 10C9.25 9.58579 9.58579 9.25 10 9.25H10.01C10.4242 9.25 10.76 9.58579 10.76 10V10.01C10.76 10.4242 10.4242 10.76 10.01 10.76H10C9.58579 10.76 9.25 10.4242 9.25 10.01V10Z" fill="currentColor"/><path d="M10 11.25C9.58579 11.25 9.25 11.5858 9.25 12V12.01C9.25 12.4242 9.58579 12.76 10 12.76H10.01C10.4242 12.76 10.76 12.4242 10.76 12.01V12C10.76 11.5858 10.4242 11.25 10.01 11.25H10Z" fill="currentColor"/><path d="M9.25 14C9.25 13.5858 9.58579 13.25 10 13.25H10.01C10.4242 13.25 10.76 13.5858 10.76 14V14.01C10.76 14.4242 10.4242 14.76 10.01 14.76H10C9.58579 14.76 9.25 14.4242 9.25 14.01V14Z" fill="currentColor"/><path d="M12 9.25C11.5858 9.25 11.25 9.58579 11.25 10V10.01C11.25 10.4242 11.5858 10.76 12 10.76H12.01C12.4242 10.76 12.76 10.4242 12.76 10.01V10C12.76 9.58579 12.4242 9.25 12.01 9.25H12Z" fill="currentColor"/><path d="M11.25 12C11.25 11.5858 11.5858 11.25 12 11.25H12.01C12.4242 11.25 12.76 11.5858 12.76 12V12.01C12.76 12.4242 12.4242 12.76 12.01 12.76H12C11.5858 12.76 11.25 12.4242 11.25 12.01V12Z" fill="currentColor"/><path d="M12 13.25C11.5858 13.25 11.25 13.5858 11.25 14V14.01C11.25 14.4242 11.5858 14.76 12 14.76H12.01C12.4242 14.76 12.76 14.4242 12.76 14.01V14C12.76 13.5858 12.4242 13.25 12.01 13.25H12Z" fill="currentColor"/><path d="M13.25 10C13.25 9.58579 13.5858 9.25 14 9.25H14.01C14.4242 9.25 14.76 9.58579 14.76 10V10.01C14.76 10.4242 14.4242 10.76 14.01 10.76H14C13.5858 10.76 13.25 10.4242 13.25 10.01V10Z" fill="currentColor"/><path d="M14 11.25C13.5858 11.25 13.25 11.5858 13.25 12V12.01C13.25 12.4242 13.5858 12.76 14 12.76H14.01C14.4242 12.76 14.76 12.4242 14.76 12.01V12C14.76 11.5858 14.4242 11.25 14.01 11.25H14Z" fill="currentColor"/><path fill-rule="evenodd" clip-rule="evenodd" d="M5.75 2C6.16421 2 6.5 2.33579 6.5 2.75V4H13.5V2.75C13.5 2.33579 13.8358 2 14.25 2C14.6642 2 15 2.33579 15 2.75V4H15.25C16.7688 4 18 5.23122 18 6.75V15.25C18 16.7688 16.7688 18 15.25 18H4.75C3.23122 18 2 16.7688 2 15.25V6.75C2 5.23122 3.23122 4 4.75 4H5V2.75C5 2.33579 5.33579 2 5.75 2ZM4.75 7.5C4.05964 7.5 3.5 8.05964 3.5 8.75V15.25C3.5 15.9404 4.05964 16.5 4.75 16.5H15.25C15.9404 16.5 16.5 15.9404 16.5 15.25V8.75C16.5 8.05964 15.9404 7.5 15.25 7.5H4.75Z" fill="currentColor"/></svg> 01/07/26 – 31/07/26</span>
+          <span class="velpay-chip"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6H17"/><path d="M5 10H15"/><path d="M8 14H11.5"/></svg> Filtros</span>
         </div>
         <div class="card tbl-card" id="txCard"><div class="tbl-scroll"><table>
           <thead><tr><th>Fecha / hora</th><th>N° operación</th><th>Comercio</th><th>Monto</th><th>Tarjeta</th><th>Estatus</th><th>Destino</th><th></th></tr></thead>
@@ -1422,7 +1423,7 @@ body.dark-mode .velpay-form-input,body.dark-mode .velpay-form-select{background:
               <option>Septiembre 2026</option>
               <option>Agosto 2026</option>
             </select></span>
-          <span class="velpay-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l1-5h16l1 5"/><path d="M4 9v11h16V9"/><path d="M9 20v-6h6v6"/></svg>
+          <span class="velpay-chip">
             <select id="efComercio" aria-label="Comercio">
               <option value="">Todos los comercios</option>
               <option>Refaccionaria El Motor</option>
@@ -1432,7 +1433,7 @@ body.dark-mode .velpay-form-input,body.dark-mode .velpay-form-select{background:
               <option>Panadería Omega SC</option>
             </select></span>
           <span style="flex:1"></span>
-          <button class="secondary-button-outline"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m0 0l-4-4m4 4l4-4M5 21h14"/></svg>Exportar</button>
+          <button class="secondary-button-outline"><svg width="15" height="15" viewBox="0 0 15 15" fill="none"><path d="M14.0999 9.61938V12.5305C14.0999 12.9165 13.9466 13.2867 13.6736 13.5597C13.4006 13.8327 13.0304 13.986 12.6444 13.986H2.45554C2.06951 13.986 1.69929 13.8327 1.42632 13.5597C1.15335 13.2867 1 12.9165 1 12.5305V9.61938" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M3.91113 5.98047L7.54999 9.61933L11.1889 5.98047" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M7.5498 9.61926V0.885986" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Exportar</button>
         </div>
 
         <div class="card tbl-card">
@@ -1449,7 +1450,68 @@ body.dark-mode .velpay-form-input,body.dark-mode .velpay-form-select{background:
               <th>Estatus</th>
               <th></th>
             </tr></thead>
-            <tbody id="efBody"></tbody>
+            <tbody id="efBody">
+              <tr>
+                <td style="font-weight:500;color:var(--text-strong)">Gloria López Gavito</td>
+                <td class="num" style="font-size:12px;color:var(--text-muted)">GLGA800115SL1</td>
+                <td>Oct 2026</td>
+                <td style="color:var(--text-muted);font-size:13px">31 oct 2026</td>
+                <td class="num">93</td>
+                <td class="num" style="font-weight:500">$1,794.62</td>
+                <td class="num">$287.14</td>
+                <td class="num" style="font-weight:600">$2,081.76</td>
+                <td><span class="badge b-ok"><span class="bd"></span>Generado</span></td>
+                <td><div style="display:flex;gap:5px"><button class="btn btn-ghost btn-sm" onclick="openEfDrawer(1)">Ver detalle</button><button class="btn btn-ghost btn-sm">EC PDF</button><button class="btn btn-ghost btn-sm">Fact. PDF</button><button class="btn btn-ghost btn-sm">Fact. XML</button></div></td>
+              </tr>
+              <tr>
+                <td style="font-weight:500;color:var(--text-strong)">Servicios TecnoRed</td>
+                <td class="num" style="font-size:12px;color:var(--text-muted)">STEC190305XYZ</td>
+                <td>Nov 2026</td>
+                <td style="color:var(--text-muted);font-size:13px">30 nov 2026</td>
+                <td class="num">19</td>
+                <td class="num" style="font-weight:500">$9,810.00</td>
+                <td class="num">$1,569.60</td>
+                <td class="num" style="font-weight:600">$11,379.60</td>
+                <td><span class="badge b-ok"><span class="bd"></span>Generado</span></td>
+                <td><div style="display:flex;gap:5px"><button class="btn btn-ghost btn-sm" onclick="openEfDrawer(2)">Ver detalle</button><button class="btn btn-ghost btn-sm">EC PDF</button><button class="btn btn-ghost btn-sm">Fact. PDF</button><button class="btn btn-ghost btn-sm">Fact. XML</button></div></td>
+              </tr>
+              <tr>
+                <td style="font-weight:500;color:var(--text-strong)">Autopartes del Norte</td>
+                <td class="num" style="font-size:12px;color:var(--text-muted)">ANOR180612GHI</td>
+                <td>Nov 2026</td>
+                <td style="color:var(--text-muted);font-size:13px">30 nov 2026</td>
+                <td class="num">25</td>
+                <td class="num" style="font-weight:500">$24,150.00</td>
+                <td class="num">$3,864.00</td>
+                <td class="num" style="font-weight:600">$28,014.00</td>
+                <td><span class="badge b-ok"><span class="bd"></span>Generado</span></td>
+                <td><div style="display:flex;gap:5px"><button class="btn btn-ghost btn-sm" onclick="openEfDrawer(3)">Ver detalle</button><button class="btn btn-ghost btn-sm">EC PDF</button><button class="btn btn-ghost btn-sm">Fact. PDF</button><button class="btn btn-ghost btn-sm">Fact. XML</button></div></td>
+              </tr>
+              <tr>
+                <td style="font-weight:500;color:var(--text-strong)">Taller Mecánico Díaz</td>
+                <td class="num" style="font-size:12px;color:var(--text-muted)">TMDI210903JKL</td>
+                <td>Nov 2026</td>
+                <td style="color:var(--text-muted);font-size:13px">30 nov 2026</td>
+                <td class="num">18</td>
+                <td class="num" style="font-weight:500">$8,090.00</td>
+                <td class="num">$1,294.40</td>
+                <td class="num" style="font-weight:600">$9,384.40</td>
+                <td><span class="badge b-ok"><span class="bd"></span>Generado</span></td>
+                <td><div style="display:flex;gap:5px"><button class="btn btn-ghost btn-sm" onclick="openEfDrawer(4)">Ver detalle</button><button class="btn btn-ghost btn-sm">EC PDF</button><button class="btn btn-ghost btn-sm">Fact. PDF</button><button class="btn btn-ghost btn-sm">Fact. XML</button></div></td>
+              </tr>
+              <tr>
+                <td style="font-weight:500;color:var(--text-strong)">Panadería Omega SC</td>
+                <td class="num" style="font-size:12px;color:var(--text-muted)">POME150820MNO</td>
+                <td>Nov 2026</td>
+                <td style="color:var(--text-muted);font-size:13px">Pendiente</td>
+                <td class="num">—</td>
+                <td class="num">—</td>
+                <td class="num">—</td>
+                <td class="num">—</td>
+                <td><span class="badge b-warn"><span class="bd"></span>Pendiente</span></td>
+                <td><span style="font-size:12px;color:var(--text-faint)">Cierre pendiente</span></td>
+              </tr>
+            </tbody>
           </table></div>
         </div>
 
@@ -1478,6 +1540,23 @@ body.dark-mode .velpay-form-input,body.dark-mode .velpay-form-select{background:
         </div>
 
         <div class="sec-panel" id="stab-historial">
+          <div class="velpay-module-options">
+            <div class="velpay-search-bar"><div class="search-bar"><svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4-4"/></svg><input class="search-input" placeholder="Busca por archivo o periodo"></div></div>
+            <span class="velpay-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 9h18M8 3v4M16 3v4"/></svg>
+              <select aria-label="Periodo">
+                <option value="">Todos los periodos</option>
+                <option>Julio 2026</option>
+                <option>Junio 2026</option>
+                <option>Mayo 2026</option>
+              </select></span>
+            <span class="velpay-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 3H2l8 9.46V19l4 2v-8.54L22 3z"/></svg>
+              <select aria-label="Estatus">
+                <option value="">Todos los estatus</option>
+                <option>Procesada</option>
+                <option>Anulada</option>
+                <option>En proceso</option>
+              </select></span>
+          </div>
           <div class="card tbl-card">
             <div class="tbl-scroll"><table>
               <thead><tr><th>Archivo (ejecución)</th><th>Periodo</th><th>Cargado por</th><th>Fecha de carga</th><th>Estatus</th><th>Descargar</th><th>Anular</th></tr></thead>
@@ -1526,14 +1605,60 @@ body.dark-mode .velpay-form-input,body.dark-mode .velpay-form-select{background:
             </div>
           </div>
           <div class="card tbl-card">
+            <div style="display:flex;align-items:center;justify-content:space-between;padding:14px 18px 2px">
+              <span style="font-size:13px;font-weight:600;color:var(--text-strong)">3 conciliaciones</span>
+              <button class="secondary-button-outline" style="font-size:12.5px"><svg width="15" height="15" viewBox="0 0 15 15" style="width:14px;height:14px" fill="none"><path d="M14.0999 9.61938V12.5305C14.0999 12.9165 13.9466 13.2867 13.6736 13.5597C13.4006 13.8327 13.0304 13.986 12.6444 13.986H2.45554C2.06951 13.986 1.69929 13.8327 1.42632 13.5597C1.15335 13.2867 1 12.9165 1 12.5305V9.61938" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M3.91113 5.98047L7.54999 9.61933L11.1889 5.98047" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M7.5498 9.61926V0.885986" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Descargar todo</button>
+            </div>
             <div class="tbl-scroll"><table>
-              <thead><tr><th>ID transacción Velpay</th><th>Cód. autorización</th><th>Comercio</th><th>Importe en archivo</th><th>Importe en Velpay</th><th>Resultado</th></tr></thead>
+              <thead><tr>
+                <th>Fecha de conciliación</th>
+                <th>Rango de fechas conciliadas</th>
+                <th style="text-align:right">N° trx Velpay</th>
+                <th style="text-align:right">N° trx Punto Red</th>
+                <th style="text-align:right">Variación trx</th>
+                <th style="text-align:right">Importe Velpay</th>
+                <th style="text-align:right">Importe Punto Red</th>
+                <th style="text-align:right">Variación importe</th>
+                <th style="text-align:right">N° aclaraciones</th>
+                <th></th>
+              </tr></thead>
               <tbody>
-                <tr><td class="mono">VP-882341</td><td class="mono sub-2">AUT-44821</td><td>Servicios TecnoRed</td><td class="num">$4,300.00</td><td class="num">—</td><td><span class="badge b-ok"><span class="bd"></span>Coincidente</span></td></tr>
-                <tr><td class="mono">VP-882389</td><td class="mono sub-2">AUT-44890</td><td>Refaccionaria El Motor</td><td class="num">$2,150.00</td><td class="num">—</td><td><span class="badge b-ok"><span class="bd"></span>Coincidente</span></td></tr>
-                <tr><td class="mono">VP-882401</td><td class="mono sub-2">AUT-44901</td><td>Autopartes del Norte</td><td class="num">$1,780.00</td><td class="num">—</td><td><span class="badge b-ok"><span class="bd"></span>Coincidente</span></td></tr>
-                <tr><td class="mono">AP-882512</td><td class="mono sub-2">AUT-44999</td><td>Servicios TecnoRed</td><td class="num">$960.00</td><td class="num" style="color:var(--text-faint)">—</td><td><span class="badge b-warn"><span class="bd"></span>Solo en el archivo</span></td></tr>
-                <tr><td class="mono">VP-882601</td><td class="mono sub-2" style="color:var(--text-faint)">—</td><td style="color:var(--text-faint)">Refaccionaria El Motor</td><td class="num" style="color:var(--text-faint)">—</td><td class="num">$640.00</td><td><span class="badge b-neutral"><span class="bd"></span>Faltante en el archivo</span></td></tr>
+                <tr>
+                  <td class="mono sub-2">24/07/26</td>
+                  <td>15–21 jul 2026</td>
+                  <td class="num">1,847</td>
+                  <td class="num">1,852</td>
+                  <td class="num" style="color:var(--err-text);font-weight:500">−5</td>
+                  <td class="num">$183,200.00</td>
+                  <td class="num">$184,920.00</td>
+                  <td class="num" style="color:var(--err-text);font-weight:500">−$1,720.00</td>
+                  <td class="num"><span class="badge b-warn"><span class="bd"></span>5</span></td>
+                  <td><button class="btn btn-ghost btn-sm"><svg width="15" height="15" viewBox="0 0 15 15" style="width:13px;height:13px" fill="none"><path d="M14.0999 9.61938V12.5305C14.0999 12.9165 13.9466 13.2867 13.6736 13.5597C13.4006 13.8327 13.0304 13.986 12.6444 13.986H2.45554C2.06951 13.986 1.69929 13.8327 1.42632 13.5597C1.15335 13.2867 1 12.9165 1 12.5305V9.61938" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M3.91113 5.98047L7.54999 9.61933L11.1889 5.98047" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M7.5498 9.61926V0.885986" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Descargar</button></td>
+                </tr>
+                <tr>
+                  <td class="mono sub-2">17/07/26</td>
+                  <td>08–14 jul 2026</td>
+                  <td class="num">1,281</td>
+                  <td class="num">1,281</td>
+                  <td class="num" style="color:var(--text-muted)">0</td>
+                  <td class="num">$128,100.00</td>
+                  <td class="num">$128,100.00</td>
+                  <td class="num" style="color:var(--text-muted)">$0.00</td>
+                  <td class="num" style="color:var(--text-faint)">—</td>
+                  <td><button class="btn btn-ghost btn-sm"><svg width="15" height="15" viewBox="0 0 15 15" style="width:13px;height:13px" fill="none"><path d="M14.0999 9.61938V12.5305C14.0999 12.9165 13.9466 13.2867 13.6736 13.5597C13.4006 13.8327 13.0304 13.986 12.6444 13.986H2.45554C2.06951 13.986 1.69929 13.8327 1.42632 13.5597C1.15335 13.2867 1 12.9165 1 12.5305V9.61938" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M3.91113 5.98047L7.54999 9.61933L11.1889 5.98047" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M7.5498 9.61926V0.885986" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Descargar</button></td>
+                </tr>
+                <tr>
+                  <td class="mono sub-2">10/07/26</td>
+                  <td>01–07 jul 2026</td>
+                  <td class="num">1,149</td>
+                  <td class="num">1,149</td>
+                  <td class="num" style="color:var(--text-muted)">0</td>
+                  <td class="num">$114,860.00</td>
+                  <td class="num">$114,860.00</td>
+                  <td class="num" style="color:var(--text-muted)">$0.00</td>
+                  <td class="num" style="color:var(--text-faint)">—</td>
+                  <td><button class="btn btn-ghost btn-sm"><svg width="15" height="15" viewBox="0 0 15 15" style="width:13px;height:13px" fill="none"><path d="M14.0999 9.61938V12.5305C14.0999 12.9165 13.9466 13.2867 13.6736 13.5597C13.4006 13.8327 13.0304 13.986 12.6444 13.986H2.45554C2.06951 13.986 1.69929 13.8327 1.42632 13.5597C1.15335 13.2867 1 12.9165 1 12.5305V9.61938" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M3.91113 5.98047L7.54999 9.61933L11.1889 5.98047" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M7.5498 9.61926V0.885986" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Descargar</button></td>
+                </tr>
               </tbody>
             </table></div>
           </div>
@@ -1642,7 +1767,7 @@ body.dark-mode .velpay-form-input,body.dark-mode .velpay-form-select{background:
           <div class="field"><span class="k">Archivo</span><span class="v mono" style="font-size:12px">conciliacion_jul_s4.xlsx</span></div>
         </div>
         <div class="period-drawer__foot">
-          <button class="secondary-button-outline" style="width:100%"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m0 0l-4-4m4 4l4-4M5 21h14"/></svg>Descargar resultado</button>
+          <button class="secondary-button-outline" style="width:100%"><svg width="15" height="15" viewBox="0 0 15 15" fill="none"><path d="M14.0999 9.61938V12.5305C14.0999 12.9165 13.9466 13.2867 13.6736 13.5597C13.4006 13.8327 13.0304 13.986 12.6444 13.986H2.45554C2.06951 13.986 1.69929 13.8327 1.42632 13.5597C1.15335 13.2867 1 12.9165 1 12.5305V9.61938" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M3.91113 5.98047L7.54999 9.61933L11.1889 5.98047" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M7.5498 9.61926V0.885986" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Descargar resultado</button>
           <button class="btn btn-ghost btn-sm" style="color:var(--err-text);width:100%;justify-content:center;margin-top:8px" onclick="closePeriodDrawer();openAnularModal(0)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:15px;height:15px"><path d="M18 6L6 18M6 6l12 12"/></svg>Anular ejecución</button>
         </div>
       </div>
@@ -1785,7 +1910,7 @@ body.dark-mode .velpay-form-input,body.dark-mode .velpay-form-select{background:
 
         <div class="sec-panel" id="stab-cartera-altas">
           <div style="display:flex;justify-content:flex-end;margin-bottom:12px">
-            <button class="btn btn-ghost btn-sm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:15px;height:15px"><path d="M3 4h18l-7 8v6l-4 2v-8z"/></svg>Filtrar</button>
+            <button class="btn btn-ghost btn-sm"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="width:15px;height:15px"><path d="M3 6H17"/><path d="M5 10H15"/><path d="M8 14H11.5"/></svg>Filtrar</button>
           </div>
           <div class="card tbl-card"><div class="tbl-scroll"><table>
             <thead><tr><th>Fecha de registro</th><th>Comercio</th><th>RFC</th><th>Giro</th><th>Etapa</th></tr></thead>
@@ -1890,9 +2015,9 @@ body.dark-mode .velpay-form-input,body.dark-mode .velpay-form-select{background:
       <!-- ===== DIST · REPORTES ===== -->
       <section class="view" id="view-dist-reportes">
         <div class="velpay-module-options">
-          <span class="velpay-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 9h18M8 3v4M16 3v4"/></svg>
+          <span class="velpay-chip"><svg viewBox="0 0 20 20" fill="none"><path d="M5.25 12C5.25 11.5858 5.58579 11.25 6 11.25H6.01C6.42421 11.25 6.76 11.5858 6.76 12V12.01C6.76 12.4242 6.42421 12.76 6.01 12.76H6C5.58579 12.76 5.25 12.4242 5.25 12.01V12Z" fill="currentColor"/><path d="M6 13.25C5.58579 13.25 5.25 13.5858 5.25 14V14.01C5.25 14.4242 5.58579 14.76 6 14.76H6.01C6.42421 14.76 6.76 14.4242 6.76 14.01V14C6.76 13.5858 6.42421 13.25 6.01 13.25H6Z" fill="currentColor"/><path d="M7.25 12C7.25 11.5858 7.58579 11.25 8 11.25H8.01C8.42421 11.25 8.76 11.5858 8.76 12V12.01C8.76 12.4242 8.42421 12.76 8.01 12.76H8C7.58579 12.76 7.25 12.4242 7.25 12.01V12Z" fill="currentColor"/><path d="M8 13.25C7.58579 13.25 7.25 13.5858 7.25 14V14.01C7.25 14.4242 7.58579 14.76 8 14.76H8.01C8.42421 14.76 8.76 14.4242 8.76 14.01V14C8.76 13.5858 8.42421 13.25 8.01 13.25H8Z" fill="currentColor"/><path d="M9.25 10C9.25 9.58579 9.58579 9.25 10 9.25H10.01C10.4242 9.25 10.76 9.58579 10.76 10V10.01C10.76 10.4242 10.4242 10.76 10.01 10.76H10C9.58579 10.76 9.25 10.4242 9.25 10.01V10Z" fill="currentColor"/><path d="M10 11.25C9.58579 11.25 9.25 11.5858 9.25 12V12.01C9.25 12.4242 9.58579 12.76 10 12.76H10.01C10.4242 12.76 10.76 12.4242 10.76 12.01V12C10.76 11.5858 10.4242 11.25 10.01 11.25H10Z" fill="currentColor"/><path d="M9.25 14C9.25 13.5858 9.58579 13.25 10 13.25H10.01C10.4242 13.25 10.76 13.5858 10.76 14V14.01C10.76 14.4242 10.4242 14.76 10.01 14.76H10C9.58579 14.76 9.25 14.4242 9.25 14.01V14Z" fill="currentColor"/><path d="M12 9.25C11.5858 9.25 11.25 9.58579 11.25 10V10.01C11.25 10.4242 11.5858 10.76 12 10.76H12.01C12.4242 10.76 12.76 10.4242 12.76 10.01V10C12.76 9.58579 12.4242 9.25 12.01 9.25H12Z" fill="currentColor"/><path d="M11.25 12C11.25 11.5858 11.5858 11.25 12 11.25H12.01C12.4242 11.25 12.76 11.5858 12.76 12V12.01C12.76 12.4242 12.4242 12.76 12.01 12.76H12C11.5858 12.76 11.25 12.4242 11.25 12.01V12Z" fill="currentColor"/><path d="M12 13.25C11.5858 13.25 11.25 13.5858 11.25 14V14.01C11.25 14.4242 11.5858 14.76 12 14.76H12.01C12.4242 14.76 12.76 14.4242 12.76 14.01V14C12.76 13.5858 12.4242 13.25 12.01 13.25H12Z" fill="currentColor"/><path d="M13.25 10C13.25 9.58579 13.5858 9.25 14 9.25H14.01C14.4242 9.25 14.76 9.58579 14.76 10V10.01C14.76 10.4242 14.4242 10.76 14.01 10.76H14C13.5858 10.76 13.25 10.4242 13.25 10.01V10Z" fill="currentColor"/><path d="M14 11.25C13.5858 11.25 13.25 11.5858 13.25 12V12.01C13.25 12.4242 13.5858 12.76 14 12.76H14.01C14.4242 12.76 14.76 12.4242 14.76 12.01V12C14.76 11.5858 14.4242 11.25 14.01 11.25H14Z" fill="currentColor"/><path fill-rule="evenodd" clip-rule="evenodd" d="M5.75 2C6.16421 2 6.5 2.33579 6.5 2.75V4H13.5V2.75C13.5 2.33579 13.8358 2 14.25 2C14.6642 2 15 2.33579 15 2.75V4H15.25C16.7688 4 18 5.23122 18 6.75V15.25C18 16.7688 16.7688 18 15.25 18H4.75C3.23122 18 2 16.7688 2 15.25V6.75C2 5.23122 3.23122 4 4.75 4H5V2.75C5 2.33579 5.33579 2 5.75 2ZM4.75 7.5C4.05964 7.5 3.5 8.05964 3.5 8.75V15.25C3.5 15.9404 4.05964 16.5 4.75 16.5H15.25C15.9404 16.5 16.5 15.9404 16.5 15.25V8.75C16.5 8.05964 15.9404 7.5 15.25 7.5H4.75Z" fill="currentColor"/></svg>
             <select aria-label="Período"><option>Septiembre 2026</option><option>Agosto 2026</option><option>Julio 2026</option><option>Q3 2026</option><option>2026 (anual)</option></select></span>
-          <span class="velpay-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 4h18l-7 8v6l-4 2v-8z"/></svg>
+          <span class="velpay-chip"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6H17"/><path d="M5 10H15"/><path d="M8 14H11.5"/></svg>
             <select aria-label="Tipo"><option>Todos los reportes</option><option>Comisiones</option><option>Volumen</option><option>Comercios</option></select></span>
         </div>
         <div class="report-grid">
@@ -1918,8 +2043,8 @@ body.dark-mode .velpay-form-input,body.dark-mode .velpay-form-select{background:
       <section class="view" id="view-ps-comercios">
 
         <div class="sec-tabs" style="margin-bottom:18px">
-          <button class="sec-tab on" data-stab="ps-com-proceso" onclick="conTab(this)">En proceso de vinculación <span class="badge b-info" style="vertical-align:middle;margin-left:6px"><span class="bd"></span>3</span></button>
-          <button class="sec-tab" data-stab="ps-com-activos" onclick="conTab(this)">Comercios activos <span class="badge b-ok" style="vertical-align:middle;margin-left:6px"><span class="bd"></span>4</span></button>
+          <button class="sec-tab on" data-stab="ps-com-proceso" onclick="conTab(this)">En proceso de vinculación <span style="display:inline-flex;align-items:center;vertical-align:middle;margin-left:6px;background:#EEF2FF;color:#4338CA;font-size:11px;font-weight:500;padding:2px 7px;border-radius:4px;line-height:1.5">3</span></button>
+          <button class="sec-tab" data-stab="ps-com-activos" onclick="conTab(this)">Comercios activos <span style="display:inline-flex;align-items:center;vertical-align:middle;margin-left:6px;background:#ECFDF5;color:#065F46;font-size:11px;font-weight:500;padding:2px 7px;border-radius:4px;line-height:1.5">4</span></button>
         </div>
 
         <!-- Pestaña: En proceso de vinculación -->
@@ -1958,7 +2083,7 @@ body.dark-mode .velpay-form-input,body.dark-mode .velpay-form-select{background:
                 <option>Activo</option>
                 <option>Sin actividad</option>
               </select></span>
-            <button class="secondary-button-outline"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m0 0l-4-4m4 4l4-4M5 21h14"/></svg>Exportar</button>
+            <button class="secondary-button-outline"><svg width="15" height="15" viewBox="0 0 15 15" fill="none"><path d="M14.0999 9.61938V12.5305C14.0999 12.9165 13.9466 13.2867 13.6736 13.5597C13.4006 13.8327 13.0304 13.986 12.6444 13.986H2.45554C2.06951 13.986 1.69929 13.8327 1.42632 13.5597C1.15335 13.2867 1 12.9165 1 12.5305V9.61938" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M3.91113 5.98047L7.54999 9.61933L11.1889 5.98047" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M7.5498 9.61926V0.885986" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Exportar</button>
           </div>
           <div class="card tbl-card"><div class="tbl-scroll"><table>
             <thead><tr><th>Comercio</th><th>Razón social</th><th>RFC</th><th>ID comercio</th><th>Tipo de persona</th><th>Fecha de vinculación</th><th>Estatus</th><th>Contacto comercial</th><th>Última actividad</th></tr></thead>
@@ -1980,16 +2105,16 @@ body.dark-mode .velpay-form-input,body.dark-mode .velpay-form-select{background:
             <input type="date" value="2026-09-22" style="border:none;background:transparent;font:inherit;font-size:12.5px;color:var(--text-body);cursor:pointer;outline:none">
             <span style="color:var(--text-muted);font-size:12px;margin:0 2px">–</span>
             <input type="date" value="2026-09-24" style="border:none;background:transparent;font:inherit;font-size:12.5px;color:var(--text-body);cursor:pointer;outline:none"></span>
-          <span class="velpay-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l1-5h16l1 5"/><path d="M4 9v11h16V9"/><path d="M9 20v-6h6v6"/></svg>
+          <span class="velpay-chip">
             <select aria-label="Comercio"><option>Todos los comercios</option><option>Refaccionaria El Motor</option><option>Servicios TecnoRed</option><option>Autopartes del Norte</option><option>Taller Mecánico Díaz</option></select></span>
           <span style="flex:1"></span>
-          <button class="secondary-button-outline"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m0 0l-4-4m4 4l4-4M5 21h14"/></svg>Exportar Excel</button>
+          <button class="secondary-button-outline"><svg width="15" height="15" viewBox="0 0 15 15" fill="none"><path d="M14.0999 9.61938V12.5305C14.0999 12.9165 13.9466 13.2867 13.6736 13.5597C13.4006 13.8327 13.0304 13.986 12.6444 13.986H2.45554C2.06951 13.986 1.69929 13.8327 1.42632 13.5597C1.15335 13.2867 1 12.9165 1 12.5305V9.61938" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M3.91113 5.98047L7.54999 9.61933L11.1889 5.98047" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M7.5498 9.61926V0.885986" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Exportar Excel</button>
         </div>
 
         <div class="sec-panel on" id="stab-liq-comercio">
           <div class="card tbl-card">
             <div class="tbl-scroll"><table>
-              <thead><tr><th>Fecha</th><th>ID liquidación</th><th>Comercio</th><th>Trx totales</th><th>Monto bruto</th><th>Comisión</th><th>Ajustes</th><th>Monto neto</th><th>Estatus</th></tr></thead>
+              <thead><tr><th>Fecha</th><th>ID liquidación</th><th>Comercio</th><th>Trx totales</th><th>Monto bruto</th><th>Comisión</th><th>IVA (16%)</th><th>Ajustes</th><th>Monto neto</th><th>Estatus</th></tr></thead>
               <tbody id="psLiqComercioBody"></tbody>
             </table></div>
           </div>
@@ -1998,7 +2123,7 @@ body.dark-mode .velpay-form-input,body.dark-mode .velpay-form-select{background:
         <div class="sec-panel" id="stab-liq-proveedor">
           <div class="card tbl-card">
             <div class="tbl-scroll"><table>
-              <thead><tr><th>Fecha</th><th>ID liquidación</th><th>Comercio</th><th>TAG</th><th>Trx</th><th>Monto bruto</th><th>Comisión</th><th>Ajustes</th><th>Monto neto</th><th>Cuenta destino</th><th>Estatus</th></tr></thead>
+              <thead><tr><th>Fecha</th><th>ID liquidación</th><th>Comercio</th><th>TAG</th><th>Trx</th><th>Monto bruto</th><th>Comisión</th><th>IVA (16%)</th><th>Ajustes</th><th>Monto neto</th><th>Cuenta destino</th><th>Estatus</th></tr></thead>
               <tbody id="psLiqPSBody"></tbody>
             </table></div>
           </div>
@@ -2020,7 +2145,7 @@ body.dark-mode .velpay-form-input,body.dark-mode .velpay-form-select{background:
           </div>
           <div id="liqDetBadge" style="margin-left:4px"></div>
           <span style="flex:1"></span>
-          <button class="secondary-button-outline"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m0 0l-4-4m4 4l4-4M5 21h14"/></svg>Descargar Excel</button>
+          <button class="secondary-button-outline"><svg width="15" height="15" viewBox="0 0 15 15" fill="none"><path d="M14.0999 9.61938V12.5305C14.0999 12.9165 13.9466 13.2867 13.6736 13.5597C13.4006 13.8327 13.0304 13.986 12.6444 13.986H2.45554C2.06951 13.986 1.69929 13.8327 1.42632 13.5597C1.15335 13.2867 1 12.9165 1 12.5305V9.61938" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M3.91113 5.98047L7.54999 9.61933L11.1889 5.98047" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M7.5498 9.61926V0.885986" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Descargar Excel</button>
         </div>
 
         <!-- Summary card -->
@@ -2113,7 +2238,7 @@ body.dark-mode .velpay-form-input,body.dark-mode .velpay-form-select{background:
       <section class="view" id="view-ps-llaves">
         <div class="velpay-module-options">
           <div class="velpay-search-bar"><div class="search-bar"><svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4-4"/></svg><input class="search-input" placeholder="Busca por nombre o ID de comercio"></div></div>
-          <span class="velpay-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 4h18l-7 8v6l-4 2v-8z"/></svg> Filtros</span>
+          <span class="velpay-chip"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6H17"/><path d="M5 10H15"/><path d="M8 14H11.5"/></svg> Filtros</span>
         </div>
         <div class="card tbl-card" style="margin-bottom:16px">
           <div class="tbl-scroll"><table>
@@ -2128,7 +2253,7 @@ body.dark-mode .velpay-form-input,body.dark-mode .velpay-form-select{background:
       <section class="view" id="view-ps-usuarios">
         <div class="velpay-module-options">
           <div class="velpay-search-bar"><div class="search-bar"><svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4-4"/></svg><input class="search-input" placeholder="Busca por nombre o correo"></div></div>
-          <span class="velpay-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 4h18l-7 8v6l-4 2v-8z"/></svg> Filtros</span>
+          <span class="velpay-chip"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6H17"/><path d="M5 10H15"/><path d="M8 14H11.5"/></svg> Filtros</span>
           <button class="btn btn-primary" onclick="openInvite()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 00-4-4H6a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="19" y1="8" x2="19" y2="14"/><line x1="22" y1="11" x2="16" y2="11"/></svg>Invitar usuario</button>
         </div>
         <div class="card tbl-card"><div class="tbl-scroll"><table>
@@ -2141,9 +2266,9 @@ body.dark-mode .velpay-form-input,body.dark-mode .velpay-form-select{background:
       <!-- ===== PS · REPORTES ===== -->
       <section class="view" id="view-ps-reportes">
         <div class="velpay-module-options">
-          <span class="velpay-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 9h18M8 3v4M16 3v4"/></svg>
+          <span class="velpay-chip"><svg viewBox="0 0 20 20" fill="none"><path d="M5.25 12C5.25 11.5858 5.58579 11.25 6 11.25H6.01C6.42421 11.25 6.76 11.5858 6.76 12V12.01C6.76 12.4242 6.42421 12.76 6.01 12.76H6C5.58579 12.76 5.25 12.4242 5.25 12.01V12Z" fill="currentColor"/><path d="M6 13.25C5.58579 13.25 5.25 13.5858 5.25 14V14.01C5.25 14.4242 5.58579 14.76 6 14.76H6.01C6.42421 14.76 6.76 14.4242 6.76 14.01V14C6.76 13.5858 6.42421 13.25 6.01 13.25H6Z" fill="currentColor"/><path d="M7.25 12C7.25 11.5858 7.58579 11.25 8 11.25H8.01C8.42421 11.25 8.76 11.5858 8.76 12V12.01C8.76 12.4242 8.42421 12.76 8.01 12.76H8C7.58579 12.76 7.25 12.4242 7.25 12.01V12Z" fill="currentColor"/><path d="M8 13.25C7.58579 13.25 7.25 13.5858 7.25 14V14.01C7.25 14.4242 7.58579 14.76 8 14.76H8.01C8.42421 14.76 8.76 14.4242 8.76 14.01V14C8.76 13.5858 8.42421 13.25 8.01 13.25H8Z" fill="currentColor"/><path d="M9.25 10C9.25 9.58579 9.58579 9.25 10 9.25H10.01C10.4242 9.25 10.76 9.58579 10.76 10V10.01C10.76 10.4242 10.4242 10.76 10.01 10.76H10C9.58579 10.76 9.25 10.4242 9.25 10.01V10Z" fill="currentColor"/><path d="M10 11.25C9.58579 11.25 9.25 11.5858 9.25 12V12.01C9.25 12.4242 9.58579 12.76 10 12.76H10.01C10.4242 12.76 10.76 12.4242 10.76 12.01V12C10.76 11.5858 10.4242 11.25 10.01 11.25H10Z" fill="currentColor"/><path d="M9.25 14C9.25 13.5858 9.58579 13.25 10 13.25H10.01C10.4242 13.25 10.76 13.5858 10.76 14V14.01C10.76 14.4242 10.4242 14.76 10.01 14.76H10C9.58579 14.76 9.25 14.4242 9.25 14.01V14Z" fill="currentColor"/><path d="M12 9.25C11.5858 9.25 11.25 9.58579 11.25 10V10.01C11.25 10.4242 11.5858 10.76 12 10.76H12.01C12.4242 10.76 12.76 10.4242 12.76 10.01V10C12.76 9.58579 12.4242 9.25 12.01 9.25H12Z" fill="currentColor"/><path d="M11.25 12C11.25 11.5858 11.5858 11.25 12 11.25H12.01C12.4242 11.25 12.76 11.5858 12.76 12V12.01C12.76 12.4242 12.4242 12.76 12.01 12.76H12C11.5858 12.76 11.25 12.4242 11.25 12.01V12Z" fill="currentColor"/><path d="M12 13.25C11.5858 13.25 11.25 13.5858 11.25 14V14.01C11.25 14.4242 11.5858 14.76 12 14.76H12.01C12.4242 14.76 12.76 14.4242 12.76 14.01V14C12.76 13.5858 12.4242 13.25 12.01 13.25H12Z" fill="currentColor"/><path d="M13.25 10C13.25 9.58579 13.5858 9.25 14 9.25H14.01C14.4242 9.25 14.76 9.58579 14.76 10V10.01C14.76 10.4242 14.4242 10.76 14.01 10.76H14C13.5858 10.76 13.25 10.4242 13.25 10.01V10Z" fill="currentColor"/><path d="M14 11.25C13.5858 11.25 13.25 11.5858 13.25 12V12.01C13.25 12.4242 13.5858 12.76 14 12.76H14.01C14.4242 12.76 14.76 12.4242 14.76 12.01V12C14.76 11.5858 14.4242 11.25 14.01 11.25H14Z" fill="currentColor"/><path fill-rule="evenodd" clip-rule="evenodd" d="M5.75 2C6.16421 2 6.5 2.33579 6.5 2.75V4H13.5V2.75C13.5 2.33579 13.8358 2 14.25 2C14.6642 2 15 2.33579 15 2.75V4H15.25C16.7688 4 18 5.23122 18 6.75V15.25C18 16.7688 16.7688 18 15.25 18H4.75C3.23122 18 2 16.7688 2 15.25V6.75C2 5.23122 3.23122 4 4.75 4H5V2.75C5 2.33579 5.33579 2 5.75 2ZM4.75 7.5C4.05964 7.5 3.5 8.05964 3.5 8.75V15.25C3.5 15.9404 4.05964 16.5 4.75 16.5H15.25C15.9404 16.5 16.5 15.9404 16.5 15.25V8.75C16.5 8.05964 15.9404 7.5 15.25 7.5H4.75Z" fill="currentColor"/></svg>
             <select aria-label="Período"><option>Septiembre 2026</option><option>Agosto 2026</option><option>Julio 2026</option><option>Q3 2026 (3 meses)</option></select></span>
-          <span class="velpay-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l1-5h16l1 5"/><path d="M4 9v11h16V9"/><path d="M9 20v-6h6v6"/></svg>
+          <span class="velpay-chip">
             <select aria-label="Comercio"><option>Todos los comercios</option><option>Refaccionaria El Motor</option><option>Servicios TecnoRed</option><option>Autopartes del Norte</option><option>Taller Mecánico Díaz</option></select></span>
           <span style="color:var(--text-faint);font-size:12px;align-self:center">Rango máximo: 3 meses (BR-095)</span>
         </div>
@@ -2231,11 +2356,9 @@ body.dark-mode .velpay-form-input,body.dark-mode .velpay-form-select{background:
               <span class="search-total-items">Mostrando 6 resultados</span>
             </div>
           </div>
-          <!-- Separador -->
-          <div style="width:1px;height:22px;background:var(--border);flex-shrink:0;margin:0 2px"></div>
           <!-- Comercio (select) -->
           <span class="velpay-chip">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l1-5h16l1 5"/><path d="M4 9v11h16V9"/><path d="M9 20v-6h6v6"/></svg>
+            
             <select aria-label="Comercio">
               <option>Todos los comercios</option>
               <option>Refaccionaria El Motor</option>
@@ -2246,12 +2369,12 @@ body.dark-mode .velpay-form-input,body.dark-mode .velpay-form-select{background:
           </span>
           <!-- Periodo -->
           <span class="velpay-chip" data-tip="Período">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M3 10h18M8 2v4M16 2v4"/></svg>
+            <svg viewBox="0 0 20 20" fill="none"><path d="M5.25 12C5.25 11.5858 5.58579 11.25 6 11.25H6.01C6.42421 11.25 6.76 11.5858 6.76 12V12.01C6.76 12.4242 6.42421 12.76 6.01 12.76H6C5.58579 12.76 5.25 12.4242 5.25 12.01V12Z" fill="currentColor"/><path d="M6 13.25C5.58579 13.25 5.25 13.5858 5.25 14V14.01C5.25 14.4242 5.58579 14.76 6 14.76H6.01C6.42421 14.76 6.76 14.4242 6.76 14.01V14C6.76 13.5858 6.42421 13.25 6.01 13.25H6Z" fill="currentColor"/><path d="M7.25 12C7.25 11.5858 7.58579 11.25 8 11.25H8.01C8.42421 11.25 8.76 11.5858 8.76 12V12.01C8.76 12.4242 8.42421 12.76 8.01 12.76H8C7.58579 12.76 7.25 12.4242 7.25 12.01V12Z" fill="currentColor"/><path d="M8 13.25C7.58579 13.25 7.25 13.5858 7.25 14V14.01C7.25 14.4242 7.58579 14.76 8 14.76H8.01C8.42421 14.76 8.76 14.4242 8.76 14.01V14C8.76 13.5858 8.42421 13.25 8.01 13.25H8Z" fill="currentColor"/><path d="M9.25 10C9.25 9.58579 9.58579 9.25 10 9.25H10.01C10.4242 9.25 10.76 9.58579 10.76 10V10.01C10.76 10.4242 10.4242 10.76 10.01 10.76H10C9.58579 10.76 9.25 10.4242 9.25 10.01V10Z" fill="currentColor"/><path d="M10 11.25C9.58579 11.25 9.25 11.5858 9.25 12V12.01C9.25 12.4242 9.58579 12.76 10 12.76H10.01C10.4242 12.76 10.76 12.4242 10.76 12.01V12C10.76 11.5858 10.4242 11.25 10.01 11.25H10Z" fill="currentColor"/><path d="M9.25 14C9.25 13.5858 9.58579 13.25 10 13.25H10.01C10.4242 13.25 10.76 13.5858 10.76 14V14.01C10.76 14.4242 10.4242 14.76 10.01 14.76H10C9.58579 14.76 9.25 14.4242 9.25 14.01V14Z" fill="currentColor"/><path d="M12 9.25C11.5858 9.25 11.25 9.58579 11.25 10V10.01C11.25 10.4242 11.5858 10.76 12 10.76H12.01C12.4242 10.76 12.76 10.4242 12.76 10.01V10C12.76 9.58579 12.4242 9.25 12.01 9.25H12Z" fill="currentColor"/><path d="M11.25 12C11.25 11.5858 11.5858 11.25 12 11.25H12.01C12.4242 11.25 12.76 11.5858 12.76 12V12.01C12.76 12.4242 12.4242 12.76 12.01 12.76H12C11.5858 12.76 11.25 12.4242 11.25 12.01V12Z" fill="currentColor"/><path d="M12 13.25C11.5858 13.25 11.25 13.5858 11.25 14V14.01C11.25 14.4242 11.5858 14.76 12 14.76H12.01C12.4242 14.76 12.76 14.4242 12.76 14.01V14C12.76 13.5858 12.4242 13.25 12.01 13.25H12Z" fill="currentColor"/><path d="M13.25 10C13.25 9.58579 13.5858 9.25 14 9.25H14.01C14.4242 9.25 14.76 9.58579 14.76 10V10.01C14.76 10.4242 14.4242 10.76 14.01 10.76H14C13.5858 10.76 13.25 10.4242 13.25 10.01V10Z" fill="currentColor"/><path d="M14 11.25C13.5858 11.25 13.25 11.5858 13.25 12V12.01C13.25 12.4242 13.5858 12.76 14 12.76H14.01C14.4242 12.76 14.76 12.4242 14.76 12.01V12C14.76 11.5858 14.4242 11.25 14.01 11.25H14Z" fill="currentColor"/><path fill-rule="evenodd" clip-rule="evenodd" d="M5.75 2C6.16421 2 6.5 2.33579 6.5 2.75V4H13.5V2.75C13.5 2.33579 13.8358 2 14.25 2C14.6642 2 15 2.33579 15 2.75V4H15.25C16.7688 4 18 5.23122 18 6.75V15.25C18 16.7688 16.7688 18 15.25 18H4.75C3.23122 18 2 16.7688 2 15.25V6.75C2 5.23122 3.23122 4 4.75 4H5V2.75C5 2.33579 5.33579 2 5.75 2ZM4.75 7.5C4.05964 7.5 3.5 8.05964 3.5 8.75V15.25C3.5 15.9404 4.05964 16.5 4.75 16.5H15.25C15.9404 16.5 16.5 15.9404 16.5 15.25V8.75C16.5 8.05964 15.9404 7.5 15.25 7.5H4.75Z" fill="currentColor"/></svg>
             <span>Hoy</span>
           </span>
           <!-- Columnas -->
           <span class="velpay-chip velpay-chip--cols" data-tip="Columnas">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="18" rx="1"/><rect x="14" y="3" width="7" height="18" rx="1"/></svg>
+            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3H15.4444C15.857 3 16.2527 3.16389 16.5444 3.45561C16.8361 3.74733 17 4.143 17 4.55556V15.4444C17 15.857 16.8361 16.2527 16.5444 16.5444C16.2527 16.8361 15.857 17 15.4444 17H10M10 3H4.55556C4.143 3 3.74733 3.16389 3.45561 3.45561C3.16389 3.74733 3 4.143 3 4.55556V15.4444C3 15.857 3.16389 16.2527 3.45561 16.5444C3.74733 16.8361 4.143 17 4.55556 17H10M10 3V17"/><path d="M3 12.2407H17"/><path d="M3 7.24072H17"/></svg>
           </span>
           <!-- Filtros -->
           <span class="velpay-chip velpay-chip--filt" data-tip="Filtros">
@@ -2259,7 +2382,7 @@ body.dark-mode .velpay-form-input,body.dark-mode .velpay-form-select{background:
           </span>
         </div>
         <div class="card tbl-card"><div class="tbl-scroll"><table>
-          <thead><tr><th>Tipo de movimiento</th><th>Fecha transacción</th><th>ID transacción</th><th>N° operación</th><th>Comercio</th><th>Marca</th><th>Tarjeta</th><th>Tipo</th><th>Alcance</th><th>Tipo auth</th><th style="text-align:right">Monto total</th><th>Estatus</th><th></th></tr></thead>
+          <thead><tr><th>ID transacción</th><th>Fecha transacción</th><th>Tipo de movimiento</th><th>N° operación</th><th>Comercio</th><th>Marca</th><th>Tarjeta</th><th>Tipo</th><th>Tipo auth</th><th style="text-align:right">Monto total</th><th>Estatus</th><th></th></tr></thead>
           <tbody id="psTxBody"></tbody>
         </table></div>
         <div class="tbl-foot">
@@ -2912,7 +3035,7 @@ body.dark-mode .velpay-form-input,body.dark-mode .velpay-form-select{background:
 <!-- ============ DRAWER: Detalle de corte ============ -->
 <!-- ===== DRAWER: Detalle estado de cuenta ===== -->
 <div class="drawer-overlay" id="efDrawerOverlay" onclick="closeEfDrawer()"></div>
-<aside class="drawer" id="efDrawer" role="dialog" aria-modal="true" style="width:min(700px,95vw)">
+<aside class="drawer" id="efDrawer" role="dialog" aria-modal="true" style="width:min(860px,95vw)">
   <div class="drawer-head">
     <div>
       <div class="dh-title" id="efDrawerTitle">Estado de cuenta</div>
@@ -3056,11 +3179,23 @@ body.dark-mode .velpay-form-input,body.dark-mode .velpay-form-select{background:
 
       <!-- Paso 0: Tipo de persona -->
       <div class="wsp-panel" id="wspPanel1">
-        <div class="wsp-panel-title">¿Qué tipo de persona es el comercio?</div>
+
+        <!-- Pregunta 1: Nombre del negocio -->
+        <div style="margin-bottom:32px">
+          <div class="wsp-panel-title" style="font-size:18px;margin-bottom:4px">¿Cuál es el nombre del negocio?</div>
+          <div class="wsp-panel-sub" style="margin-bottom:16px">El nombre con el que el comercio opera o es conocido por sus clientes.</div>
+          <div style="max-width:50%">
+            <input class="velpay-form-input" id="wf_nombreComercial" placeholder="Nombre con el que opera" style="font-family:'Work Sans',sans-serif">
+          </div>
+        </div>
+
+        <!-- Pregunta 2: Tipo de persona -->
+        <div class="wsp-panel-title" style="font-size:18px;margin-bottom:4px">¿Qué tipo de persona es el comercio?</div>
         <div class="wsp-panel-sub">La selección determina la documentación y los requisitos del expediente. No puede cambiarse sin reiniciar el proceso de captura.</div>
         <div class="wsp-type-grid">
           <div class="wsp-type-card" id="tc_moral" onclick="wspSelectTipo('Moral')">
-            <div class="wsp-type-card-icon">🏢</div>
+            <input type="radio" name="wsp_tipo_per" id="radio_moral" value="Moral">
+            <div class="wsp-type-card-icon"></div>
             <div class="wsp-type-card-name">Persona moral</div>
             <div class="wsp-type-card-desc">Empresas, sociedades anónimas, S. de C.V., cooperativas u otras figuras jurídicas con RFC de 12 caracteres.</div>
             <div class="wsp-type-tags">
@@ -3070,7 +3205,8 @@ body.dark-mode .velpay-form-input,body.dark-mode .velpay-form-select{background:
             </div>
           </div>
           <div class="wsp-type-card" id="tc_fisica" onclick="wspSelectTipo('Física')">
-            <div class="wsp-type-card-icon">👤</div>
+            <input type="radio" name="wsp_tipo_per" id="radio_fisica" value="Física">
+            <div class="wsp-type-card-icon"></div>
             <div class="wsp-type-card-name">Persona física</div>
             <div class="wsp-type-card-desc">Individuos con actividad empresarial o profesional. RFC de persona física con homoclave (13 caracteres).</div>
             <div class="wsp-type-tags">
@@ -3091,7 +3227,7 @@ body.dark-mode .velpay-form-input,body.dark-mode .velpay-form-select{background:
           <div class="wsp-card-title">Negocio</div>
           <div class="wsp-card-body"><div class="wsp-doc-cat">
             <div class="wsp-doc-item" id="docItem_csf">
-              <div class="wsp-doc-ic">📋</div>
+              <div class="wsp-doc-ic"><svg viewBox="0 0 24 24"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="M9 12h6M9 16h4"/></svg></div>
               <div class="wsp-doc-info">
                 <div class="wsp-doc-name">Constancia de Situación Fiscal (CSF) <span class="wsp-ocr-pill">OCR</span></div>
                 <div class="wsp-doc-hint">Emitida por el SAT en los últimos 3 meses · <strong>Obligatorio</strong></div>
@@ -3100,7 +3236,7 @@ body.dark-mode .velpay-form-input,body.dark-mode .velpay-form-select{background:
               <button class="wsp-doc-btn" id="docBtn_csf" onclick="wspUploadDocOCR(this,'csf')">Cargar</button>
             </div>
             <div class="wsp-doc-item" id="docItem_domicilio">
-              <div class="wsp-doc-ic">🏠</div>
+              <div class="wsp-doc-ic"><svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></div>
               <div class="wsp-doc-info">
                 <div class="wsp-doc-name">Comprobante de domicilio <span class="wsp-ocr-pill">OCR</span></div>
                 <div class="wsp-doc-hint">Recibo de agua, luz o teléfono no mayor a 3 meses · <strong>Obligatorio</strong></div>
@@ -3109,7 +3245,7 @@ body.dark-mode .velpay-form-input,body.dark-mode .velpay-form-select{background:
               <button class="wsp-doc-btn" id="docBtn_domicilio" onclick="wspUploadDocOCR(this,'domicilio')">Cargar</button>
             </div>
             <div class="wsp-doc-item" id="docItem_fotos">
-              <div class="wsp-doc-ic">📷</div>
+              <div class="wsp-doc-ic"><svg viewBox="0 0 24 24"><path d="M23 19a2 2 0 01-2 2H3a2 2 0 01-2-2V8a2 2 0 012-2h4l2-3h6l2 3h4a2 2 0 012 2z"/><circle cx="12" cy="13" r="4"/></svg></div>
               <div class="wsp-doc-info">
                 <div class="wsp-doc-name">Fotos del negocio</div>
                 <div class="wsp-doc-hint">Fachada, interior y área de cajas · Mínimo 3 fotos · <strong>Obligatorio</strong></div>
@@ -3123,7 +3259,7 @@ body.dark-mode .velpay-form-input,body.dark-mode .velpay-form-select{background:
           <div class="wsp-card-title">Representante legal</div>
           <div class="wsp-card-body"><div class="wsp-doc-cat">
             <div class="wsp-doc-item" id="docItem_id">
-              <div class="wsp-doc-ic">🪪</div>
+              <div class="wsp-doc-ic"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><circle cx="8" cy="12" r="2"/><path d="M14 10h4M14 14h3"/></svg></div>
               <div class="wsp-doc-info">
                 <div class="wsp-doc-name">Identificación oficial vigente <span class="wsp-ocr-pill">OCR</span></div>
                 <div class="wsp-doc-hint">INE / Pasaporte — ambas caras · <strong>Obligatorio</strong></div>
@@ -3132,7 +3268,7 @@ body.dark-mode .velpay-form-input,body.dark-mode .velpay-form-select{background:
               <button class="wsp-doc-btn" id="docBtn_id" onclick="wspUploadDocOCR(this,'id')">Cargar</button>
             </div>
             <div class="wsp-doc-item" id="docItem_poder">
-              <div class="wsp-doc-ic">📜</div>
+              <div class="wsp-doc-ic"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg></div>
               <div class="wsp-doc-info">
                 <div class="wsp-doc-name">Acta constitutiva o poder notarial <span class="wsp-ocr-pill">OCR</span></div>
                 <div class="wsp-doc-hint">Obligatorio para personas morales · <strong>Obligatorio</strong></div>
@@ -3147,7 +3283,7 @@ body.dark-mode .velpay-form-input,body.dark-mode .velpay-form-select{background:
           <div class="wsp-card-title">Cuenta bancaria</div>
           <div class="wsp-card-body"><div class="wsp-doc-cat">
             <div class="wsp-doc-item" id="docItem_edo">
-              <div class="wsp-doc-ic">🏦</div>
+              <div class="wsp-doc-ic"><svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7"/><path d="M3 9v11a1 1 0 001 1h16a1 1 0 001-1V9"/><path d="M9 21V12h6v9"/><line x1="3" y1="9" x2="21" y2="9"/></svg></div>
               <div class="wsp-doc-info">
                 <div class="wsp-doc-name">Estado de cuenta bancario</div>
                 <div class="wsp-doc-hint">Últimos 3 meses — debe mostrar CLABE y titular · <strong>Obligatorio</strong></div>
@@ -3163,11 +3299,6 @@ body.dark-mode .velpay-form-input,body.dark-mode .velpay-form-select{background:
         <div class="wsp-panel-title">Confirmar datos</div>
         <div class="wsp-panel-sub">Revisa la información extraída automáticamente. Corrige o completa los campos que lo requieran antes de continuar.</div>
 
-        <div class="wsp-ocr-legend">
-          <span class="wsp-legend-item"><span class="wsp-legend-dot wsp-legend-dot--auto"></span>Extraído por OCR</span>
-          <span class="wsp-legend-item"><span class="wsp-legend-dot wsp-legend-dot--review"></span>Requiere atención</span>
-          <span class="wsp-legend-item"><span class="wsp-legend-dot wsp-legend-dot--manual"></span>Captura manual</span>
-        </div>
 
         <div class="wsp-card">
           <div class="wsp-card-title">Tipo de persona</div>
@@ -3309,6 +3440,129 @@ body.dark-mode .velpay-form-input,body.dark-mode .velpay-form-select{background:
             </div>
           </div></div>
         </div>
+
+        <!-- Cuenta bancaria -->
+        <div class="wsp-card">
+          <div class="wsp-card-title">Cuenta bancaria</div>
+          <div class="wsp-card-body"><div class="wsp-form-row">
+            <div style="display:flex;flex-direction:column;gap:14px">
+              <div class="wsp-field" id="wf_banco_wrap">
+                <label class="velpay-form-label">Banco<span class="req">*</span></label>
+                <select class="velpay-form-select" id="wf_banco">
+                  <option value="">Selecciona</option>
+                  <option>BBVA México</option><option>Banamex</option><option>Banorte</option>
+                  <option>Santander</option><option>HSBC México</option><option>Scotiabank</option>
+                  <option>Inbursa</option><option>Banco Azteca</option><option>Otro</option>
+                </select>
+              </div>
+              <div class="wsp-field" id="wf_clabe_wrap">
+                <label class="velpay-form-label">CLABE interbancaria<span class="req">*</span></label>
+                <input class="velpay-form-input" id="wf_clabe" placeholder="18 dígitos" maxlength="18">
+              </div>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:14px">
+              <div class="wsp-field" id="wf_numeroCuenta_wrap">
+                <label class="velpay-form-label">Número de cuenta</label>
+                <input class="velpay-form-input" id="wf_numeroCuenta" placeholder="Número de cuenta">
+              </div>
+              <div class="wsp-field" id="wf_titularCuenta_wrap">
+                <label class="velpay-form-label">Titular de la cuenta<span class="req">*</span></label>
+                <input class="velpay-form-input" id="wf_titularCuenta" placeholder="Nombre del titular">
+              </div>
+            </div>
+          </div></div>
+        </div>
+
+        <!-- Contactos -->
+        <div class="wsp-card">
+          <div class="wsp-card-title">Contactos</div>
+          <div class="wsp-card-body">
+
+            <!-- Estado 1: formulario inicial -->
+            <div id="wf_contactoForm">
+              <select id="wf_contactoPrincipalTipo" class="velpay-form-select" style="width:100%;margin-bottom:16px;border-color:#754BF1;color:#754BF1;font-weight:500" onchange="_wspContactos[0].tipo=this.value">
+                <option value="negocio">Contacto negocio</option>
+                <option value="comercial" selected>Contacto comercial</option>
+                <option value="administrativo">Administrativo</option>
+                <option value="tecnico">Técnico</option>
+                <option value="otro">Otro</option>
+              </select>
+              <div class="wsp-form-row" style="margin-bottom:12px">
+                <div class="wsp-field">
+                  <label class="velpay-form-label">Nombre completo<span class="req">*</span></label>
+                  <input class="velpay-form-input" id="wf_ctNombre" placeholder="Nombre del contacto" oninput="_wspContactos[0].nombre=this.value">
+                </div>
+                <div class="wsp-field">
+                  <label class="velpay-form-label">Teléfono<span class="req">*</span></label>
+                  <input class="velpay-form-input" id="wf_ctTel" placeholder="10 dígitos" maxlength="10" oninput="_wspContactos[0].tel=this.value">
+                </div>
+              </div>
+              <div class="wsp-field" style="margin-bottom:16px">
+                <label class="velpay-form-label">Correo electrónico<span class="req">*</span></label>
+                <input class="velpay-form-input" id="wf_ctEmail" placeholder="correo@empresa.com" type="email" oninput="_wspContactos[0].email=this.value">
+              </div>
+              <div style="display:flex;justify-content:flex-end">
+                <button onclick="wspAnadirPrimerContacto()" style="display:inline-flex;align-items:center;gap:6px;padding:8px 16px;border:1.5px solid #754BF1;border-radius:8px;background:#fff;color:#754BF1;font-family:'Work Sans',sans-serif;font-size:13px;font-weight:500;cursor:pointer">+ Añadir a la lista</button>
+              </div>
+            </div>
+
+            <!-- Estado 2: tabla + botón agregar -->
+            <div id="wf_contactoList" style="display:none">
+              <table style="width:100%;border-collapse:collapse;font-size:13px;margin-bottom:16px">
+                <thead>
+                  <tr style="border-bottom:1px solid #E5E7EB">
+                    <th style="text-align:left;padding:8px 10px;font-weight:500;color:#6B7280;font-size:12px">Nombre</th>
+                    <th style="text-align:left;padding:8px 10px;font-weight:500;color:#6B7280;font-size:12px">Tipo</th>
+                    <th style="text-align:left;padding:8px 10px;font-weight:500;color:#6B7280;font-size:12px">Teléfono</th>
+                    <th style="text-align:left;padding:8px 10px;font-weight:500;color:#6B7280;font-size:12px">Correo</th>
+                    <th style="width:32px"></th>
+                  </tr>
+                </thead>
+                <tbody id="wf_contactosBody"></tbody>
+              </table>
+              <button onclick="wspOpenContactoModal()" style="display:inline-flex;flex-direction:column;align-items:flex-start;gap:2px;padding:12px 16px;border:1px solid #E5E7EB;border-radius:8px;background:#fff;cursor:pointer;font-family:'Work Sans',sans-serif;color:#111827">
+                <span style="font-size:18px;line-height:1;color:#754BF1">+</span>
+                <span style="font-size:13px;color:#374151">Agregar contacto</span>
+              </button>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Modal: agregar contacto -->
+      <div id="wspContactoModal" style="display:none;position:fixed;inset:0;z-index:9400;background:rgba(13,10,34,.45);backdrop-filter:blur(3px);align-items:center;justify-content:center">
+        <div style="background:#fff;border-radius:16px;padding:32px;max-width:520px;width:92%;box-shadow:0 24px 60px rgba(0,0,0,.2);font-family:'Work Sans',sans-serif">
+          <div style="font-size:17px;font-weight:600;color:#111827;margin-bottom:24px">Agregar contacto</div>
+          <div style="margin-bottom:14px">
+            <select class="velpay-form-select" id="modal_ctTipo" style="color:#754BF1;font-weight:500;border-color:#754BF1;width:100%">
+              <option value="negocio">Contacto negocio</option>
+              <option value="comercial" selected>Contacto comercial</option>
+              <option value="administrativo">Administrativo</option>
+              <option value="tecnico">Técnico</option>
+              <option value="otro">Otro</option>
+            </select>
+          </div>
+          <div class="wsp-form-row" style="margin-bottom:14px">
+            <div class="wsp-field">
+              <label class="velpay-form-label">Nombre completo<span class="req">*</span></label>
+              <input class="velpay-form-input" id="modal_ctNombre" placeholder="Nombre del contacto">
+            </div>
+            <div class="wsp-field">
+              <label class="velpay-form-label">Teléfono<span class="req">*</span></label>
+              <input class="velpay-form-input" id="modal_ctTel" placeholder="10 dígitos" maxlength="10">
+            </div>
+          </div>
+          <div class="wsp-field" style="margin-bottom:20px">
+            <label class="velpay-form-label">Correo electrónico<span class="req">*</span></label>
+            <input class="velpay-form-input" id="modal_ctEmail" placeholder="correo@empresa.com" type="email">
+          </div>
+          <div style="display:flex;justify-content:flex-end;gap:10px;padding-top:20px;border-top:1px solid #F3F4F6">
+            <button class="btn btn-ghost" onclick="wspCloseContactoModal()">Cancelar</button>
+            <button class="btn btn-primary" onclick="wspConfirmContacto()">Guardar</button>
+          </div>
+        </div>
       </div>
 
       <!-- Paso 3: Resumen y envío -->
@@ -3316,7 +3570,7 @@ body.dark-mode .velpay-form-input,body.dark-mode .velpay-form-select{background:
         <div class="wsp-panel-title">Resumen y envío</div>
         <div class="wsp-panel-sub">Revisa el expediente antes de enviarlo. Una vez enviado, el equipo de Comercial de Velpay lo revisará.</div>
         <div id="wspSummaryContent"></div>
-        <div class="wsp-card" style="background:#FFFBEB;border-color:#FDE68A">
+        <div class="wsp-card">
           <div style="display:flex;gap:12px;align-items:flex-start">
             <span style="font-size:18px;flex-shrink:0">⚠️</span>
             <div>
@@ -3348,9 +3602,11 @@ body.dark-mode .velpay-form-input,body.dark-mode .velpay-form-select{background:
 
   <!-- Footer con navegación -->
   <div class="wsp-footer" id="wspFooter">
-    <button class="btn btn-ghost" id="wspBtnBack" onclick="cerrarAltaComercio()">Cancelar</button>
     <span style="flex:1"></span>
-    <button class="btn btn-primary" id="wspBtnNext" onclick="wspNextStep()">Continuar</button>
+    <div style="display:flex;gap:10px">
+      <button class="btn btn-ghost" id="wspBtnBack" onclick="cerrarAltaComercio()">Cancelar</button>
+      <button class="btn btn-primary" id="wspBtnNext" onclick="wspNextStep()">Continuar</button>
+    </div>
   </div>
 
 </div><!-- /altaComercioWorkspace -->
@@ -3399,6 +3655,19 @@ body.dark-mode .velpay-form-input,body.dark-mode .velpay-form-select{background:
     <div style="display:flex;gap:10px;flex-direction:column">
       <button onclick="confirmarSalidaOnboarding()" class="btn btn-primary" style="justify-content:center;width:100%;padding:12px">Sí, salir y guardar borrador</button>
       <button onclick="cancelarSalidaOnboarding()" class="btn btn-ghost" style="justify-content:center;width:100%;padding:12px">Continuar registro</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ MODAL: Confirmar salida alta comercio ============ -->
+<div id="altaExitModal" style="display:none;position:fixed;inset:0;z-index:9300;background:rgba(13,10,34,.5);backdrop-filter:blur(3px);align-items:center;justify-content:center">
+  <div style="background:#fff;border-radius:16px;padding:32px;max-width:440px;width:90%;box-shadow:0 24px 60px rgba(0,0,0,.25);font-family:'Work Sans',sans-serif">
+    <div style="font-size:17px;font-weight:600;color:#111827;margin-bottom:8px">¿Salir del registro?</div>
+    <div style="font-size:13.5px;color:#6B7280;line-height:1.6;margin-bottom:28px">Tienes información capturada en este formulario. ¿Qué deseas hacer con los datos antes de salir?</div>
+    <div style="display:flex;flex-direction:column;gap:10px">
+      <button onclick="altaExitGuardar()" class="btn btn-primary" style="justify-content:center;width:100%;padding:12px">Guardar borrador</button>
+      <button onclick="altaExitDescartar()" class="btn btn-ghost" style="justify-content:center;width:100%;padding:12px;color:#DC2626;border-color:#FECACA">Descartar cambios</button>
+      <button onclick="altaExitCancelar()" class="btn btn-ghost" style="justify-content:center;width:100%;padding:12px">Continuar registro</button>
     </div>
   </div>
 </div>
@@ -3662,7 +3931,10 @@ function renderPsAltas(){
     const acciones = isCorr
       ? `<button class="btn btn-ghost btn-sm" style="color:var(--action-primary)" onclick="event.stopPropagation();abrirCorreccionesComercio(${i})">Ver correcciones</button>`
       : isDraft
-        ? `<button class="btn btn-ghost btn-sm" style="color:var(--err-text)" onclick="event.stopPropagation();eliminarBorrador(${i})">Eliminar borrador</button>`
+        ? `<span style="display:inline-flex;gap:8px">
+            <button class="btn btn-ghost btn-sm" style="color:var(--action-primary);border-radius:8px" onclick="event.stopPropagation();retomarBorrador(${i})">Retomar</button>
+            <button class="btn btn-ghost btn-sm" style="color:var(--err-text);border-radius:8px" onclick="event.stopPropagation();eliminarBorrador(${i})">Eliminar</button>
+           </span>`
         : "";
     return `<tr style="cursor:pointer" onclick="openComercioProfile(${i},'proceso')">
       <td><b style="color:var(--text-strong)">${r[0]}</b></td>
@@ -3678,6 +3950,29 @@ renderPsAltas();
 /* P2-07: Eliminar borrador (Pre-registro) */
 function eliminarBorrador(i){
   if(!confirm(`¿Eliminar el borrador de "${psAltas[i][0]}"? Esta acción no se puede deshacer.`)) return;
+  psAltas.splice(i, 1);
+  renderPsAltas();
+}
+
+/* P2-08: Retomar borrador */
+function retomarBorrador(i){
+  const r = psAltas[i];
+  abrirAltaComercio();
+  // Pre-llenar tipo de persona
+  const rawTipo = r[2] || "";
+  _wspTipoPer = rawTipo.toLowerCase().includes("moral") ? "Moral" : rawTipo.includes("física") ? "Física" : "";
+  if(_wspTipoPer){
+    document.querySelectorAll(".wsp-type-card").forEach(c=>c.classList.remove("selected"));
+    const tcEl = document.getElementById(_wspTipoPer==="Moral"?"tc_moral":"tc_fisica");
+    if(tcEl) tcEl.classList.add("selected");
+    wspUpdateDocVisibility();
+  }
+  // Pre-llenar campos guardados
+  const nombre = document.getElementById("wf_nombreComercial"); if(nombre && r[0]!=="Borrador sin nombre") nombre.value = r[0];
+  const rfc    = document.getElementById("wf_rfc");             if(rfc    && r[1]!=="—") rfc.value = r[1];
+  // Marcar paso 0 como completado si hay tipo de persona
+  if(_wspTipoPer){ _wspDoneSteps = new Set([0]); wspShowStep(1); }
+  // Quitar de la lista de borradores (ya se está retomando)
   psAltas.splice(i, 1);
   renderPsAltas();
 }
@@ -3716,6 +4011,84 @@ let _wspDoneSteps = new Set();
 let _wspUploaded  = new Set();
 let _wspOcrDone   = new Set();
 let _wspTipoPer   = "";
+let _wspContactos = [
+  {nombre:"",tel:"",email:"",tipo:"negocio"},
+  {nombre:"",tel:"",email:"",tipo:"comercial"}
+];
+
+const _tipoLabel={"negocio":"Negocio","comercial":"Comercial","administrativo":"Administrativo","tecnico":"Técnico","otro":"Otro"};
+
+function wspRenderContactos(){
+  const hasContacts=_wspContactos.some(ct=>ct.nombre);
+  const formEl=document.getElementById("wf_contactoForm");
+  const listEl=document.getElementById("wf_contactoList");
+  if(!formEl||!listEl)return;
+  if(hasContacts){
+    formEl.style.display="none";
+    listEl.style.display="block";
+    wspRenderContactosList();
+  }else{
+    formEl.style.display="block";
+    listEl.style.display="none";
+  }
+}
+function wspRenderContactosList(){
+  const tbody=document.getElementById("wf_contactosBody");
+  if(!tbody)return;
+  tbody.innerHTML=_wspContactos.filter(ct=>ct.nombre).map((ct,i)=>`
+    <tr style="border-bottom:1px solid #F3F4F6">
+      <td style="padding:10px 10px;color:#111827;font-weight:500">${ct.nombre||"—"}</td>
+      <td style="padding:10px 10px;color:#6B7280;font-size:12px">${_tipoLabel[ct.tipo]||ct.tipo}</td>
+      <td style="padding:10px 10px;color:#6B7280;font-size:12px">${ct.tel||"—"}</td>
+      <td style="padding:10px 10px;color:#6B7280;font-size:12px">${ct.email||"—"}</td>
+      <td style="padding:10px 6px;text-align:right">
+        <button onclick="wspRemoveContacto(${i})" style="background:none;border:none;cursor:pointer;color:#D1D5DB;padding:2px" title="Eliminar">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:15px;height:15px"><path d="M18 6L6 18M6 6l12 12"/></svg>
+        </button>
+      </td>
+    </tr>`).join("");
+}
+function wspAnadirPrimerContacto(){
+  const nombre=document.getElementById("wf_ctNombre")?.value.trim()||"";
+  if(!nombre){alert("El nombre es obligatorio.");return;}
+  _wspContactos[0].nombre=nombre;
+  _wspContactos[0].tel=document.getElementById("wf_ctTel")?.value.trim()||"";
+  _wspContactos[0].email=document.getElementById("wf_ctEmail")?.value.trim()||"";
+  _wspContactos[0].tipo=document.getElementById("wf_contactoPrincipalTipo")?.value||"comercial";
+  document.getElementById("wf_contactoForm").style.display="none";
+  document.getElementById("wf_contactoList").style.display="block";
+  wspRenderContactosList();
+}
+
+function wspOpenContactoModal(){
+  ["modal_ctNombre","modal_ctTel","modal_ctEmail"].forEach(id=>{const el=document.getElementById(id);if(el)el.value="";});
+  const sel=document.getElementById("modal_ctTipo");if(sel)sel.value="comercial";
+  document.getElementById("wspContactoModal").style.display="flex";
+}
+function wspCloseContactoModal(){
+  document.getElementById("wspContactoModal").style.display="none";
+}
+function wspConfirmContacto(){
+  const nombre=document.getElementById("modal_ctNombre")?.value.trim()||"";
+  if(!nombre){alert("El nombre es obligatorio.");return;}
+  const tel=document.getElementById("modal_ctTel")?.value.trim()||"";
+  const email=document.getElementById("modal_ctEmail")?.value.trim()||"";
+  const tipo=document.getElementById("modal_ctTipo")?.value||"otro";
+  _wspContactos.push({nombre,tel,email,tipo});
+  wspRenderContactosList();
+  wspCloseContactoModal();
+}
+function wspAddContacto(){ wspOpenContactoModal(); }
+function wspRemoveContacto(i){
+  _wspContactos.splice(i,1);
+  if(!_wspContactos.some(ct=>ct.nombre)){
+    _wspContactos=[{nombre:"",tel:"",email:"",tipo:"negocio"}];
+    document.getElementById("wf_contactoForm").style.display="block";
+    document.getElementById("wf_contactoList").style.display="none";
+  }else{
+    wspRenderContactosList();
+  }
+}
 
 const WSP_STEPS = ["Tipo de persona","Documentación","Confirmar datos","Resumen y envío"];
 
@@ -3735,9 +4108,10 @@ function wspRequiredDocs(){
 
 function abrirAltaComercio(){
   _wspStep = 0; _wspDoneSteps = new Set(); _wspUploaded = new Set(); _wspOcrDone = new Set(); _wspTipoPer = "";
+  _wspContactos = [{nombre:"",tel:"",email:"",tipo:"negocio"},{nombre:"",tel:"",email:"",tipo:"comercial"}];
   wspResetDocs();
-  ["wf_nombreComercial","wf_razonSocial","wf_rfc","wf_calle","wf_colonia","wf_numero","wf_cp","wf_ciudad","wf_repNombre","wf_repRfc","wf_repCargo","wf_repTel","wf_repEmail"].forEach(id=>{const el=document.getElementById(id);if(el)el.value="";});
-  ["wf_giro","wf_regimen","wf_estado","wf_repIdTipo","wf_tipoPersona"].forEach(id=>{const el=document.getElementById(id);if(el)el.value="";});
+  ["wf_nombreComercial","wf_razonSocial","wf_rfc","wf_calle","wf_colonia","wf_numero","wf_cp","wf_ciudad","wf_repNombre","wf_repRfc","wf_repCargo","wf_repTel","wf_repEmail","wf_clabe","wf_numeroCuenta","wf_titularCuenta"].forEach(id=>{const el=document.getElementById(id);if(el)el.value="";});
+  ["wf_giro","wf_regimen","wf_estado","wf_repIdTipo","wf_tipoPersona","wf_banco"].forEach(id=>{const el=document.getElementById(id);if(el)el.value="";});
   document.querySelectorAll(".wsp-field--ocr,.wsp-field--attention").forEach(el=>{el.classList.remove("wsp-field--ocr","wsp-field--attention");const b=el.querySelector(".wsp-field-badge");if(b)b.remove();});
   document.querySelectorAll(".wsp-type-card").forEach(c=>c.classList.remove("selected"));
   const cb=document.getElementById("wspCorrBanner");if(cb)cb.style.display="none";
@@ -3746,7 +4120,7 @@ function abrirAltaComercio(){
   document.body.style.overflow="hidden";
 }
 
-function cerrarAltaComercio(exito=false){
+function _altaComercioClose(exito=false){
   document.getElementById("altaComercioWorkspace").style.display = "none";
   document.body.style.overflow = "";
   if(exito){
@@ -3760,6 +4134,34 @@ function cerrarAltaComercio(exito=false){
       tbody.prepend(tr);
     }
   }
+}
+function cerrarAltaComercio(exito=false){
+  if(exito){ _altaComercioClose(true); return; }
+  const hayDatos = typeof _wspStep!=="undefined" && _wspStep > 0;
+  const hayCampos = ["wf_rfc","wf_nombreComercial","wf_repNombre"].some(id=>{const el=document.getElementById(id);return el&&el.value.trim()!==""});
+  if(hayDatos||hayCampos){
+    document.getElementById("altaExitModal").style.display="flex";
+  } else {
+    _altaComercioClose(false);
+  }
+}
+function altaExitGuardar(){
+  document.getElementById("altaExitModal").style.display="none";
+  const nombre = document.getElementById("wf_nombreComercial")?.value.trim() || "Borrador sin nombre";
+  const rfc    = document.getElementById("wf_rfc")?.value.trim() || "—";
+  const tipo   = _wspTipoPer === "Moral" ? "Persona moral" : _wspTipoPer === "Física" ? "Persona física con act. emp." : "—";
+  const hoy    = new Date().toLocaleDateString("es-MX",{day:"2-digit",month:"short",year:"2-digit"});
+  psAltas.unshift([nombre, rfc, tipo, hoy, "Pre-registro"]);
+  renderPsAltas();
+  _altaComercioClose(false);
+}
+function altaExitDescartar(){
+  document.getElementById("altaExitModal").style.display="none";
+  ["wf_rfc","wf_nombreComercial","wf_repNombre","wf_repTel","wf_repEmail","wf_giro","wf_repCargo"].forEach(id=>{const el=document.getElementById(id);if(el)el.value="";});
+  _altaComercioClose(false);
+}
+function altaExitCancelar(){
+  document.getElementById("altaExitModal").style.display="none";
 }
 
 function wspResetDocs(){
@@ -3786,6 +4188,7 @@ function wspSelectTipo(tipo){
   const tpEl=document.getElementById("wf_tipoPersona");if(tpEl)tpEl.value=tipo;
   document.querySelectorAll(".wsp-type-card").forEach(c=>c.classList.remove("selected"));
   document.getElementById(tipo==="Moral"?"tc_moral":"tc_fisica").classList.add("selected");
+  const radio=document.getElementById(tipo==="Moral"?"radio_moral":"radio_fisica");if(radio)radio.checked=true;
   wspUpdateDocVisibility();
 }
 
@@ -3813,7 +4216,7 @@ function wspUploadDocOCR(btn,docId){
         const d=WSP_OCR_DATA[docId];
         btn.className="wsp-doc-btn uploaded"; btn.textContent="Reemplazar"; btn.disabled=false;
         if(item){item.classList.remove("wsp-doc-item--processing");item.classList.add("wsp-doc-item--extracted");}
-        if(status)status.innerHTML=`<span style="color:#059669">✓ ${d.fields} campo${d.fields!==1?"s":""} extraído${d.fields!==1?"s":""}</span>`;
+        if(status)status.innerHTML=`<span style="color:#374151">✓ ${d.fields} campo${d.fields!==1?"s":""} extraído${d.fields!==1?"s":""}</span>`;
         _wspUploaded.add(docId); _wspOcrDone.add(docId);
         wspPreFillFromOCR(docId); wspUpdateDocProgress();
       },1600);
@@ -3868,6 +4271,7 @@ function wspMarkFieldAttention(fieldId){
 function wspShowStep(n){
   _wspStep=n;
   document.querySelectorAll(".wsp-panel").forEach((p,i)=>p.classList.toggle("on",i===n));
+  if(n===2) wspRenderContactos();
   const btnBack=document.getElementById("wspBtnBack");
   const btnNext=document.getElementById("wspBtnNext");
   const footer=document.getElementById("wspFooter");
@@ -3881,7 +4285,7 @@ function wspShowStep(n){
   }
   if(n===2){
     const disp=document.getElementById("wsp_tipoPersDisplay");
-    if(disp)disp.textContent=_wspTipoPer==="Moral"?"🏢 Persona moral":"👤 Persona física con actividad empresarial";
+    if(disp)disp.textContent=_wspTipoPer==="Moral"?"Persona moral":"Persona física con actividad empresarial";
     ["wf_nombreComercial","wf_repTel","wf_repEmail","wf_giro","wf_repCargo"].forEach(id=>{
       const el=document.getElementById(id);const wrap=document.getElementById(id+"_wrap");
       if(el&&wrap&&!el.value&&!wrap.classList.contains("wsp-field--ocr"))wspMarkFieldAttention(id);
@@ -3911,6 +4315,8 @@ function wspPrevStep(){if(_wspStep>0)wspShowStep(_wspStep-1);}
 
 function wspNextStep(){
   if(_wspStep===0){
+    const nombre=document.getElementById("wf_nombreComercial")?.value.trim();
+    if(!nombre){alert("Ingresa el nombre del negocio para continuar.");return;}
     if(!_wspTipoPer){alert("Selecciona el tipo de persona para continuar.");return;}
     _wspDoneSteps.add(0); wspUpdateDocVisibility(); wspShowStep(1);
   } else if(_wspStep===1){
@@ -4153,7 +4559,7 @@ $("#txBody").innerHTML=tx.map(r=>{const d=destinoDe[r[2]]||"Comercio";return `<t
 function calcIVA(str){const n=parseFloat(str.replace(/[$,]/g,""));return "$"+Math.round(n*0.16).toLocaleString("en-US");}
 function calcTotal(str){const n=parseFloat(str.replace(/[$,]/g,""));return "$"+Math.round(n*1.16).toLocaleString("en-US");}
 const comAcciones=(r,i)=>`<div style="display:flex;gap:6px;align-items:center">
-  <button class="secondary-button-outline"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m0 0l-4-4m4 4l4-4M5 21h14"/></svg>Descargar EdoCta</button>
+  <button class="secondary-button-outline"><svg width="15" height="15" viewBox="0 0 15 15" fill="none"><path d="M14.0999 9.61938V12.5305C14.0999 12.9165 13.9466 13.2867 13.6736 13.5597C13.4006 13.8327 13.0304 13.986 12.6444 13.986H2.45554C2.06951 13.986 1.69929 13.8327 1.42632 13.5597C1.15335 13.2867 1 12.9165 1 12.5305V9.61938" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M3.91113 5.98047L7.54999 9.61933L11.1889 5.98047" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M7.5498 9.61926V0.885986" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Descargar EdoCta</button>
   <button class="kebab" onclick="openComMenu(event,${i})">⋯</button>
 </div>`;
 const spCell=sp=>{
@@ -4283,7 +4689,7 @@ function renderDistPagos(){
     const acciones=`<div style="display:flex;gap:6px;align-items:center">
       ${isRec
         ?`<button class="btn btn-sm" style="background:#dc2626;color:#fff;border-color:transparent;font-size:11.5px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:12px;height:12px"><path d="M12 16V4m0 0L7 9m5-5l5 5"/><path d="M4 17v2a1 1 0 001 1h14a1 1 0 001-1v-2"/></svg>Volver a cargar</button>`
-        :`<button class="btn btn-ghost btn-sm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:13px;height:13px"><path d="M12 3v12m0 0l-4-4m4 4l4-4M5 21h14"/></svg>CFDI</button>`
+        :`<button class="btn btn-ghost btn-sm"><svg width="15" height="15" viewBox="0 0 15 15" style="width:13px;height:13px" fill="none"><path d="M14.0999 9.61938V12.5305C14.0999 12.9165 13.9466 13.2867 13.6736 13.5597C13.4006 13.8327 13.0304 13.986 12.6444 13.986H2.45554C2.06951 13.986 1.69929 13.8327 1.42632 13.5597C1.15335 13.2867 1 12.9165 1 12.5305V9.61938" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M3.91113 5.98047L7.54999 9.61933L11.1889 5.98047" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M7.5498 9.61926V0.885986" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>CFDI</button>`
       }
       <button class="btn btn-ghost btn-sm" onclick="openAclaracion('Pago: ${r[0]}')" title="Aclaración"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:13px;height:13px"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg></button>
     </div>`;
@@ -4557,6 +4963,7 @@ const liqRowComercio=(r,i)=>`<tr style="cursor:pointer" onclick="openLiqDetalle(
   <td class="num">${r[3]}</td>
   <td class="num">${r[4]}</td>
   <td class="num" style="color:var(--text-muted)">${r[5]}</td>
+  <td class="num" style="color:var(--text-muted)">${calcIVA(r[5])}</td>
   <td class="num" style="color:${r[6]!=="—"?"var(--warn-text)":"var(--text-faint)"}">${r[6]}</td>
   <td class="num" style="font-weight:600;color:var(--text-strong)">${r[7]}</td>
   <td>${dispEstBadge(r[8])}</td></tr>`;
@@ -4570,6 +4977,7 @@ const liqRowPS=(r,i)=>`<tr style="cursor:pointer" onclick="openLiqDetalle('prove
   <td class="num">${r[4]}</td>
   <td class="num">${r[5]}</td>
   <td class="num" style="color:var(--text-muted)">${r[6]}</td>
+  <td class="num" style="color:var(--text-muted)">${calcIVA(r[6])}</td>
   <td class="num" style="color:${r[7]!=="—"?"var(--warn-text)":"var(--text-faint)"}">${r[7]}</td>
   <td class="num" style="font-weight:600;color:var(--text-strong)">${r[8]}</td>
   <td class="mono sub-2">${r[9]}</td>
@@ -4589,11 +4997,7 @@ document.getElementById("psLiqPSBody").innerHTML=psLiqPS.map(liqRowPS).join("");
     <td>${aprovBadge(r[4])}</td>
     <td class="mono sub-2">${r[9]}</td>
     <td style="white-space:nowrap">
-      <button class="btn btn-ghost btn-sm" style="gap:5px;margin-right:4px" onclick="event.stopPropagation();openQR('${r[0].replace(/'/g,"\\'")}','${r[1]}')">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:13px;height:13px;flex-shrink:0"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3M21 14v7h-7"/></svg>
-        Ver QR
-      </button>
-      <button class="btn btn-ghost btn-sm" onclick="openLlavesModal(${i})">Ver llaves</button>
+      <button class="btn btn-ghost btn-sm" style="border-radius:8px;box-shadow:0 1px 2px rgba(0,0,0,.06)" onclick="openLlavesModal(${i})">Ver llaves</button>
     </td></tr>`).join("");
 })();
 function openLlavesModal(i){
@@ -4653,18 +5057,21 @@ const EYE_OFF=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke
 function togglePw(btn){const i=btn.parentElement.querySelector("input");const show=i.type==="password";i.type=show?"text":"password";btn.innerHTML=show?EYE_ON:EYE_OFF;}
 
 const txMovBadge=e=>{const m={"Cargo":"b-ok","Devolución":"b-warn","Cancelación":"b-neutral","Contracargo":"b-err"};return badge(e,m[e]||"b-neutral");};
-const txMarcaColors={"Visa":"#1A1F71","Mastercard":"#EB001B","American Express":"#007A5E"};
-const txMarcaChip=e=>`<span style="display:inline-flex;align-items:center;gap:4px;font-size:11.5px;font-weight:600;color:${txMarcaColors[e]||"#374151"}">${e}</span>`;
+const txMarcaLogos={
+  "Visa":`<svg viewBox="0 0 50 18" width="36" height="13" xmlns="http://www.w3.org/2000/svg"><text x="1" y="14" font-family="Arial,sans-serif" font-size="17" font-weight="900" font-style="italic" fill="#1A1F71">VISA</text></svg>`,
+  "Mastercard":`<svg viewBox="0 0 36 24" width="28" height="19" xmlns="http://www.w3.org/2000/svg"><circle cx="13" cy="12" r="10" fill="#EB001B"/><circle cx="23" cy="12" r="10" fill="#F79E1B" opacity="0.88"/></svg>`,
+  "American Express":`<svg viewBox="0 0 46 20" width="40" height="17" xmlns="http://www.w3.org/2000/svg"><rect width="46" height="20" rx="3" fill="#2E77BC"/><text x="5" y="14" font-family="Arial,sans-serif" font-size="9.5" font-weight="bold" fill="white" letter-spacing="0.4">AMEX</text></svg>`
+};
+const txMarcaChip=e=>`<span style="display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:500;color:#374151">${txMarcaLogos[e]||""}${e}</span>`;
 $("#psTxBody").innerHTML=psTx.map(r=>`<tr>
-  <td>${txMovBadge(r[9])}</td>
-  <td class="mono" style="font-size:12px">${r[0]}</td>
   <td class="mono sub-2">${r[10]}</td>
+  <td class="mono" style="font-size:12px">${r[0]}</td>
+  <td>${txMovBadge(r[9])}</td>
   <td class="mono sub-2">${r[1]}</td>
   <td style="font-weight:500">${r[2]}</td>
   <td>${txMarcaChip(r[11])}</td>
   <td class="mono sub-2">${r[12]}</td>
-  <td style="font-size:12px">${r[5]}</td>
-  <td style="font-size:12px">${r[13]}</td>
+  <td style="font-size:12px">${r[5]} ${r[13]}</td>
   <td style="font-size:12px;color:var(--text-muted)">${r[14]}</td>
   <td class="num" style="font-weight:500">${r[3]}</td>
   <td>${badge(r[6],r[7])}</td>
@@ -4928,7 +5335,7 @@ const titles={
   conciliacion:"Conciliación",
   "nueva-conciliacion":"",
 };
-const DL=t=>`<button class="btn btn-secondary"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m0 0l-4-4m4 4l4-4M5 21h14"/></svg>${t}</button>`;
+const DL=t=>`<button class="btn btn-secondary"><svg width="15" height="15" viewBox="0 0 15 15" fill="none"><path d="M14.0999 9.61938V12.5305C14.0999 12.9165 13.9466 13.2867 13.6736 13.5597C13.4006 13.8327 13.0304 13.986 12.6444 13.986H2.45554C2.06951 13.986 1.69929 13.8327 1.42632 13.5597C1.15335 13.2867 1 12.9165 1 12.5305V9.61938" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M3.91113 5.98047L7.54999 9.61933L11.1889 5.98047" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M7.5498 9.61926V0.885986" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>${t}</button>`;
 const actions={
   dashboard:"","dist-cartera":DL("Exportar"),comisiones:DL("Descargar"),
   "estados-facturacion":"",
@@ -5936,112 +6343,240 @@ function removeReportSchedule(btn){
 
 /* ===== ESTADOS DE CUENTA Y FACTURACIÓN ===== */
 const EF_DATA=[
-  {id:1,comercio:"Comercio Alfa SA de CV",rfc:"CALF200101ABC",periodo:"Nov 2026",cierre:"30 nov 2026",liquidaciones:22,comisiones:18420.50,iva:2947.28,total:21367.78,estatus:"generado"},
-  {id:2,comercio:"Distribuidora Beta SRL",rfc:"DBSR190305XYZ",periodo:"Nov 2026",cierre:"30 nov 2026",liquidaciones:19,comisiones:9810.00,iva:1569.60,total:11379.60,estatus:"generado"},
-  {id:3,comercio:"Tiendas Gama SA de CV",rfc:"TGAM180612GHI",periodo:"Nov 2026",cierre:"30 nov 2026",liquidaciones:25,comisiones:24150.00,iva:3864.00,total:28014.00,estatus:"generado"},
-  {id:4,comercio:"Farmacia Delta SA de CV",rfc:"FDEL210903JKL",periodo:"Nov 2026",cierre:"30 nov 2026",liquidaciones:18,comisiones:8090.00,iva:1294.40,total:9384.40,estatus:"generado"},
-  {id:5,comercio:"Panadería Omega SC",rfc:"POME150820MNO",periodo:"Nov 2026",cierre:"Pendiente",liquidaciones:"—",comisiones:null,iva:null,total:null,estatus:"pendiente"},
+  {id:1,comercio:"Gloria López Gavito",rfc:"GLGA800115SL1",direccion:"Cerro de la Campana 109 LM Fracc. Lomas de Mazatlán CP 82110, Mazatlán Sinaloa",periodo:"01 al 31 de Oct del 2026",cierre:"31 oct 2026",liquidaciones:93,venta_total:153450.00,comisiones:1794.62,iva:287.14,total:2081.76,depositado:151368.24,estatus:"generado"},
+  {id:2,comercio:"Servicios TecnoRed SA de CV",rfc:"STEC190305XYZ",direccion:"Blvd. M. Ávila Camacho 2847, Naucalpan, Edo. Méx.",periodo:"01 al 30 de Nov del 2026",cierre:"30 nov 2026",liquidaciones:19,venta_total:98100.00,comisiones:9810.00,iva:1569.60,total:11379.60,depositado:86720.40,estatus:"generado"},
+  {id:3,comercio:"Autopartes del Norte SA de CV",rfc:"ANOR180612GHI",direccion:"Carretera Monterrey-Saltillo km 12, Monterrey, NL",periodo:"01 al 30 de Nov del 2026",cierre:"30 nov 2026",liquidaciones:25,venta_total:241500.00,comisiones:24150.00,iva:3864.00,total:28014.00,depositado:213486.00,estatus:"generado"},
+  {id:4,comercio:"Taller Mecánico Díaz SC",rfc:"TMDI210903JKL",direccion:"Calle Hidalgo 456, Col. Centro, Puebla, Pue.",periodo:"01 al 30 de Nov del 2026",cierre:"30 nov 2026",liquidaciones:18,venta_total:80900.00,comisiones:8090.00,iva:1294.40,total:9384.40,depositado:71515.60,estatus:"generado"},
+  {id:5,comercio:"Panadería Omega SC",rfc:"POME150820MNO",direccion:"Calle 5 de Mayo 789, Col. Moderna, Guadalajara, Jal.",periodo:"01 al 30 de Nov del 2026",cierre:"Pendiente",liquidaciones:"—",venta_total:null,comisiones:null,iva:null,total:null,depositado:null,estatus:"pendiente"},
 ];
 const EF_DETALLE={
   1:[
-    {fecha:"01 nov",folio:"LIQ-2026-1101",txns:142,volumen:82500,comision:825.00},
-    {fecha:"02 nov",folio:"LIQ-2026-1102",txns:118,volumen:67200,comision:672.00},
-    {fecha:"03 nov",folio:"LIQ-2026-1103",txns:135,volumen:78300,comision:783.00},
-    {fecha:"04 nov",folio:"LIQ-2026-1104",txns:160,volumen:94100,comision:941.00},
-    {fecha:"05 nov",folio:"LIQ-2026-1105",txns:109,volumen:62000,comision:620.00},
-    {fecha:"08 nov",folio:"LIQ-2026-1108",txns:174,volumen:101400,comision:1014.00},
-    {fecha:"09 nov",folio:"LIQ-2026-1109",txns:131,volumen:76200,comision:762.00},
-    {fecha:"10 nov",folio:"LIQ-2026-1110",txns:148,volumen:86500,comision:865.00},
-    {fecha:"11 nov",folio:"LIQ-2026-1111",txns:122,volumen:71100,comision:711.00},
-    {fecha:"12 nov",folio:"LIQ-2026-1112",txns:155,volumen:90300,comision:903.00},
-    {fecha:"15 nov",folio:"LIQ-2026-1115",txns:167,volumen:97400,comision:974.00},
-    {fecha:"16 nov",folio:"LIQ-2026-1116",txns:139,volumen:81000,comision:810.00},
-    {fecha:"17 nov",folio:"LIQ-2026-1117",txns:128,volumen:74600,comision:746.00},
-    {fecha:"18 nov",folio:"LIQ-2026-1118",txns:146,volumen:85000,comision:850.00},
-    {fecha:"19 nov",folio:"LIQ-2026-1119",txns:112,volumen:65200,comision:652.00},
-    {fecha:"22 nov",folio:"LIQ-2026-1122",txns:181,volumen:105500,comision:1055.00},
-    {fecha:"23 nov",folio:"LIQ-2026-1123",txns:143,volumen:83300,comision:833.00},
-    {fecha:"24 nov",folio:"LIQ-2026-1124",txns:136,volumen:79200,comision:792.00},
-    {fecha:"25 nov",folio:"LIQ-2026-1125",txns:119,volumen:69400,comision:694.00},
-    {fecha:"26 nov",folio:"LIQ-2026-1126",txns:154,volumen:89700,comision:897.00},
-    {fecha:"29 nov",folio:"LIQ-2026-1129",txns:162,volumen:94400,comision:944.00},
-    {fecha:"30 nov",folio:"LIQ-2026-1130",txns:171,volumen:99650,comision:996.50},
+    {ft:"28/09/26",fp:"01/10/26",tipo:"C",monto:1200.00,com:36.00},
+    {ft:"30/09/26",fp:"01/10/26",tipo:"C",monto:1000.00,com:10.50},
+    {ft:"30/09/26",fp:"01/10/26",tipo:"C",monto:1200.00,com:12.60},
+    {ft:"30/09/26",fp:"01/10/26",tipo:"C",monto:1000.00,com:10.50},
+    {ft:"30/09/26",fp:"01/10/26",tipo:"C",monto:1500.00,com:15.75},
+    {ft:"30/09/26",fp:"01/10/26",tipo:"D",monto:1000.00,com:10.50},
+    {ft:"30/09/26",fp:"01/10/26",tipo:"I",monto:1200.00,com:36.00},
+    {ft:"01/10/26",fp:"02/10/26",tipo:"C",monto:1200.00,com:12.60},
+    {ft:"01/10/26",fp:"02/10/26",tipo:"C",monto:1500.00,com:15.75},
+    {ft:"01/10/26",fp:"02/10/26",tipo:"C",monto:1000.00,com:10.50},
+    {ft:"01/10/26",fp:"02/10/26",tipo:"C",monto:1000.00,com:10.50},
+    {ft:"01/10/26",fp:"02/10/26",tipo:"C",monto:1000.00,com:10.50},
+    {ft:"01/10/26",fp:"02/10/26",tipo:"D",monto:1000.00,com:10.50},
+    {ft:"01/10/26",fp:"02/10/26",tipo:"D",monto:1000.00,com:10.50},
+    {ft:"01/10/26",fp:"02/10/26",tipo:"D",monto:2000.00,com:21.00},
+    {ft:"01/10/26",fp:"02/10/26",tipo:"D",monto:1200.00,com:12.60},
+    {ft:"01/10/26",fp:"02/10/26",tipo:"D",monto:5000.00,com:52.50},
+    {ft:"30/09/26",fp:"05/10/26",tipo:"C",monto:1000.00,com:30.00},
+    {ft:"30/09/26",fp:"05/10/26",tipo:"C",monto:1000.00,com:30.00},
+    {ft:"01/10/26",fp:"06/10/26",tipo:"C",monto:1000.00,com:30.00},
+    {ft:"15/10/26",fp:"16/10/26",tipo:"C",monto:11000.00,com:115.50},
+    {ft:"15/10/26",fp:"16/10/26",tipo:"C",monto:1300.00,com:13.65},
+    {ft:"15/10/26",fp:"16/10/26",tipo:"D",monto:1000.00,com:10.50},
+    {ft:"15/10/26",fp:"16/10/26",tipo:"D",monto:1200.00,com:12.60},
+    {ft:"15/10/26",fp:"16/10/26",tipo:"D",monto:500.00,com:5.25},
+    {ft:"15/10/26",fp:"16/10/26",tipo:"D",monto:1200.00,com:12.60},
+    {ft:"15/10/26",fp:"16/10/26",tipo:"D",monto:1200.00,com:12.60},
+    {ft:"15/10/26",fp:"16/10/26",tipo:"D",monto:2000.00,com:21.00},
+    {ft:"15/10/26",fp:"16/10/26",tipo:"D",monto:1200.00,com:12.60},
+    {ft:"16/10/26",fp:"19/10/26",tipo:"C",monto:1200.00,com:12.60},
+    {ft:"16/10/26",fp:"19/10/26",tipo:"C",monto:1200.00,com:12.60},
+    {ft:"16/10/26",fp:"19/10/26",tipo:"C",monto:2000.00,com:21.00},
+    {ft:"16/10/26",fp:"19/10/26",tipo:"D",monto:2000.00,com:21.00},
+    {ft:"16/10/26",fp:"19/10/26",tipo:"D",monto:1000.00,com:10.50},
+    {ft:"16/10/26",fp:"19/10/26",tipo:"D",monto:200.00,com:2.10},
+    {ft:"16/10/26",fp:"19/10/26",tipo:"D",monto:1000.00,com:10.50},
+    {ft:"17/10/26",fp:"19/10/26",tipo:"C",monto:1000.00,com:10.50},
+    {ft:"17/10/26",fp:"19/10/26",tipo:"C",monto:1000.00,com:10.50},
+    {ft:"17/10/26",fp:"19/10/26",tipo:"D",monto:2000.00,com:21.00},
+    {ft:"17/10/26",fp:"19/10/26",tipo:"D",monto:1200.00,com:12.60},
+    {ft:"17/10/26",fp:"19/10/26",tipo:"D",monto:1000.00,com:10.50},
+    {ft:"19/10/26",fp:"20/10/26",tipo:"C",monto:1200.00,com:12.60},
+    {ft:"19/10/26",fp:"20/10/26",tipo:"C",monto:1000.00,com:10.50},
+    {ft:"19/10/26",fp:"20/10/26",tipo:"D",monto:1200.00,com:12.60},
+    {ft:"19/10/26",fp:"20/10/26",tipo:"D",monto:1200.00,com:12.60},
+    {ft:"20/10/26",fp:"21/10/26",tipo:"C",monto:6000.00,com:63.00},
+    {ft:"20/10/26",fp:"21/10/26",tipo:"C",monto:3000.00,com:31.50},
+    {ft:"20/10/26",fp:"21/10/26",tipo:"C",monto:1250.00,com:13.13},
+    {ft:"20/10/26",fp:"21/10/26",tipo:"C",monto:4000.00,com:42.00},
+    {ft:"20/10/26",fp:"21/10/26",tipo:"D",monto:1000.00,com:10.50},
+    {ft:"20/10/26",fp:"21/10/26",tipo:"D",monto:2200.00,com:23.10},
+    {ft:"20/10/26",fp:"21/10/26",tipo:"D",monto:1200.00,com:12.60},
+    {ft:"20/10/26",fp:"21/10/26",tipo:"D",monto:1200.00,com:12.60},
+    {ft:"20/10/26",fp:"21/10/26",tipo:"D",monto:1000.00,com:10.50},
+    {ft:"21/10/26",fp:"22/10/26",tipo:"C",monto:1000.00,com:10.50},
+    {ft:"21/10/26",fp:"22/10/26",tipo:"C",monto:2000.00,com:21.00},
+    {ft:"21/10/26",fp:"22/10/26",tipo:"C",monto:1000.00,com:10.50},
+    {ft:"21/10/26",fp:"22/10/26",tipo:"C",monto:1200.00,com:12.60},
+    {ft:"21/10/26",fp:"22/10/26",tipo:"C",monto:2400.00,com:25.20},
+    {ft:"21/10/26",fp:"22/10/26",tipo:"C",monto:1300.00,com:13.65},
+    {ft:"21/10/26",fp:"22/10/26",tipo:"D",monto:1000.00,com:10.50},
+    {ft:"21/10/26",fp:"22/10/26",tipo:"D",monto:1200.00,com:12.60},
+    {ft:"21/10/26",fp:"22/10/26",tipo:"D",monto:1000.00,com:10.50},
+    {ft:"21/10/26",fp:"22/10/26",tipo:"D",monto:1000.00,com:10.50},
+    {ft:"21/10/26",fp:"22/10/26",tipo:"D",monto:1200.00,com:12.60},
+    {ft:"21/10/26",fp:"22/10/26",tipo:"D",monto:1000.00,com:10.50},
+    {ft:"21/10/26",fp:"22/10/26",tipo:"D",monto:2000.00,com:21.00},
+    {ft:"22/10/26",fp:"23/10/26",tipo:"C",monto:2000.00,com:21.00},
+    {ft:"21/10/26",fp:"26/10/26",tipo:"C",monto:4000.00,com:120.00},
+    {ft:"26/10/26",fp:"27/10/26",tipo:"C",monto:1200.00,com:12.60},
+    {ft:"26/10/26",fp:"27/10/26",tipo:"C",monto:1200.00,com:12.60},
+    {ft:"26/10/26",fp:"27/10/26",tipo:"D",monto:1200.00,com:12.60},
+    {ft:"26/10/26",fp:"27/10/26",tipo:"D",monto:2000.00,com:21.00},
+    {ft:"27/10/26",fp:"28/10/26",tipo:"C",monto:3000.00,com:31.50},
+    {ft:"27/10/26",fp:"28/10/26",tipo:"C",monto:1200.00,com:12.60},
+    {ft:"27/10/26",fp:"28/10/26",tipo:"C",monto:1000.00,com:10.50},
+    {ft:"27/10/26",fp:"28/10/26",tipo:"C",monto:1000.00,com:10.50},
+    {ft:"27/10/26",fp:"28/10/26",tipo:"C",monto:1000.00,com:10.50},
+    {ft:"27/10/26",fp:"28/10/26",tipo:"C",monto:7500.00,com:78.75},
+    {ft:"27/10/26",fp:"28/10/26",tipo:"C",monto:1200.00,com:12.60},
+    {ft:"27/10/26",fp:"28/10/26",tipo:"C",monto:2000.00,com:21.00},
+    {ft:"27/10/26",fp:"28/10/26",tipo:"C",monto:1200.00,com:12.60},
+    {ft:"27/10/26",fp:"28/10/26",tipo:"D",monto:1200.00,com:12.60},
+    {ft:"27/10/26",fp:"28/10/26",tipo:"D",monto:1200.00,com:12.60},
+    {ft:"27/10/26",fp:"28/10/26",tipo:"D",monto:1000.00,com:10.50},
+    {ft:"27/10/26",fp:"28/10/26",tipo:"D",monto:1000.00,com:10.50},
+    {ft:"27/10/26",fp:"28/10/26",tipo:"D",monto:6000.00,com:63.00},
+    {ft:"27/10/26",fp:"28/10/26",tipo:"D",monto:2000.00,com:21.00},
+    {ft:"27/10/26",fp:"28/10/26",tipo:"D",monto:1000.00,com:10.50},
+    {ft:"27/10/26",fp:"28/10/26",tipo:"D",monto:1000.00,com:10.50},
+    {ft:"27/10/26",fp:"28/10/26",tipo:"D",monto:1200.00,com:12.60},
+    {ft:"27/10/26",fp:"28/10/26",tipo:"D",monto:1100.00,com:11.55},
+    {ft:"27/10/26",fp:"28/10/26",tipo:"D",monto:900.00,com:9.45},
+  ],
+  2:[
+    {ft:"03 nov 26",fp:"05 nov 26",tipo:"C",monto:5200.00,com:520.00},
+    {ft:"05 nov 26",fp:"07 nov 26",tipo:"C",monto:4850.00,com:485.00},
+    {ft:"07 nov 26",fp:"09 nov 26",tipo:"C",monto:6100.00,com:610.00},
+    {ft:"10 nov 26",fp:"12 nov 26",tipo:"D",monto:380.00,com:38.00},
+    {ft:"12 nov 26",fp:"14 nov 26",tipo:"C",monto:5450.00,com:545.00},
+    {ft:"14 nov 26",fp:"16 nov 26",tipo:"C",monto:6200.00,com:620.00},
+    {ft:"17 nov 26",fp:"19 nov 26",tipo:"C",monto:4900.00,com:490.00},
+    {ft:"19 nov 26",fp:"21 nov 26",tipo:"C",monto:5800.00,com:580.00},
+    {ft:"21 nov 26",fp:"23 nov 26",tipo:"C",monto:6050.00,com:605.00},
+    {ft:"24 nov 26",fp:"26 nov 26",tipo:"C",monto:5300.00,com:530.00},
+    {ft:"26 nov 26",fp:"28 nov 26",tipo:"C",monto:4750.00,com:475.00},
+    {ft:"28 nov 26",fp:"30 nov 26",tipo:"C",monto:5600.00,com:560.00},
+    {ft:"29 nov 26",fp:"01 dic 26",tipo:"C",monto:6300.00,com:630.00},
+    {ft:"30 nov 26",fp:"02 dic 26",tipo:"D",monto:450.00,com:45.00},
+    {ft:"30 nov 26",fp:"02 dic 26",tipo:"C",monto:4770.00,com:477.00},
+  ],
+  3:[
+    {ft:"03 nov 26",fp:"05 nov 26",tipo:"C",monto:10500.00,com:1050.00},
+    {ft:"04 nov 26",fp:"06 nov 26",tipo:"C",monto:9800.00,com:980.00},
+    {ft:"05 nov 26",fp:"07 nov 26",tipo:"C",monto:11200.00,com:1120.00},
+    {ft:"07 nov 26",fp:"09 nov 26",tipo:"C",monto:8900.00,com:890.00},
+    {ft:"10 nov 26",fp:"12 nov 26",tipo:"D",monto:750.00,com:75.00},
+    {ft:"11 nov 26",fp:"13 nov 26",tipo:"C",monto:10100.00,com:1010.00},
+    {ft:"12 nov 26",fp:"14 nov 26",tipo:"C",monto:9500.00,com:950.00},
+    {ft:"14 nov 26",fp:"16 nov 26",tipo:"C",monto:11500.00,com:1150.00},
+    {ft:"17 nov 26",fp:"19 nov 26",tipo:"C",monto:8700.00,com:870.00},
+    {ft:"18 nov 26",fp:"20 nov 26",tipo:"C",monto:10200.00,com:1020.00},
+    {ft:"19 nov 26",fp:"21 nov 26",tipo:"C",monto:9800.00,com:980.00},
+    {ft:"21 nov 26",fp:"23 nov 26",tipo:"C",monto:11000.00,com:1100.00},
+    {ft:"24 nov 26",fp:"26 nov 26",tipo:"C",monto:9400.00,com:940.00},
+    {ft:"25 nov 26",fp:"27 nov 26",tipo:"D",monto:600.00,com:60.00},
+    {ft:"26 nov 26",fp:"28 nov 26",tipo:"C",monto:10800.00,com:1080.00},
+    {ft:"27 nov 26",fp:"29 nov 26",tipo:"C",monto:9200.00,com:920.00},
+    {ft:"28 nov 26",fp:"30 nov 26",tipo:"C",monto:11300.00,com:1130.00},
+    {ft:"29 nov 26",fp:"01 dic 26",tipo:"C",monto:9700.00,com:970.00},
+    {ft:"30 nov 26",fp:"02 dic 26",tipo:"C",monto:10500.00,com:1050.00},
+    {ft:"30 nov 26",fp:"02 dic 26",tipo:"C",monto:7050.00,com:705.00},
+  ],
+  4:[
+    {ft:"03 nov 26",fp:"05 nov 26",tipo:"C",monto:4500.00,com:450.00},
+    {ft:"05 nov 26",fp:"07 nov 26",tipo:"C",monto:4200.00,com:420.00},
+    {ft:"07 nov 26",fp:"09 nov 26",tipo:"D",monto:320.00,com:32.00},
+    {ft:"10 nov 26",fp:"12 nov 26",tipo:"C",monto:5100.00,com:510.00},
+    {ft:"12 nov 26",fp:"14 nov 26",tipo:"C",monto:4800.00,com:480.00},
+    {ft:"14 nov 26",fp:"16 nov 26",tipo:"C",monto:3900.00,com:390.00},
+    {ft:"17 nov 26",fp:"19 nov 26",tipo:"C",monto:4600.00,com:460.00},
+    {ft:"19 nov 26",fp:"21 nov 26",tipo:"C",monto:5200.00,com:520.00},
+    {ft:"21 nov 26",fp:"23 nov 26",tipo:"C",monto:4350.00,com:435.00},
+    {ft:"24 nov 26",fp:"26 nov 26",tipo:"C",monto:3800.00,com:380.00},
+    {ft:"26 nov 26",fp:"28 nov 26",tipo:"D",monto:280.00,com:28.00},
+    {ft:"28 nov 26",fp:"30 nov 26",tipo:"C",monto:4950.00,com:495.00},
+    {ft:"29 nov 26",fp:"01 dic 26",tipo:"C",monto:5300.00,com:530.00},
+    {ft:"30 nov 26",fp:"02 dic 26",tipo:"C",monto:4600.00,com:460.00},
+    {ft:"30 nov 26",fp:"02 dic 26",tipo:"C",monto:5000.00,com:500.00},
   ],
 };
 function mxn(n){return n==null?"—":"$"+n.toLocaleString("es-MX",{minimumFractionDigits:2,maximumFractionDigits:2});}
-function renderEfBody(){
-  document.getElementById("efBody").innerHTML=EF_DATA.map(r=>{
-    const badge=r.estatus==="generado"
-      ?`<span class="badge b-ok"><span class="bd"></span>Generado</span>`
-      :`<span class="badge b-warn"><span class="bd"></span>Pendiente</span>`;
-    const acciones=r.estatus==="generado"
-      ?`<div style="display:flex;gap:5px;flex-wrap:wrap">
-          <button class="btn btn-ghost btn-sm" onclick="openEfDrawer(${r.id})">Ver detalle</button>
-          <button class="btn btn-ghost btn-sm" title="Descargar estado de cuenta PDF">EC PDF</button>
-          <button class="btn btn-ghost btn-sm" title="Descargar factura PDF">Fact. PDF</button>
-          <button class="btn btn-ghost btn-sm" title="Descargar factura XML">Fact. XML</button>
-        </div>`
-      :`<span style="font-size:12px;color:var(--text-faint)">Cierre pendiente</span>`;
-    return`<tr>
-      <td style="font-weight:500;color:var(--text-strong)">${r.comercio}</td>
-      <td class="num" style="font-size:12px;color:var(--text-muted)">${r.rfc}</td>
-      <td>${r.periodo}</td>
-      <td style="color:var(--text-muted);font-size:13px">${r.cierre}</td>
-      <td class="num">${typeof r.liquidaciones==="number"?r.liquidaciones:"—"}</td>
-      <td class="num" style="font-weight:500">${mxn(r.comisiones)}</td>
-      <td class="num">${mxn(r.iva)}</td>
-      <td class="num" style="font-weight:600">${mxn(r.total)}</td>
-      <td>${badge}</td>
-      <td>${acciones}</td>
-    </tr>`;
-  }).join("");
-}
 function openEfDrawer(id){
   const r=EF_DATA.find(x=>x.id===id);
   if(!r)return;
-  document.getElementById("efDrawerTitle").textContent=r.comercio;
-  document.getElementById("efDrawerSub").textContent=`Estado de cuenta · ${r.periodo} · RFC: ${r.rfc}`;
+  document.getElementById("efDrawerTitle").textContent="Estado de cuenta";
+  document.getElementById("efDrawerSub").textContent=r.comercio;
   const detalle=EF_DETALLE[id]||[];
-  const rows=detalle.map(d=>`<tr>
-    <td>${d.fecha}</td>
-    <td class="num" style="font-size:12px;color:var(--text-muted)">${d.folio}</td>
-    <td class="num">${d.txns}</td>
-    <td class="num">${mxn(d.volumen)}</td>
-    <td class="num" style="font-weight:500;color:var(--text-strong)">${mxn(d.comision)}</td>
-  </tr>`).join("");
+  const rows=detalle.map(d=>{
+    const iva=parseFloat((d.com*0.16).toFixed(2));
+    const tot=parseFloat((d.com+iva).toFixed(2));
+    const isD=d.tipo==="D", isI=d.tipo==="I";
+    const bg=isD?"#FEF2F2":isI?"#FEF3C7":"#EFF6FF";
+    const col=isD?"#DC2626":isI?"#92400E":"#1D4ED8";
+    return `<tr>
+      <td style="font-size:12px">${d.ft}</td>
+      <td style="font-size:12px;color:var(--text-muted)">${d.fp}</td>
+      <td style="text-align:center"><span style="display:inline-block;padding:1px 7px;border-radius:4px;font-size:11px;font-weight:700;background:${bg};color:${col}">${d.tipo}</span></td>
+      <td class="num">${mxn(d.monto)}</td>
+      <td class="num">${mxn(d.com)}</td>
+      <td class="num">${mxn(iva)}</td>
+      <td class="num" style="font-weight:600">${mxn(tot)}</td>
+    </tr>`;
+  }).join("");
   document.getElementById("efDrawerBody").innerHTML=`
-    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-bottom:20px">
-      <div style="background:var(--bg-subtle);border-radius:10px;padding:14px 16px">
-        <div style="font-size:12px;color:var(--text-muted);margin-bottom:4px">Comisiones retenidas</div>
-        <div style="font-size:18px;font-weight:600;color:var(--text-strong)">${mxn(r.comisiones)}</div>
+    <div style="border:1px solid #DDD6FE;border-radius:10px;overflow:hidden;display:flex;margin-bottom:16px">
+      <div style="width:30px;background:#EDE9FE;display:flex;align-items:center;justify-content:center;flex-shrink:0">
+        <span style="writing-mode:vertical-rl;transform:rotate(180deg);font-size:10px;font-weight:700;color:#6D28D9;letter-spacing:.6px;text-transform:uppercase;white-space:nowrap">Datos generales</span>
       </div>
-      <div style="background:var(--bg-subtle);border-radius:10px;padding:14px 16px">
-        <div style="font-size:12px;color:var(--text-muted);margin-bottom:4px">IVA (16%)</div>
-        <div style="font-size:18px;font-weight:600;color:var(--text-strong)">${mxn(r.iva)}</div>
-      </div>
-      <div style="background:var(--info-bg);border-radius:10px;padding:14px 16px">
-        <div style="font-size:12px;color:var(--info-text);margin-bottom:4px">Total a facturar</div>
-        <div style="font-size:18px;font-weight:700;color:var(--info-text)">${mxn(r.total)}</div>
+      <div style="flex:1;display:grid;grid-template-columns:1fr 1fr">
+        <div style="padding:14px 16px;border-right:1px solid #DDD6FE">
+          <div style="font-size:11px;font-weight:700;color:#6D28D9;text-transform:uppercase;letter-spacing:.5px;margin-bottom:10px">Datos del comercio</div>
+          <div style="font-size:14px;font-weight:600;color:var(--text-strong);margin-bottom:5px">${r.comercio}</div>
+          <div style="font-size:12px;color:var(--text-muted);margin-bottom:3px">RFC: ${r.rfc}</div>
+          <div style="font-size:12px;color:var(--text-muted);line-height:1.5">${r.direccion}</div>
+        </div>
+        <div style="padding:14px 16px">
+          <div style="font-size:11px;font-weight:700;color:#6D28D9;text-transform:uppercase;letter-spacing:.5px;margin-bottom:10px">Inicio y corte</div>
+          <div style="font-size:13px;color:var(--text-muted);margin-bottom:14px">${r.periodo}</div>
+          <div style="display:flex;justify-content:space-between;margin-bottom:6px">
+            <span style="font-size:12px;color:var(--text-muted)">Total de venta</span>
+            <span style="font-size:12px;font-weight:500;color:var(--text-strong)">${mxn(r.venta_total)}</span>
+          </div>
+          <div style="display:flex;justify-content:space-between;margin-bottom:8px">
+            <span style="font-size:12px;color:var(--text-muted)">Total comisiones Velpay</span>
+            <span style="font-size:12px;font-weight:500;color:var(--text-strong)">${mxn(r.total)}</span>
+          </div>
+          <div style="display:flex;justify-content:space-between;padding-top:8px;border-top:1px solid #DDD6FE">
+            <span style="font-size:12px;font-weight:600;color:var(--text-strong)">Total depositado</span>
+            <span style="font-size:13px;font-weight:700;color:#1D4ED8">${mxn(r.depositado)}</span>
+          </div>
+        </div>
       </div>
     </div>
-    <div style="display:flex;gap:8px;margin-bottom:18px">
-      <button class="btn btn-secondary btn-sm">Descargar EC PDF</button>
-      <button class="btn btn-secondary btn-sm">Descargar Factura PDF</button>
-      <button class="btn btn-secondary btn-sm">Descargar Factura XML</button>
+    <div style="display:flex;gap:8px;margin-bottom:16px">
+      <button class="btn btn-secondary btn-sm">EC PDF</button>
+      <button class="btn btn-secondary btn-sm">Fact. PDF</button>
+      <button class="btn btn-secondary btn-sm">Fact. XML</button>
     </div>
-    <div style="font-size:13px;font-weight:600;color:var(--text-strong);margin-bottom:8px">Liquidaciones del mes (${r.liquidaciones})</div>
     <div class="tbl-scroll"><table>
-      <thead><tr>
-        <th>Fecha</th><th>Folio de liquidación</th><th style="text-align:right">Transacciones</th>
-        <th style="text-align:right">Volumen liquidado</th><th style="text-align:right">Comisión retenida</th>
+      <thead><tr style="background:#EDE9FE">
+        <th style="color:#5B21B6;font-weight:700;border-bottom:1px solid #DDD6FE">Fecha de trx</th>
+        <th style="color:#5B21B6;font-weight:700;border-bottom:1px solid #DDD6FE">Fecha de pago</th>
+        <th style="color:#5B21B6;font-weight:700;text-align:center;border-bottom:1px solid #DDD6FE">Tipo de trx</th>
+        <th style="color:#5B21B6;font-weight:700;text-align:right;border-bottom:1px solid #DDD6FE">Monto</th>
+        <th style="color:#5B21B6;font-weight:700;text-align:right;border-bottom:1px solid #DDD6FE">Comisión</th>
+        <th style="color:#5B21B6;font-weight:700;text-align:right;border-bottom:1px solid #DDD6FE">IVA</th>
+        <th style="color:#5B21B6;font-weight:700;text-align:right;border-bottom:1px solid #DDD6FE">Total</th>
       </tr></thead>
       <tbody>${rows}</tbody>
-      <tfoot><tr style="border-top:2px solid var(--border-strong)">
-        <td colspan="4" style="text-align:right;font-weight:600;padding-top:10px">Total comisiones</td>
-        <td class="num" style="font-weight:700;color:var(--text-strong);padding-top:10px">${mxn(r.comisiones)}</td>
+      <tfoot><tr style="border-top:2px solid #DDD6FE;background:#EDE9FE">
+        <td colspan="5" style="font-weight:700;color:#5B21B6;padding:10px 12px;text-align:right">TOTAL</td>
+        <td></td>
+        <td class="num" style="font-weight:700;color:#5B21B6;padding:10px 12px">${mxn(r.total)}</td>
       </tr></tfoot>
     </table></div>
-    <p style="margin-top:14px;font-size:12px;color:var(--text-faint)">El total del estado de cuenta coincide con el importe de la factura. Generado automáticamente al cierre del mes.</p>
   `;
   document.getElementById("efDrawerOverlay").classList.add("on");
   document.getElementById("efDrawer").classList.add("on");
@@ -6050,7 +6585,6 @@ function closeEfDrawer(){
   document.getElementById("efDrawerOverlay").classList.remove("on");
   document.getElementById("efDrawer").classList.remove("on");
 }
-(function initEf(){renderEfBody();})();
 </script>
 
 <!-- ============ MSG-07: Sesión expirada ============ -->
